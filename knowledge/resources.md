@@ -500,3 +500,44 @@
 - LICENSE（tag v0.3.0 blob）：<https://github.com/mrsharpoblunto/so-hot-right-now/blob/v0.3.0/LICENSE>（2026-11-27 打开为 HTTP 200）
 - README（tag v0.3.0 blob）：<https://github.com/mrsharpoblunto/so-hot-right-now/blob/v0.3.0/README.md>（2026-11-27 打开为 HTTP 200）
 - package.json（tag v0.3.0 blob）：<https://github.com/mrsharpoblunto/so-hot-right-now/blob/v0.3.0/package.json>（2026-11-27 打开为 HTTP 200）
+
+## 2026-11-30 新增
+
+本轮 1 条。不是基础查阅资源。评估为文档核对。未在项目试用。以下依赖与权限只记录文档所述，本仓库不安装、不执行。
+
+### sfx-skill v0.3.0
+
+- 资源：sfx-skill v0.3.0（仓库 owoevan-dev/sfx-skill）
+- 类型：跨引擎游戏音效 Agent Skill（含可编辑分层项目与本地渲染脚本），不是基础查阅文档，也不是官方 Codex/Cocos 产品
+- 评估：文档核对
+- 采用结论：这是已记录的 sfx-skill v0.2.0 的实质更新，不是新项目。2026-11-29 正式打出 git tag `v0.3.0` 并发布 GitHub Release（此前 2026-11-26 的默认分支提交曾提到 0.3.0 shelves，当时尚无标签，未归档）。v0.3.0 让 agent 用 `sfx.py readout` 把每个音效的频谱读成可精确引用的数字（十个倍频带随时间的能量、稳定音高及音名、突然上升；可用 `--view decay` 看衰减，或 `--view compare` 对比前后渲染），用 `eq` 的 `low_shelf` / `high_shelf` 做搁架均衡，并用 `sfx.py music theme.mid` 从任意程序导出的标准 MIDI 文件引用主题（不再只依赖 music-skill 项目）。从 Zenodo 导入 FSD50K 自带集合时，也会筛录音说明中的成人内容。发布说明写：用 0.2.0 做的项目渲染结果相同；录音包仍使用 0.1.3 Release，没有新的录音下载。安装方式仍包括 Codex（`codex plugin marketplace add owoevan-dev/sfx-skill` 与 `codex plugin add sfx-skill@sfx-skill`，以及其他 agent 的 `npx skills add owoevan-dev/sfx-skill`）。官方导出目标仍是 Godot、Unity、Unreal、Roblox 和网页，另有不绑定引擎的 `generic`。已核来源（README、README.zh-CN、export.md、SKILL.md）没有 Cocos Creator 的导出目标或导入设置说明，本条不得记成兼容 Cocos。未在本用户项目试用。
+- 发布/更新日：git tag `v0.3.0` 指向 commit `56d2136d2f794402feefa82786bc94a0e02bf73f`（提交说明为 “Read sounds as numbers, quote MIDI files and add shelves for 0.3.0”，提交时间 2026-11-26T18:29:40Z）。GitHub Release `sfx-skill 0.3.0` 发布于 2026-11-29T20:48:01Z（Asia/Shanghai 为 2026-11-30 04:48）。CHANGELOG 的 0.3.0 节未另写日期。本条以 GitHub Release v0.3.0 为准。
+- 来源链接：见下方本条来源链接。下列链接均在 2026-11-30 打开，返回正常。除仓库首页外，源码与文档链接都指向 tag `v0.3.0`。
+- 核实日（Asia/Shanghai）：2026-11-30
+- 引擎版本与平台：与 v0.2.0 条一致。已核文档未点名 Cocos Creator，也未点名微信、TapTap 等小游戏目标。导出目标为 Godot、Unity、Unreal、Roblox、网页和 `generic`。运行环境是开发者本机，渲染在 CPU 上离线完成，不需要 GPU。需要 Python 3.10 以上和 NumPy。目标平台待确认。Creator 兼容性待确认。
+- 是否已在项目试用：否
+- 是否已安装：否
+- 授权：tag v0.3.0 的 LICENSE 为 MIT License（Copyright (c) 2026 sfx-skill contributors）。第三方条款见 THIRD_PARTY_NOTICES.md。可选录音来自 FSD50K 中作者在 Freesound 上声明为 CC0 的条目；FSD50K 数据集整体为 CC BY 4.0，本项目只选用其中的 CC0 录音。可选 Surge XT 为 GPL-3.0-or-later，其 FAQ 称用它做出的声音归使用者。以各站点条款为准。
+- 依赖与权限（仅文档所述，本仓库不安装、不执行）：
+  1. 与 v0.2.0 文档所述相同。不要写成已在本用户环境执行。
+  2. Python 3.10 以上，以及 NumPy（在已安装的 skill 目录执行 `python -m pip install -r skills/sound-effects/requirements.txt`；`doctor` 会打印命令）。
+  3. Codex 安装为 `codex plugin marketplace add owoevan-dev/sfx-skill` 再 `codex plugin add sfx-skill@sfx-skill`。其他 agent 可用 `npx skills add owoevan-dev/sfx-skill`，或把 `skills/sound-effects` 复制到该 agent 的 skills 文件夹。
+  4. 可选：PATH 上的 FFmpeg，用于导出或导入 Ogg、MP3、FLAC。
+  5. 可选录音库：仅在用户同意后下载；发布说明写录音包仍停留在 0.1.3 Release，没有新的录音需要下载。文档写下载 2.9 GB，导入后连同压缩包约占 7.2 GB；每个文件比对公开校验码。从 Zenodo 导入 FSD50K 自带集合时，也会筛说明中的成人内容。文档写渲染全程离线，不会把数据发送出去。
+  6. 可选：[music-skill](https://github.com/owoevan-dev/music-skill)（music-production）与 Surge XT。未安装时仍可用合成音色，并可用标准 MIDI 文件引用主题。
+  7. skill 在开发者本机运行自己的 Python 脚本和已安装的 FFmpeg。不要把这一点写成已在本用户环境验证。
+
+### 本条来源链接
+
+- 仓库（github.com/owoevan-dev）：<https://github.com/owoevan-dev/sfx-skill>（2026-11-30 打开，返回正常）
+- Release v0.3.0（github.com/owoevan-dev）：<https://github.com/owoevan-dev/sfx-skill/releases/tag/v0.3.0>（2026-11-30 打开，返回正常；Published 2026-11-29T20:48:01Z）
+- CHANGELOG（tag v0.3.0 raw）：<https://raw.githubusercontent.com/owoevan-dev/sfx-skill/v0.3.0/CHANGELOG.md>（2026-11-30 打开，返回正常）
+- README 简体中文（tag v0.3.0 raw）：<https://raw.githubusercontent.com/owoevan-dev/sfx-skill/v0.3.0/README.zh-CN.md>（2026-11-30 打开，返回正常）
+- LICENSE（tag v0.3.0 raw）：<https://raw.githubusercontent.com/owoevan-dev/sfx-skill/v0.3.0/LICENSE>（2026-11-30 打开，返回正常，MIT License）
+- 导出说明（tag v0.3.0 raw）：<https://raw.githubusercontent.com/owoevan-dev/sfx-skill/v0.3.0/skills/sound-effects/references/export.md>（2026-11-30 打开，返回正常）
+- SKILL.md（tag v0.3.0 raw）：<https://raw.githubusercontent.com/owoevan-dev/sfx-skill/v0.3.0/skills/sound-effects/SKILL.md>（2026-11-30 打开，返回正常）
+- 第三方说明（tag v0.3.0 raw）：<https://raw.githubusercontent.com/owoevan-dev/sfx-skill/v0.3.0/THIRD_PARTY_NOTICES.md>（2026-11-30 打开，返回正常）
+- 隐私说明（tag v0.3.0 raw）：<https://raw.githubusercontent.com/owoevan-dev/sfx-skill/v0.3.0/PRIVACY.md>（2026-11-30 打开，返回正常）
+- CHANGELOG（tag v0.3.0 blob）：<https://github.com/owoevan-dev/sfx-skill/blob/v0.3.0/CHANGELOG.md>（2026-11-30 打开，返回正常）
+- README 简体中文（tag v0.3.0 blob）：<https://github.com/owoevan-dev/sfx-skill/blob/v0.3.0/README.zh-CN.md>（2026-11-30 打开，返回正常）
+- 可选配套 music-skill 仓库（github.com/owoevan-dev）：<https://github.com/owoevan-dev/music-skill>（2026-11-30 打开，返回正常；本条不单独归档 music-skill）

@@ -541,3 +541,43 @@
 - CHANGELOG（tag v0.3.0 blob）：<https://github.com/owoevan-dev/sfx-skill/blob/v0.3.0/CHANGELOG.md>（2026-11-30 打开，返回正常）
 - README 简体中文（tag v0.3.0 blob）：<https://github.com/owoevan-dev/sfx-skill/blob/v0.3.0/README.zh-CN.md>（2026-11-30 打开，返回正常）
 - 可选配套 music-skill 仓库（github.com/owoevan-dev）：<https://github.com/owoevan-dev/music-skill>（2026-11-30 打开，返回正常；本条不单独归档 music-skill）
+
+## 2026-12-01 新增
+
+本轮 1 条。不是基础查阅资源。评估为文档核对。未在项目试用。以下依赖与权限只记录文档所述，本仓库不安装、不执行。
+
+### music-skill v0.12.0
+
+- 资源：music-skill v0.12.0（仓库 owoevan-dev/music-skill）
+- 类型：跨引擎游戏/影像器乐 Agent Skill（含可编辑乐谱与本地渲染脚本），不是基础查阅文档，也不是官方 Codex/Cocos 产品
+- 评估：文档核对
+- 采用结论：这是该项目首次记入本知识库，不是已有条目的修订。仓库创建于 2026-11-02；此前 0.9.x 与 0.10.0（2026-11-26 发布）被判断为作曲与测量方面的增量，且当轮已归档 sfx-skill 与 game-audio-free，未凑数收录。2026-11-30T21:24:47Z 正式打出 git tag `v0.12.0` 并发布 GitHub Release（随后的 0.11.0 发布于 2026-11-29T10:35:29Z，0.12.0 是目前最新正式版）。v0.12.0 的实质更新包括：新作品默认写入 `"performance": {"version": 2}`（`studio.py start`），渲染时使用一份带演奏默认的副本——各声部统一的速度线（在主导乐句末、段落前和收束处放松；可按曲或声部关闭），有两档以上录音力度的延音预设会做起伏，钢琴按和声踏板并理顺旋律声部，吉他和弦采用扫弦，摇滚/流行/放克中通用 MIDI 套件与鼓机的背拍略晚；项目文件仍保留所写音符，`effective.json` 记录应用或跳过的原因；没有 `performance.version: 2` 的旧工程不会自动套用这些默认。支持按段落变换拍号（`clock.meters`），计划可读 `builds` / `fades` 与段落 `intensity`，并增加按风格的写作词表（`studio.py vocabulary --style S --seed N`，覆盖 12 个家族；文档写明 J-pop、folk、game 和 Chinese 目前仍然较薄）。SKILL.md 增加 “Making it sound played and written”，并在第 6 步要求第一轮前检查各声部。它要解决的问题是：让 agent 按可编辑的音符写出原创器乐（含游戏循环、片头或场景配乐），而不是用音频生成模型生成整段不可逐音修改的音频；交付 MP3、WAV、MIDI、分轨和工程文件，改一个音后只重渲染受影响部分。文档写循环会把混响尾折回起点，并把循环点写入 Godot 与 RPG Maker 所采用形式的 WAV 和 Ogg，也可按层拆出循环。安装方式包括 Codex（`codex plugin marketplace add owoevan-dev/music-skill` 与 `codex plugin add music-skill@music-skill`，以及其他 agent 的 `npx skills add owoevan-dev/music-skill`）。已核来源（README、README.zh-CN、SKILL.md、outputs.md、plugin.json）没有点名 Cocos Creator，也没有点名微信、TapTap 等小游戏导出目标或导入设置，本条不得记成兼容 Cocos。未在本用户项目试用。配套的 [sfx-skill](https://github.com/owoevan-dev/sfx-skill) 已另条记录，本条不重复归档。
+- 发布/更新日：git tag `v0.12.0` 指向 commit `79a00f5aa99bddaf0c064b66eddf6b145f1538d6`。GitHub Release `music-skill 0.12.0` 发布于 2026-11-30T21:24:47Z（Asia/Shanghai 为 2026-12-01 05:24）。CHANGELOG 将 0.12.0 记为 2026-12-01。tag 上的 `.claude-plugin/plugin.json` 的 version 为 0.12.0。本条以 GitHub Release v0.12.0 为准。
+- 来源链接：见下方本条来源链接。仓库首页、Release 页以及下列 raw 链接均在 2026-12-01 打开，返回正常。除仓库首页与 Release 页外，源码与文档链接都指向 tag `v0.12.0`。同路径的 github.com blob 页在本次核查中部分返回 HTTP 503，内容以 tag 的 raw 与 GitHub Contents API 为准，不把 blob 503 写成页面不存在。
+- 核实日（Asia/Shanghai）：2026-12-01
+- 引擎版本与平台：已核文档未点名 Cocos Creator，也未点名微信、TapTap 等小游戏目标。循环点的文档写法是 Godot 与 RPG Maker 所采用形式的 WAV 和 Ogg；另可导出 MIDI、分轨、MP3 与 WAV。运行环境是开发者本机，渲染在 CPU 上离线完成，不需要 GPU。需要 Python 3.10 以上和 NumPy，以及 FluidSynth 2.x 与带 MP3 编码器的 FFmpeg 6.0 以上。目标平台待确认。Creator 兼容性待确认。
+- 是否已在项目试用：否
+- 是否已安装：否
+- 授权：tag v0.12.0 的 LICENSE 为 MIT License（Copyright (c) 2026 music-skill contributors）。plugin.json 的 license 字段为 `MIT AND GPL-3.0-or-later`，因为 `surge_host.py`、`surgefx_host.py` 与加载它们的 pedalboard 为 GPL-3.0-or-later；文档写 GPL 覆盖这些程序，不覆盖经它们做出的音乐。第三方音源与工具条款见 THIRD_PARTY.md。文档写：录制类音源为 CC0，或 Iowa 电子音乐工作室录音的 free for any use without restrictions；钢片琴为 Unlicense；MuseScore MS Basic 为 MIT；可选 Surge XT 与 Surge XT Effects 为 GPL-3.0-or-later。示例作品与录音为 CC0 1.0。以各站点条款为准。
+- 依赖与权限（仅文档所述，本仓库不安装、不执行）：
+  1. 不要写成已在本用户环境执行。
+  2. Python 3.10 以上，以及 NumPy（文档建议用虚拟环境执行 `python -m pip install -r skills/music-production/requirements.txt`）。可选钢琴卷帘图需要 Pillow。
+  3. Codex 安装为 `codex plugin marketplace add owoevan-dev/music-skill` 再 `codex plugin add music-skill@music-skill`。其他 agent 可用 `npx skills add owoevan-dev/music-skill`，或把 `skills/music-production` 复制到该 agent 的 skills 文件夹。
+  4. 渲染器按文档在本机安装一次：Windows x64 由 `bootstrap.py` 下载钉扎的 FluidSynth、FFmpeg 以及默认的 Surge XT（约 55 MB）和 3,008 个音色（约 217 MB，可用 `--no-surge-catalog` 或 `--no-surge` 跳过）；Linux / macOS 使用系统包（文档示例：`sudo apt install fluidsynth ffmpeg libarchive-tools`，macOS 为 `brew install fluid-synth ffmpeg`）。文档写 macOS 上 Homebrew 的 `ffmpeg` 不能写出游戏循环的 `loop.ogg`，需要 `ffmpeg-full`。
+  5. 音源库：文档写全部 31 个库下载约 3.6 GB、安装后约 8 GB，源码包若保留则需约 12 GB 空间；可用 `--only orchestra|band|world|examples` 或按库名安装。下载需一次性联网，并按钉扎的 SHA-256 校验；之后渲染离线。文档写下载只来自 GitHub 及其下载主机、PyPI 的 files.pythonhosted.org，以及在 `--from-source` 时的 University of Iowa（theremin.music.uiowa.edu），并拒绝转向其他主机。
+  6. 文档写 skill 在开发者本机运行自己的 Python 脚本、FluidSynth、FFmpeg 和可选的 Surge XT。无账号、无遥测、不上传（PRIVACY.md）。不要把这一点写成已在本用户环境验证。
+
+### 本条来源链接
+
+- 仓库（github.com/owoevan-dev）：<https://github.com/owoevan-dev/music-skill>（2026-12-01 打开，返回正常）
+- Release v0.12.0（github.com/owoevan-dev）：<https://github.com/owoevan-dev/music-skill/releases/tag/v0.12.0>（2026-12-01 打开，返回正常；Published 2026-11-30T21:24:47Z）
+- 示例录音 examples-6（github.com/owoevan-dev）：<https://github.com/owoevan-dev/music-skill/releases/tag/examples-6>（2026-12-01 打开，返回正常；与 v0.12.0 同时发布，不是本条版本号）
+- CHANGELOG（tag v0.12.0 raw）：<https://raw.githubusercontent.com/owoevan-dev/music-skill/v0.12.0/CHANGELOG.md>（2026-12-01 打开，返回正常）
+- README（tag v0.12.0 raw）：<https://raw.githubusercontent.com/owoevan-dev/music-skill/v0.12.0/README.md>（2026-12-01 打开，返回正常）
+- README 简体中文（tag v0.12.0 raw）：<https://raw.githubusercontent.com/owoevan-dev/music-skill/v0.12.0/README.zh-CN.md>（2026-12-01 打开，返回正常）
+- LICENSE（tag v0.12.0 raw）：<https://raw.githubusercontent.com/owoevan-dev/music-skill/v0.12.0/LICENSE>（2026-12-01 打开，返回正常，MIT License）
+- PRIVACY（tag v0.12.0 raw）：<https://raw.githubusercontent.com/owoevan-dev/music-skill/v0.12.0/PRIVACY.md>（2026-12-01 打开，返回正常）
+- 第三方说明（tag v0.12.0 raw）：<https://raw.githubusercontent.com/owoevan-dev/music-skill/v0.12.0/THIRD_PARTY.md>（2026-12-01 打开，返回正常）
+- SKILL.md（tag v0.12.0 raw）：<https://raw.githubusercontent.com/owoevan-dev/music-skill/v0.12.0/skills/music-production/SKILL.md>（2026-12-01 打开，返回正常）
+- plugin.json（tag v0.12.0 raw）：<https://raw.githubusercontent.com/owoevan-dev/music-skill/v0.12.0/.claude-plugin/plugin.json>（2026-12-01 打开，返回正常，version 0.12.0）
+- 已另条记录的配套 sfx-skill 仓库（github.com/owoevan-dev）：<https://github.com/owoevan-dev/sfx-skill>（2026-12-01 打开，返回正常；本条不单独再归档 sfx-skill）

@@ -581,3 +581,100 @@
 - SKILL.md（tag v0.12.0 raw）：<https://raw.githubusercontent.com/owoevan-dev/music-skill/v0.12.0/skills/music-production/SKILL.md>（2026-12-01 打开，返回正常）
 - plugin.json（tag v0.12.0 raw）：<https://raw.githubusercontent.com/owoevan-dev/music-skill/v0.12.0/.claude-plugin/plugin.json>（2026-12-01 打开，返回正常，version 0.12.0）
 - 已另条记录的配套 sfx-skill 仓库（github.com/owoevan-dev）：<https://github.com/owoevan-dev/sfx-skill>（2026-12-01 打开，返回正常；本条不单独再归档 sfx-skill）
+
+## 2026-12-02 新增
+
+本轮 3 条。不是基础查阅资源，不进入基础查阅资源表。评估为文档核对。未在项目试用。未安装。以下依赖与权限只记录文档所述，本仓库不安装、不执行。
+
+### sfx-skill v0.4.0
+
+- 资源：sfx-skill v0.4.0（仓库 owoevan-dev/sfx-skill）
+- 类型：跨引擎游戏音效 Agent Skill（含可编辑分层项目与本地渲染脚本），不是基础查阅文档，也不是官方 Codex/Cocos 产品
+- 评估：文档核对
+- 采用结论：这是已记录的 sfx-skill v0.2.0 与 v0.3.0 的实质更新，不是新项目。同一 7 天窗口内不为更早版本另开条目。相对 v0.3.0，以 tag v0.4.0 的 CHANGELOG 为准的增量是：1. 试听页可对照上一轮渲染：`render --previous render_1`（或 audition）把每个音效标成已改、只改了响度、相同或新增；已改的音效把上一版和新版并排播放（循环在同一位置对齐，“previous, then this”先后播放），并显示本轮要求和改动（`--round`）。上一轮渲染只读不写，也不再为它设计更多音效。2. 在已安装 music-skill 0.11 或更新版时，一层可走 Surge XT 效果（`surge_fx`，1 到 4 个、共十九种效果）。结果按 `render --record-takes` 录进 `surge_takes`，之后渲染不再依赖 Surge。3. FFmpeg 按 PATH 目录顺序查找；Windows 下工作目录里的 `ffmpeg` 不再优先，除非 PATH 包含该目录。导出时明确告诉 FFmpeg 文件类型，不让它随便打开别的文件。另有：试听页按渲染分开笔记，同名旧目录里的新渲染不带旧笔记；WAV 录音库可不依赖 FFmpeg 渲染，包括一份未指定 FFmpeg 的配置；缺 NumPy 时提示在项目文件夹外运行 pip；缺 music-skill 且用得上时，指南会问一次，并说明体积（Surge XT 约 1 GB，全部音源库大约最多 12 GB）和来源地址，拒绝会被记在项目里。安装方式仍包括 Codex（`codex plugin marketplace add owoevan-dev/sfx-skill` 再 `codex plugin add sfx-skill@sfx-skill`）以及其他 agent 的 `npx skills add owoevan-dev/sfx-skill`。官方导出目标仍是 Godot、Unity、Unreal、Roblox、网页和 `generic`。已核来源（README、README.zh-CN、SKILL.md、plugin.json、CHANGELOG、export.md）没有点名 Cocos Creator，也没有点名微信、TapTap 等小游戏导出目标或导入设置，本条不得记成兼容 Cocos。标准音频文件能否按项目需要导入 Creator，待确认。未在本用户项目试用。配套 music-skill 已另条记录，本条不重复归档，也不收录 music-skill v0.12.1。
+- 发布/更新日：git tag `v0.4.0` 指向 commit `03c0d295b3e7ed5e0b5d51a37b34d178cd4d3a31`（提交说明为 “Play the previous version and Surge XT's effects for 0.4.0”，提交时间 2026-12-01T11:35:30Z）。GitHub Release `sfx-skill 0.4.0` 发布于 2026-12-01T12:04:11Z（Asia/Shanghai 为 2026-12-01 20:04）。tag 上 `.claude-plugin/plugin.json` 的 version 为 0.4.0。本条以 GitHub Release v0.4.0 为准。
+- 来源链接：见下方本条来源链接。下列链接均在 2026-12-02 打开，返回正常。除仓库首页与 Release 页外，源码与文档链接都指向 tag `v0.4.0`。
+- 核实日（Asia/Shanghai）：2026-12-02
+- 引擎版本与平台：已核文档未点名 Cocos Creator，也未点名微信、TapTap 等小游戏目标。导出目标为 Godot、Unity、Unreal、Roblox、网页和 `generic`。运行环境是开发者本机。需要 Python 3.10 以上和 NumPy。目标平台待确认。Creator 兼容性待确认。
+- 是否已在项目试用：否
+- 是否已安装：否
+- 授权：tag v0.4.0 的 LICENSE 为 MIT License（Copyright (c) 2026 sfx-skill contributors）。plugin.json 的 license 为 MIT。第三方条款见 THIRD_PARTY_NOTICES.md。可选录音来自 FSD50K 中作者在 Freesound 上声明为 CC0 的条目；该数据集整体为 CC BY 4.0，本项目文档写只选用其中的 CC0 录音。可选 Surge XT 与 Surge XT Effects（及 pedalboard）在该说明中为 GPL-3.0-or-later 与 GPL-3.0；说明写 Surge 的 FAQ 称用它做出的声音归使用者。这些录音和 Surge 不在本仓库内捆绑。以各站点条款为准。
+- 依赖与权限（仅文档所述，本仓库不安装、不执行）：
+  1. 不要写成已在本用户环境执行。
+  2. Python 3.10 以上，以及 NumPy（文档写在仓库目录执行 `python -m pip install -r skills/sound-effects/requirements.txt`；已安装的 skill 目录内也有 `requirements.txt`，`doctor` 会打印命令）。CHANGELOG 写：没有 NumPy 时，提示在项目文件夹外运行 pip。
+  3. Codex 安装为 `codex plugin marketplace add owoevan-dev/sfx-skill` 再 `codex plugin add sfx-skill@sfx-skill`。其他 agent 可用 `npx skills add owoevan-dev/sfx-skill`，或把 `skills/sound-effects` 复制到该 agent 的 skills 文件夹。
+  4. 可选：PATH 上的 FFmpeg，用于导出或导入 Ogg、MP3、FLAC。CHANGELOG 写按 PATH 目录顺序查找；WAV 录音库可以不依赖 FFmpeg 渲染。
+  5. 可选录音库：仅在用户同意后下载；README 写来源是本项目的 Release 或数据集在 Zenodo 的记录，每个文件比对公开校验码。文档写渲染离线，不会把数据发送出去。
+  6. 可选：已安装的 music-skill（music-production）0.11 或更新版，以及由它的安装带入的 Surge XT，用于采样乐器层、Surge 层和 `surge_fx`。未安装时仍可用合成音色。CHANGELOG 写：缺省且用得上时，指南会问一次，并给出 Surge XT 约 1 GB、全部音源库大约最多 12 GB 及来源，拒绝会记在项目里。配套 music-skill 已另条记录。
+  7. skill 在开发者本机运行自己的 Python 脚本和已安装的 FFmpeg。不要把这一点写成已在本用户环境验证。
+
+### 本条来源链接
+
+- 仓库（github.com/owoevan-dev）：<https://github.com/owoevan-dev/sfx-skill>（2026-12-02 打开，返回正常）
+- Release v0.4.0（github.com/owoevan-dev）：<https://github.com/owoevan-dev/sfx-skill/releases/tag/v0.4.0>（2026-12-02 打开，返回正常；GitHub API `published_at` 为 2026-12-01T12:04:11Z，名称 `sfx-skill 0.4.0`）
+- CHANGELOG（tag v0.4.0 raw）：<https://raw.githubusercontent.com/owoevan-dev/sfx-skill/v0.4.0/CHANGELOG.md>（2026-12-02 打开，返回正常）
+- README（tag v0.4.0 raw）：<https://raw.githubusercontent.com/owoevan-dev/sfx-skill/v0.4.0/README.md>（2026-12-02 打开，返回正常）
+- README 简体中文（tag v0.4.0 raw）：<https://raw.githubusercontent.com/owoevan-dev/sfx-skill/v0.4.0/README.zh-CN.md>（2026-12-02 打开，返回正常）
+- LICENSE（tag v0.4.0 raw）：<https://raw.githubusercontent.com/owoevan-dev/sfx-skill/v0.4.0/LICENSE>（2026-12-02 打开，返回正常，MIT License）
+- SKILL.md（tag v0.4.0 raw）：<https://raw.githubusercontent.com/owoevan-dev/sfx-skill/v0.4.0/skills/sound-effects/SKILL.md>（2026-12-02 打开，返回正常）
+- plugin.json（tag v0.4.0 raw）：<https://raw.githubusercontent.com/owoevan-dev/sfx-skill/v0.4.0/.claude-plugin/plugin.json>（2026-12-02 打开，返回正常，version 0.4.0，license MIT）
+- 导出说明（tag v0.4.0 raw）：<https://raw.githubusercontent.com/owoevan-dev/sfx-skill/v0.4.0/skills/sound-effects/references/export.md>（2026-12-02 打开，返回正常）
+- 第三方说明（tag v0.4.0 raw）：<https://raw.githubusercontent.com/owoevan-dev/sfx-skill/v0.4.0/THIRD_PARTY_NOTICES.md>（2026-12-02 打开，返回正常）
+
+### pixelsmith v0.1.0
+
+- 资源：pixelsmith v0.1.0（仓库 lightvu25/pixelsmith）
+- 类型：像素画清理/调色盘锁定/补丁动画 CLI + Agent Skill，不是基础查阅文档，也不是官方 Codex/Cocos 产品
+- 评估：文档核对
+- 采用结论：这是 2026-12-01 首次公开发布的像素画流程工具，用来补已有知识库里画风/美术一致性（调色盘锁定、逐帧漂移、AI 图噪点）的流程缺口。文档写的是改流程，不是用生成模型直接出最终像素画：确定性工具做机械步骤，agent 只在小型文本网格 `.pgrid`（一字符一像素，`.` 为透明）上做美术决定。三步是：把嘈杂图 `clean` 成锁定调色盘的索引精灵；新帧用 `patch` 在上一帧上做少量已校验编辑、禁止整帧重画；每步后 `lint`，只修被标出的问题。项目级 `style.json`（`pixelsmith init`）统一调色盘、尺寸、像素密度（pixels-per-unit）、光线和描边。导出 GIF、PNG 精灵表和 Aseprite 风格 JSON。技能文件在 `skills/pixelsmith/SKILL.md`，文档写适用于 Claude Code 以及任何能读 `SKILL.md` 的 agent。作者自己列出的限制，本条不改写成已验证：尚无公开发表的 agent 评测（有单元测试和评测协议，但作者未测量 agent 使用后的提升）；README 清洗对比图是脚本模拟的损坏（`examples/slime/make_dirty.py`），不是真实模型输出；调色盘提取是启发式；lint 不是审美判断，作者写它衡量的是一致性，阈值是启发式，尚未在大量真实动画上校准；Aseprite 集成为基于文件的 GIF、PNG 和 JSON，尚无原生 `.aseprite` 写出，文档中的导入步骤未对每个 Aseprite 版本核实；Unity 导入脚本是实验性的，作者写明尚未在真实 Unity 项目中编译。已核来源（README、SKILL.md）点名的是 Aseprite 和 Unity，没有点名 Cocos Creator，也没有点名微信、TapTap 等小游戏导入设置，本条不得记成兼容 Cocos。Roadmap 写引擎适配目前止于 Unity，Godot 等仍是计划。导出的 PNG/精灵表能否按项目需要导入 Creator，待确认。未在本用户项目试用。
+- 发布/更新日：GitHub Release v0.1.0 发布于 2026-12-01T03:57:40Z（Asia/Shanghai 为 2026-12-01 11:57），正文为 “First release”。git tag `v0.1.0` 指向 commit `2cf92697b8b31edcedeacf4fe287c895ef618395`（提交说明为 “updated py version”，提交时间 2026-12-01T03:50:00Z）。Release API 的 `target_commitish` 字段为分支名 `main`；按 tag 解开的提交是上述 SHA。本条以 GitHub Release v0.1.0 为准。
+- 来源链接：见下方本条来源链接。下列链接均在 2026-12-02 打开，返回正常。除仓库首页与 Release 页外，源码与文档链接都指向 tag `v0.1.0`。
+- 核实日（Asia/Shanghai）：2026-12-02
+- 引擎版本与平台：已核文档点名 Aseprite 与 Unity，未点名 Cocos Creator，也未点名微信、TapTap 等小游戏目标。Roadmap 写引擎适配目前止于 Unity，Godot 等仍是计划。Install、徽章和 Limitations 对 Python 版本的写法不一致，见依赖项，不裁成单一版本断言。目标平台待确认。Creator 兼容性待确认。
+- 是否已在项目试用：否
+- 是否已安装：否
+- 授权：tag v0.1.0 的 LICENSE 为 MIT License（Copyright (c) 2026 pixelsmith contributors）。README 的 License 节写 MIT。以各站点条款为准。
+- 依赖与权限（仅文档所述，本仓库不安装、不执行）：
+  1. 不要写成已在本用户环境执行。
+  2. 文档 Install 写 `git clone https://github.com/lightvu25/pixelsmith && cd pixelsmith` 后 `pip install .`，注明 Python 3.9+，依赖只有 Pillow 和 numpy。
+  3. README 徽章写 Python 3.12+。Limitations 写在 Linux + Python 3.12 开发测试，CI 覆盖 Windows、macOS 和 Python 3.9。这三处写法如实记下，不裁成单一版本断言。
+  4. 技能安装文档示例是 `cp -r skills/pixelsmith ~/.claude/skills/pixelsmith`（Claude Code；同节也写了项目内 `<project>/.claude/skills/`）。未提供独立的 `codex plugin marketplace` 命令。Codex 用法只能是：把该技能目录放到 agent 的 skills 目录，并让 agent 先读 `SKILL.md`。
+
+### 本条来源链接
+
+- 仓库（github.com/lightvu25）：<https://github.com/lightvu25/pixelsmith>（2026-12-02 打开，返回正常）
+- Release v0.1.0（github.com/lightvu25）：<https://github.com/lightvu25/pixelsmith/releases/tag/v0.1.0>（2026-12-02 打开，返回正常；GitHub API `published_at` 为 2026-12-01T03:57:40Z，正文 “First release”）
+- git tag 树 v0.1.0（github.com/lightvu25）：<https://github.com/lightvu25/pixelsmith/tree/v0.1.0>（2026-12-02 打开，返回正常）
+- LICENSE（tag v0.1.0 raw）：<https://raw.githubusercontent.com/lightvu25/pixelsmith/v0.1.0/LICENSE>（2026-12-02 打开，返回正常，MIT License）
+- README（tag v0.1.0 raw）：<https://raw.githubusercontent.com/lightvu25/pixelsmith/v0.1.0/README.md>（2026-12-02 打开，返回正常）
+- SKILL.md（tag v0.1.0 raw）：<https://raw.githubusercontent.com/lightvu25/pixelsmith/v0.1.0/skills/pixelsmith/SKILL.md>（2026-12-02 打开，返回正常）
+
+### game-polish v4.1
+
+- 资源：game-polish v4.1（仓库 nhnpro/game-polish）
+- 类型：引擎无关的游戏 UI/UX 与手感（game feel）Agent Skill（checklists + 核查脚本），不是基础查阅文档，也不是官方 Codex/Cocos 产品
+- 评估：文档核对
+- 采用结论：用来补已有知识库里手感调参、UI 品质和可复查流程的缺口。文档描述两阶段灰盒优先流程（Stage A：框定与分流、100% 安全区预算、单色灰盒、W3C DTCG 2025.10 美术槽位交接、响应式重排、Geometry Gate；Stage B：美术与触感、非回归 diff、知觉视觉 QA 与如实报告），三个 profile（`greybox` / `prototype` / `ship`），以及按用例的通过/失败清单和可脚本化检查。安装说明写明兼容 Agent Skills，并点名 Cursor / Codex / Antigravity 及其他 agent：把打包后的技能目录放到工作区或 skills 目录，并要求 agent 在做游戏 UI 或反馈工作前先读 `SKILL.md`。也可用 `python3 tools/package_skill.py --zip` 打包；Claude Code 复制到 `~/.claude/skills/game-polish/`；也提到 Agents CLI（`npx skills`）。文档称核心规则（度量、比例、时序、行为）引擎无关，但 Geometry Gate 的现成适配器只有 Web、Godot 4、Unity 6/7、Unreal Engine 5；`examples/` 是网页。已核来源（README、SKILL.md）没有点名 Cocos Creator，也没有点名微信、TapTap 等小游戏，本条不得记成兼容 Cocos。Creator 兼容性待确认。网页侧检查依赖 Playwright 等工具。README 的 Maintain & Verify 列出作者自称的 eval 通过数字，本条不把这些数字写成我方实测，也不把清单条目数量当成采用理由。采用理由是可复用的灰盒流程、按用例的通过/失败检查，以及文档中的安装与边界。未在本用户项目试用。
+- 发布/更新日：仓库创建于 2026-11-27T04:57:33Z（Asia/Shanghai 为 2026-11-27）。本轮以 git tag `v4.1` 为准。该 tag 为附注标签，解开后指向 commit `7413c9925d2817c8050a9c59b9a73099180a0707`（提交时间 2026-12-01T15:46:22Z，Asia/Shanghai 为 2026-12-01 23:46）。同日稍早有 tag `v4.0`，解开后指向 `52feddeaf9123c9c6ad81406eaa021dcfe53a176`（2026-12-01T14:33:39Z），不为 v4.0 另开条目。2026-12-02 的 GitHub Releases 列表为空，`releases/tags/v4.1` 为 HTTP 404，没有 GitHub Release 对象，不记成 Release 发布事件。SKILL.md frontmatter 的 version 为 "4.1"。本条以 git tag v4.1 为准。
+- 来源链接：见下方本条来源链接。仓库首页、git tag 树以及下列 raw 链接均在 2026-12-02 打开，返回正常。除仓库首页外，源码与文档链接都指向 tag `v4.1`。`releases/tag/v4.1` 的 HTML 同日返回 HTTP 200，但 Releases API 表明它不是正式 Release 对象。
+- 核实日（Asia/Shanghai）：2026-12-02
+- 引擎版本与平台：文档称核心规则引擎无关。Geometry Gate 的现成适配器为 Web、Godot 4、Unity 6/7、Unreal Engine 5。`examples/` 是网页。已核文档未点名 Cocos Creator，也未点名微信、TapTap 等小游戏目标。目标平台待确认。Creator 兼容性待确认。
+- 是否已在项目试用：否
+- 是否已安装：否
+- 授权：tag v4.1 的 LICENSE 为 MIT License（Copyright (c) 2026 nhnpro）。SKILL.md frontmatter 的 license 为 MIT，version 为 "4.1"。以各站点条款为准。
+- 依赖与权限（仅文档所述，本仓库不安装、不执行）：
+  1. 不要写成已在本用户环境执行。不要安装或执行其 Python 或 Playwright 脚本。
+  2. 文档 Install 写可用 `python3 tools/package_skill.py --zip` 打出技能目录或 zip。
+  3. Claude Code：把 `dist/game-polish/`（或 `SKILL.md`、`LICENSE`、`checklists/`、`references/`、`scripts/`、`schemas/`、`examples/`、`sources.md`）复制到 `~/.claude/skills/game-polish/`。
+  4. Agents CLI：文档写可用 `npx skills` 从本仓库或 `dist/game-polish/` 安装。
+  5. Cursor / Codex / Antigravity 及其他 agent：把打包后的目录放到工作区或 skills 目录，并让 agent 在做游戏 UI 或反馈工作前先读 `SKILL.md`。
+  6. 网页侧 Geometry Gate 检查脚本写明使用 Playwright。文档中的原生适配器目录为 Godot、Unity 与 Unreal。
+
+### 本条来源链接
+
+- 仓库（github.com/nhnpro）：<https://github.com/nhnpro/game-polish>（2026-12-02 打开，返回正常；API `created_at` 为 2026-11-27T04:57:33Z）
+- git tag 树 v4.1（github.com/nhnpro）：<https://github.com/nhnpro/game-polish/tree/v4.1>（2026-12-02 打开，返回正常；按 tag 解开的提交为 `7413c9925d2817c8050a9c59b9a73099180a0707`。本条版本依据是这个 git tag，不是 GitHub Release）
+- 标签页 URL（不是正式 GitHub Release 对象）：<https://github.com/nhnpro/game-polish/releases/tag/v4.1>（2026-12-02 打开为 HTTP 200，页面标题为 “Release v4.1 · nhnpro/game-polish · GitHub”。同日 Releases 列表为空，`releases/tags/v4.1` 为 HTTP 404）
+- LICENSE（tag v4.1 raw）：<https://raw.githubusercontent.com/nhnpro/game-polish/v4.1/LICENSE>（2026-12-02 打开，返回正常，MIT License）
+- README（tag v4.1 raw）：<https://raw.githubusercontent.com/nhnpro/game-polish/v4.1/README.md>（2026-12-02 打开，返回正常）
+- SKILL.md（tag v4.1 raw）：<https://raw.githubusercontent.com/nhnpro/game-polish/v4.1/SKILL.md>（2026-12-02 打开，返回正常，frontmatter license MIT，version "4.1"）

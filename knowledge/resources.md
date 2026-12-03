@@ -678,3 +678,115 @@
 - LICENSE（tag v4.1 raw）：<https://raw.githubusercontent.com/nhnpro/game-polish/v4.1/LICENSE>（2026-12-02 打开，返回正常，MIT License）
 - README（tag v4.1 raw）：<https://raw.githubusercontent.com/nhnpro/game-polish/v4.1/README.md>（2026-12-02 打开，返回正常）
 - SKILL.md（tag v4.1 raw）：<https://raw.githubusercontent.com/nhnpro/game-polish/v4.1/SKILL.md>（2026-12-02 打开，返回正常，frontmatter license MIT，version "4.1"）
+
+## 2026-12-03 新增
+
+本轮 3 条。不是基础查阅资源，不进入基础查阅资源表。评估为文档核对。未在项目试用。未安装。以下依赖与权限只记录已打开文档里的原句，本仓库不安装、不登录、不执行。
+
+### TapTap CLI（官方）v2026.12.1
+
+- 资源：TapTap CLI（官方）v2026.12.1（npm 包 `@taptap/cli`）
+- 类型：TapTap 官方命令行工具 / 随版本提供的 AI Agent Skills，不是基础查阅文档，也不是 Cocos 引擎工具
+- 评估：文档核对
+- 采用结论：相对已记录的 v2026.11.13，这一版补的是测试、构建之后的发布与提审自查，不替代 Cocos 工程内构建。未在本用户项目试用，未安装。官方站点中文更新日志 2026-12-01（章节版本 `v2026.12.1`）写：用 `app +readiness` 检查游戏还缺哪些上架资料、哪些资质在审核，以及审核通过后的上线安排；符合办理条件的 H5、Spark 和 Tap 小游戏可用 `qualification get-privacy-progress` 分别查看本次隐私声明的审核进度和线上生效的声明；首次办理时，确认游戏不处理个人信息后，可在 CLI 保存声明草稿，再用包体扫描并提交审核。同一节写多账号：用 `profile list` 查看已配置的账号，用 `profile use <name>` 切换默认账号；如果只有本次操作需要使用另一个账号，可给命令加上 `--profile <name>`。英文更新日志同一日期、同一版本号，对应句子是 missing store materials、qualifications under review、release scheduled after approval，以及 eligible H5、Spark and Tap Mini Games 的 current privacy review 与 declaration in effect。包内 CHANGELOG `[v2026.12.1] - 2026-12-01` 另写 “Scripts can set a distinct exit code for submission blockers.”；这句退出码只在包内 CHANGELOG，官方更新日志正文没有。包内 CHANGELOG 的隐私一条写：在支持的网关上，开发者还可从 CLI 保存初始的 no-processing draft。包内 `affordance/qualification.md` 写：Windows-only 和普通 APK 游戏走申请资质里的 Privacy Compliance；混合包体类型要跟资质评估返回的材料域走；用 `--format pretty` 或 `--json`；读 `review_state`（当前申请）与 `effective_state`（线上声明）。同文件把保存草稿、包体扫描和提交分成不同操作。README.zh.md 的 Skills 表把提审准备度（`app +readiness`）写在 `taptap-app-edit` 下。官方命令参考页能核对到 `taptap-cli profile list`（以 JSON 数组列出本地配置）、`taptap-cli profile add --name <name> [--use]`（创建命名配置，加 `--use` 可同时切换）、`taptap-cli profile use <name>`（按名称切换；`taptap-cli profile use -` 切回上一个配置）、`taptap-cli profile rename <old-name> <new-name>`、`taptap-cli profile remove <name>`（删除本地配置及其保存的凭据）。该页的 `--profile` 出现在 `taptap-cli bot list` 行：「可用 --profile 指定账号配置」。该页文本没有 `app +readiness`，也没有 `get-privacy-progress`。这两条命令的来源是官方更新日志、包内 CHANGELOG、README.zh.md 和 `affordance/qualification.md`，不要写成命令参考已经收录。命令参考和官方首页里的 `app analyze-status` 不是 `app +readiness`。
+- 发布/更新日：这个 CLI 不是本窗口首次发布（npm `time.created` 为 `2026-08-28T11:51:15.775Z`）。本条记最近窗口内的实质更新，以 npm 最新正式版为准。`dist-tags.latest` 为 `2026.12.1`。`time["2026.12.1"]` 为 `2026-12-02T11:24:42.436Z`（Asia/Shanghai 为 2026-12-02 19:24）。官方站点更新日志章节日期与包内 CHANGELOG 版本日期均为 2026-12-01。同窗口还有 v2026.11.29（npm `time["2026.11.29"]` 为 `2026-11-30T12:23:08.346Z`），不另开一条。包内 CHANGELOG `[v2026.11.29] - 2026-11-29` 记的是 `--data` 漏写 `@` 时的修正提示、多进程共享图片上传限流，以及 `app save-changes` 在预览或提交时指出无效字段并列出可用选项。v2026.11.24–v2026.11.27 的成员权限、预约里程碑不作为本条采用理由。
+- 来源链接：见下方本条来源链接。各条写明 2026-12-03 的核对结果。
+- 核实日（Asia/Shanghai）：2026-12-03
+- 引擎版本与平台：这是 TapTap 开发者中心 CLI，不是 Cocos 构建工具，引擎版本不适用。目标平台仍待确认。各小游戏平台、TapTap 应用分发、TapTap 小游戏不是同一件事。新命令明确点名符合办理条件的 H5、Spark 和 Tap 小游戏可用于隐私声明进度查询，不把目标平台改写成已经确定是 Tap 小游戏。包内 README.zh.md 的功能表仍写「上传和管理 APK、Windows、H5 包」；该表不改写成已列出 Tap 小游戏上传。当前目标不记成 TapTap 小游戏或 TapTap 应用分发。
+- 是否已在项目试用：否
+- 是否已安装：否
+- 授权：包内 LICENSE 为 MIT License（Copyright (c) 2026 TapTap）。README.zh.md 有 MIT 徽章。以各站点条款为准。
+- 依赖与权限（仅文档所述，本仓库不安装、不登录、不执行）：
+  1. 不要写成已在本用户环境执行。不写入任何凭证。
+  2. npm 分发版要求 Node.js v16+。官方文档首页的安装命令仍是 `npm i -g @taptap/cli --registry=https://registry.npmjs.org/`（同页 pnpm 示例同样带该 registry），并写明更新需要能访问 npm registry 和全局 npm 包写入权限。包内 README.zh.md 的 npm 安装示例是 `npm i -g @taptap/cli`，没有 `--registry`。两处写法如实记下。
+  3. 需已注册并完成必要认证的 TapTap 开发者账号。官方首页写 `taptap-cli auth login` 会在本地保存凭据；README.zh.md 的 `auth login` 行写「在本机保存登录凭证（token）」。
+  4. 官方首页写 AI 能力说明（Skill）随 CLI 一起提供，并与当前 CLI 版本严格对应。查看用 `taptap-cli skills list`，更新并同步用 `taptap-cli update`。README.zh.md 仍写可运行 `npx skills add taptap/cli -a universal`。
+  5. 官方首页和命令参考仍把写操作的 `--dry-run` 写成预览，把 `--yes` 写成确认后执行的示例。这是文档写法，不是本仓库已执行的结果。
+
+### 本条来源链接
+
+- 官方文档（developer.taptap.cn）：<https://developer.taptap.cn/v3/cli/>（2026-12-03 打开为 HTTP 200）
+- 官方更新日志（developer.taptap.cn）：<https://developer.taptap.cn/v3/cli/changelog/>（2026-12-03 打开为 HTTP 200）
+- 官方英文更新日志（developer.taptap.cn）：<https://developer.taptap.cn/v3/cli/en/changelog/>（2026-12-03 打开为 HTTP 200）
+- 官方命令参考（developer.taptap.cn）：<https://developer.taptap.cn/v3/cli/command-reference/>（2026-12-03 打开为 HTTP 200。页面文本有上述 profile 命令；没有 `app +readiness`，也没有 `get-privacy-progress`）
+- 官方 Skill 参考（developer.taptap.cn）：<https://developer.taptap.cn/v3/cli/skill-reference/>（2026-12-03 打开为 HTTP 200）
+- npm registry 元数据（registry.npmjs.org）：<https://registry.npmjs.org/@taptap/cli>（2026-12-03 打开为 HTTP 200。据此读取 `dist-tags.latest` 与 version time）
+- npm 包页（www.npmjs.com）：<https://www.npmjs.com/package/@taptap/cli>。2026-12-03 直接请求为 HTTP 403，不记成页面不存在。
+- 包内 CHANGELOG（cdn.jsdelivr.net）：<https://cdn.jsdelivr.net/npm/@taptap/cli@2026.12.1/CHANGELOG.md>（2026-12-03 打开为 HTTP 200）
+- 包内 README.zh.md（cdn.jsdelivr.net）：<https://cdn.jsdelivr.net/npm/@taptap/cli@2026.12.1/README.zh.md>（2026-12-03 打开为 HTTP 200）
+- 包内 LICENSE（cdn.jsdelivr.net）：<https://cdn.jsdelivr.net/npm/@taptap/cli@2026.12.1/LICENSE>（2026-12-03 打开为 HTTP 200，MIT License）
+- 包内 affordance/qualification.md（cdn.jsdelivr.net）：<https://cdn.jsdelivr.net/npm/@taptap/cli@2026.12.1/affordance/qualification.md>（2026-12-03 打开为 HTTP 200）
+- 不作为来源：<https://github.com/taptap/cli>（2026-12-03 打开为 HTTP 404）
+
+### pixelsmith v0.1.1
+
+- 资源：pixelsmith v0.1.1（仓库 lightvu25/pixelsmith）
+- 类型：像素画清理/调色盘锁定/补丁动画 CLI + Agent Skill，不是基础查阅文档，也不是官方 Codex/Cocos 产品
+- 评估：文档核对
+- 采用结论：相对已记录的 v0.1.0，版本依据是 git tag / GitHub Release `v0.1.1`，不是 `v0.2.0`。这一 tag 把画风一致性从项目 `style.json` 扩展到 `brief.json`。tag 上 CHANGELOG.md 的 `## 0.2.0`（Smoother animation and a settings file）写：`pixelsmith brief init/ask/set/show/check/prompt/fill`，未填字段变成 agent 向用户提出的问题，不擅自猜测；`clean --brief` 与 `anim new --brief` 读取它。同一节写动画风格 `sketch` / `limited` / `smooth` / `snappy`（`snappy` 写明 hit-stop；`sketch` 是只有关键姿势、检查放宽），`anim build --keys-only` 只构建关键姿势的素描通过，平滑度 lint `no-ease` / `too-few-frames` / `uniform-timing`（除非风格要求，否则关闭），以及 `anim retime`（拉长极端帧、沿曲线缓动一段，或设定帧率，不改像素）。这些对应画风一致性与手感/时序可复查，不是换一个生成模型。同一文件在 `## 0.2.0` 之上还有 `## Unreleased`，开头写 “Motion analysis, brief wiring, and evaluation tooling”。这是 tag v0.1.1 树上 CHANGELOG.md 里的 Unreleased 节，不是另有更新的 Release。该节里的评测数字不写成我方实测，也不当作采用理由。作者自己列出的限制，本条不改写成已验证：尚无公开发表的 agent 评测，也尚无人工运动评分，视觉平滑度主张仍等待盲目人工评分；清洗对比图是模拟损坏（`examples/slime/make_dirty.py`），不是真实模型输出；调色盘提取是启发式；lint 不是审美判断，运动检查对肢体弧线相对直线、躯干自遮挡、旋转、调色盘循环，以及时长被缓动时的刚性零重叠运动仍盲；in-between 像素仍由 agent 写；Aseprite 集成仍是基于文件的 GIF、PNG 和 JSON，尚无原生 `.aseprite` 写出，导入步骤也未在 CI 里对每个 Aseprite 版本核实；Unity 导入器未在真实 Unity 项目中测试，也未在 CI 中编译。Roadmap 写引擎适配目前止于 Unity，Godot 等仍是计划。已核 README 与 SKILL.md 点名 Aseprite 和 Unity，没有点名 Cocos Creator，也没有点名微信、TapTap 等小游戏导入，本条不得记成兼容 Cocos。导出的 PNG/精灵表能否按项目需要导入 Creator，待确认。未在本用户项目试用。文档回归如实记下：v0.1.1 README 的安装命令和 CI 徽章把仓库写成 `https://github.com/<your-username>/pixelsmith`，这是占位符，不改写成已指向 lightvu25。
+- 发布/更新日：本条以 git tag / GitHub Release `v0.1.1` 为准。2026-12-03 的标签页与 Tags API 只有 `v0.1.1` 和 `v0.1.0`，没有 tag 或 Release `v0.2.0`。GitHub API `git/ref/tags/v0.1.1` 的 object type 为 commit，SHA 为 `de3896ee20210872a1597902d0d5a4730139f354`，没有附注标签可再剥一层；该 SHA 与 commits/v0.1.1.atom 最新提交一致。提交说明为 “chore: expand .gitignore for eval outputs, Windows, IDEs, and Unity”，提交时间 2026-12-02T04:23:58Z（Asia/Shanghai 为 2026-12-02 12:23）。Release API 的 `name` 为 PixelsmithBeta，`tag_name` 为 `v0.1.1`，`published_at` 为 2026-12-02T04:31:11Z（Asia/Shanghai 为 2026-12-02 12:31），`body` 为空字符串，`prerelease` 为 true，`draft` 为 false，`target_commitish` 为分支名 `main`。releases.atom 该条目 `updated` 同为 2026-12-02T04:31:11Z，标题 PixelsmithBeta，正文 “No content.”。tag 上 `pyproject.toml` 的 `project.version` 是 `0.2.0`。同 tag 的 CHANGELOG.md 已有 `## 0.2.0`，其上还有 `## Unreleased`。这是版本号不一致，不把本条写成已发布 tag 或 Release `v0.2.0`。
+- 来源链接：见下方本条来源链接。下列链接均在 2026-12-03 打开。除仓库首页、Release 页、标签页和 atom 外，源码与文档链接都指向 tag `v0.1.1`。
+- 核实日（Asia/Shanghai）：2026-12-03
+- 引擎版本与平台：已核 README 与 SKILL.md 点名 Aseprite 与 Unity，未点名 Cocos Creator，也未点名微信、TapTap 等小游戏目标。Roadmap 写引擎适配目前止于 Unity，Godot 等仍是计划。目标平台待确认。Creator 兼容性待确认。
+- 是否已在项目试用：否
+- 是否已安装：否
+- 授权：tag v0.1.1 的 LICENSE 为 MIT License（Copyright (c) 2026 pixelsmith contributors）。README 的 License 节写 MIT。以各站点条款为准。
+- 依赖与权限（仅文档所述，本仓库不安装、不执行）：
+  1. 不要写成已在本用户环境执行。
+  2. 文档 Install 写 clone 后 `pip install .`，注释为 Python 3.12+，依赖只有 Pillow 和 numpy。clone 地址在 README 里是占位符 `https://github.com/<your-username>/pixelsmith`，CI 徽章链接同一占位符。不把该命令改写成 lightvu25。
+  3. tag 上 `pyproject.toml` 的 `requires-python` 为 `>=3.12`，依赖为 Pillow 与 numpy。徽章也写 Python 3.12+。
+  4. Limitations 写在 Linux 和 Windows 上用 Python 3.12 本地测过；macOS 也写进 `.github/workflows/ci.yml`，但作者写明 GitHub Actions matrix 还没在 GitHub 上跑过。这是作者陈述，不是本仓库实测。
+  5. 技能仍在 `skills/pixelsmith/SKILL.md`。文档示例是把该目录复制到 agent 的 skills 目录（Claude Code 示例为 `cp -r skills/pixelsmith ~/.claude/skills/pixelsmith`，同节也写了 `~/.claude/skills/` 与项目内 `<project>/.claude/skills/`）。未提供独立的 `codex plugin marketplace` 命令。
+
+### 本条来源链接
+
+- 仓库（github.com/lightvu25）：<https://github.com/lightvu25/pixelsmith>（2026-12-03 打开为 HTTP 200）
+- Release v0.1.1（github.com/lightvu25）：<https://github.com/lightvu25/pixelsmith/releases/tag/v0.1.1>（2026-12-03 打开为 HTTP 200）
+- 标签页（github.com/lightvu25）：<https://github.com/lightvu25/pixelsmith/tags>（2026-12-03 打开为 HTTP 200；页面上的 release 链接只有 `v0.1.1` 和 `v0.1.0`）
+- Tags API（api.github.com）：<https://api.github.com/repos/lightvu25/pixelsmith/tags?per_page=10>（2026-12-03 打开为 HTTP 200；返回的 tag 只有 `v0.1.1` 与 `v0.1.0`）
+- Releases API（api.github.com）：<https://api.github.com/repos/lightvu25/pixelsmith/releases/tags/v0.1.1>（2026-12-03 打开为 HTTP 200；`published_at` 2026-12-02T04:31:11Z，`prerelease` true，`body` 为空）
+- releases.atom（github.com/lightvu25）：<https://github.com/lightvu25/pixelsmith/releases.atom>（2026-12-03 打开为 HTTP 200；v0.1.1 条目标题 PixelsmithBeta，正文 “No content.”，`updated` 2026-12-02T04:31:11Z）
+- git ref（api.github.com）：<https://api.github.com/repos/lightvu25/pixelsmith/git/ref/tags/v0.1.1>（2026-12-03 打开为 HTTP 200；object type 为 commit，SHA `de3896ee20210872a1597902d0d5a4730139f354`）
+- commits atom（github.com/lightvu25）：<https://github.com/lightvu25/pixelsmith/commits/v0.1.1.atom>（2026-12-03 打开为 HTTP 200；最新提交为上述 SHA）
+- git tag 树 v0.1.1（github.com/lightvu25）：<https://github.com/lightvu25/pixelsmith/tree/v0.1.1>（2026-12-03 打开为 HTTP 200）
+- LICENSE（tag v0.1.1 raw）：<https://raw.githubusercontent.com/lightvu25/pixelsmith/v0.1.1/LICENSE>（2026-12-03 打开为 HTTP 200，MIT License）
+- README（tag v0.1.1 raw）：<https://raw.githubusercontent.com/lightvu25/pixelsmith/v0.1.1/README.md>（2026-12-03 打开为 HTTP 200）
+- CHANGELOG（tag v0.1.1 raw）：<https://raw.githubusercontent.com/lightvu25/pixelsmith/v0.1.1/CHANGELOG.md>（2026-12-03 打开为 HTTP 200）
+- pyproject.toml（tag v0.1.1 raw）：<https://raw.githubusercontent.com/lightvu25/pixelsmith/v0.1.1/pyproject.toml>（2026-12-03 打开为 HTTP 200，`project.version` 为 `0.2.0`）
+- SKILL.md（tag v0.1.1 raw）：<https://raw.githubusercontent.com/lightvu25/pixelsmith/v0.1.1/skills/pixelsmith/SKILL.md>（2026-12-03 打开为 HTTP 200）
+
+### game-polish v7.2
+
+- 资源：game-polish v7.2（仓库 nhnpro/game-polish）
+- 类型：引擎无关的游戏 UI/UX 与手感（game feel）Agent Skill（checklists + 核查脚本），不是基础查阅文档，也不是官方 Codex/Cocos 产品
+- 评估：文档核对
+- 采用结论：相对 2026-12-02 已记录的 v4.1，本条以 git tag `v7.2` 为准。同一天的 v5.0–v7.1 不另开条目，也不把这些中间版本标签说明里对具体作品的拆解当作采用理由。v7.2 README 相对 v4.1 的可复用流程增量是：流程从两阶段灰盒优先扩成三阶段 From-Scratch Pipeline，新增 Stage 0（多屏信息架构、`screen_flow.json` 导航图、4-plane HUD 分配、60-30-10 art bible、Style Anchor、component kit），以及 `init_game_ui.py` 脚手架和 `check_flow_graph.py`。后者的文档写 `launch -> play <= 2` taps、0 unreachable/dead-end screens、guarded destructive edges。Stage A/B、三个 profile（`greybox` / `prototype` / `ship`）和 Geometry Gate 适配器集合与 v4.1 同类。安装说明仍点名 Cursor / Codex / Antigravity 及其他 agent，以及 `python3 tools/package_skill.py --zip`。README 的清单条数、规则条数和 Maintain & Verify 中的自评数字不写成我方实测，也不当作采用理由。未在本用户项目试用。
+- 发布/更新日：git tag `v7.2` 是附注标签。标签对象 SHA 为 `77b7a225c6647d3bd64c0d296741b864785318da`，解开后指向 commit `d02949b2406072f4843e8e097fcd2114b03b4061`。标签说明为 “game-polish v7.2”，标签日期 2026-12-02T09:12:47Z（Asia/Shanghai 为 2026-12-02 17:12）。commits/v7.2.atom 最新提交即该 SHA，说明为 “v7.2: game-art-craft §12 — natural sculpted rims, seamless nav rails, true Z-depth, single focal point & diegetic framing”。SKILL.md frontmatter 的 license 为 MIT，`metadata.version` 为 "7.2"。tag 上没有 CHANGELOG.md，raw 请求为 HTTP 404，正文为 “404: Not Found”，不伪造更新日志。releases.atom 有 v7.2 条目：`updated` 2026-12-02T09:12:47Z，标题 v7.2，正文 “game-polish v7.2”。同日 GitHub Releases API 列表为 HTTP 200 且正文 `[]`，`https://api.github.com/repos/nhnpro/game-polish/releases/tags/v7.2` 为 HTTP 404。因此本条版本依据是 git tag v7.2，不记成已存在的 GitHub Release 对象。HTML `releases/tag/v7.2` 为 HTTP 200。v5.0–v7.1 的附注标签日期都在 2026-12-02（UTC），不另开条目。
+- 来源链接：见下方本条来源链接。除另行注明的 404 外，下列链接均在 2026-12-03 打开为 HTTP 200。除仓库首页、atom 和 API 外，源码与文档链接都指向 tag `v7.2`。
+- 核实日（Asia/Shanghai）：2026-12-03
+- 引擎版本与平台：README 称核心规则引擎无关（度量、比例、时序、行为）。现成 Geometry Gate 适配器为 Web、Godot 4、Unity 6/7、Unreal Engine 5。SKILL.md 写规则可用于任何引擎或语言，并写 `examples/` 只是网页。已核 README 与 SKILL.md 没有点名 Cocos Creator，也没有点名微信、TapTap 等小游戏，本条不得记成兼容 Cocos。目标平台待确认。Creator 兼容性待确认。
+- 是否已在项目试用：否
+- 是否已安装：否
+- 授权：tag v7.2 的 LICENSE 为 MIT License（Copyright (c) 2026 nhnpro）。SKILL.md frontmatter 的 license 为 MIT，`metadata.version` 为 "7.2"。以各站点条款为准。
+- 依赖与权限（仅文档所述，本仓库不安装、不执行）：
+  1. 不要写成已在本用户环境执行。不要安装或执行其 Python 或 Playwright 脚本。
+  2. 文档 Install 写可用 `python3 tools/package_skill.py --zip` 打出技能目录或 zip。
+  3. Claude Code：把 `dist/game-polish/`（或 `SKILL.md`、`LICENSE`、`checklists/`、`references/`、`scripts/`、`schemas/`、`examples/`、`sources.md`）复制到 `~/.claude/skills/game-polish/`。
+  4. Agents CLI：文档写可用 `npx skills` 从本仓库或 `dist/game-polish/` 安装。
+  5. Cursor / Codex / Antigravity 及其他 agent：把打包后的目录放到工作区或 skills 目录，并让 agent 在做游戏 UI 或反馈工作前先读 `SKILL.md`。
+  6. 网页侧 Geometry Gate 检查脚本写明使用 Playwright。文档中的原生适配器目录为 Godot、Unity 与 Unreal。
+
+### 本条来源链接
+
+- 仓库（github.com/nhnpro）：<https://github.com/nhnpro/game-polish>（2026-12-03 打开为 HTTP 200）
+- git tag 树 v7.2（github.com/nhnpro）：<https://github.com/nhnpro/game-polish/tree/v7.2>（2026-12-03 打开为 HTTP 200；按附注标签解开的提交为 `d02949b2406072f4843e8e097fcd2114b03b4061`。本条版本依据是这个 git tag）
+- 标签页 URL（不是正式 GitHub Release 对象）：<https://github.com/nhnpro/game-polish/releases/tag/v7.2>（2026-12-03 打开为 HTTP 200。同日 Releases API 列表为空，`releases/tags/v7.2` 为 HTTP 404）
+- Releases API 列表（api.github.com）：<https://api.github.com/repos/nhnpro/game-polish/releases?per_page=5>（2026-12-03 打开为 HTTP 200，正文 `[]`）
+- 按 tag 取 Release（api.github.com，不存在）：<https://api.github.com/repos/nhnpro/game-polish/releases/tags/v7.2>（2026-12-03 打开为 HTTP 404）
+- releases.atom（github.com/nhnpro）：<https://github.com/nhnpro/game-polish/releases.atom>（2026-12-03 打开为 HTTP 200；v7.2 条目 `updated` 2026-12-02T09:12:47Z，标题 v7.2，正文 “game-polish v7.2”）
+- commits atom（github.com/nhnpro）：<https://github.com/nhnpro/game-polish/commits/v7.2.atom>（2026-12-03 打开为 HTTP 200；最新提交为上述 SHA）
+- git tag 对象（api.github.com）：<https://api.github.com/repos/nhnpro/game-polish/git/ref/tags/v7.2>（2026-12-03 打开为 HTTP 200；object type 为 tag，SHA `77b7a225c6647d3bd64c0d296741b864785318da`，再解开为上述 commit）
+- LICENSE（tag v7.2 raw）：<https://raw.githubusercontent.com/nhnpro/game-polish/v7.2/LICENSE>（2026-12-03 打开为 HTTP 200，MIT License）
+- README（tag v7.2 raw）：<https://raw.githubusercontent.com/nhnpro/game-polish/v7.2/README.md>（2026-12-03 打开为 HTTP 200）
+- SKILL.md（tag v7.2 raw）：<https://raw.githubusercontent.com/nhnpro/game-polish/v7.2/SKILL.md>（2026-12-03 打开为 HTTP 200，frontmatter license MIT，metadata.version "7.2"）
+- CHANGELOG.md（tag v7.2 raw，不存在）：<https://raw.githubusercontent.com/nhnpro/game-polish/v7.2/CHANGELOG.md>（2026-12-03 打开为 HTTP 404，正文 “404: Not Found”）

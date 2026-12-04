@@ -790,3 +790,84 @@
 - README（tag v7.2 raw）：<https://raw.githubusercontent.com/nhnpro/game-polish/v7.2/README.md>（2026-12-03 打开为 HTTP 200）
 - SKILL.md（tag v7.2 raw）：<https://raw.githubusercontent.com/nhnpro/game-polish/v7.2/SKILL.md>（2026-12-03 打开为 HTTP 200，frontmatter license MIT，metadata.version "7.2"）
 - CHANGELOG.md（tag v7.2 raw，不存在）：<https://raw.githubusercontent.com/nhnpro/game-polish/v7.2/CHANGELOG.md>（2026-12-03 打开为 HTTP 404，正文 “404: Not Found”）
+
+## 2026-12-04 新增
+
+本轮 2 条。不是基础查阅资源，不进入基础查阅资源表。评估为文档核对。未在项目试用。未安装。以下依赖与权限只记录已打开文档里的原句，本仓库不安装、不执行。
+
+### pixelsmith v0.2.0
+
+- 资源：pixelsmith v0.2.0（仓库 lightvu25/pixelsmith）
+- 类型：像素画清理/调色盘锁定/补丁动画 CLI + Agent Skill，不是基础查阅文档，也不是官方 Codex/Cocos 产品
+- 评估：文档核对
+- 采用结论：相对已记录的 v0.1.1，版本依据是 git tag / GitHub Release `v0.2.0`。本条采用理由只写这一 tag / Release 树上相对 v0.1.1 的可复查流程增量，对应画风一致性与可复查导出，不是换一个生成模型。以 Release 正文以及 tag 上 README、SKILL.md 实际写出的能力为准：语义解剖（稳定部件 ID、层次、关节、重叠、分离、遮挡与空腔，`pixelsmith anatomy check|preview|lock`）；渲染层与底涂契约（隐藏前景层时保持连续性，`pixelsmith layers propose|check|preview`，分层动画与隔离回放）；分层 PNG 导出（`pixelsmith-layer-manifest/1` 的 `manifest.json` 与 `layers/<layer_id>/frame_NNN.png`，同时保留扁平 frames/sheet/GIF；文档写对每帧做 RGBA 合成等价检查）。tag 与 Release 是 `v0.2.0`，`pyproject.toml` 的 `project.version` 也是 `0.2.0`；但 tag 上 CHANGELOG.md 把 Semantic Anatomy（M1）、Render Layers & Underpainting（M2）、Layered PNG Export（M3-A）以及运动分析写在 `## Unreleased` 下，而 `## 0.2.0` 仍是旧的 “Smoother animation and a settings file”（brief.json、animation styles、`anim retime` 等）。这些 `## 0.2.0` 旧内容在 v0.1.1 的树上已经出现过，并已写入 2026-12-03 的 v0.1.1 条目，不作为本条新的采用理由。`## Unreleased` 不是另有已发布 tag 或 Release `v0.3.0`。作者释放正文和 CHANGELOG 里的评测数字是作者陈述，不写成我方实测，也不当作采用理由，包括 held-out 8/8、0 false positives、249 passed / 2 skipped、0 pixel differences，以及 clean archive 在新虚拟环境通过。作者自己列出的限制，本条不改写成已验证：lint 检查一致性而非审美；原生 `.aseprite` 写出仍推迟；Unity 测试未在 CI 中编译；README 写在 Windows + Python 3.14 上验证过，CHANGELOG 的 Unreleased 节也写 verified on Windows + Python 3.14，与安装注释的 Python 3.12+ 并存；视觉运动质量按作者原文仍待人工评阅（Unreleased 节写 “visual motion quality remains pending human review where noted”）。文档回归如实记下，不作为主要采用理由：v0.2.0 README 的安装命令已改为 `git clone https://github.com/lightvu25/pixelsmith.git && cd pixelsmith` 然后 `pip install .`，不再使用 v0.1.1 README 里的占位符 `https://github.com/<your-username>/pixelsmith`。已核 README 与 SKILL.md 点名 Aseprite 与 Unity（SKILL description 点名 Aseprite 与 Unity 2D），没有点名 Cocos Creator，也没有点名微信、TapTap 等小游戏，本条不得记成兼容 Cocos。未在本用户项目试用。未安装。
+- 发布/更新日：本条以 git tag / GitHub Release `v0.2.0` 为准。git tag `v0.2.0` 是轻量标签。`git/ref/tags/v0.2.0` 的 object type 为 commit，SHA 为 `0295f6c1689036682efc456c00b8f2636fcd2144`，没有附注标签可再剥一层。该提交说明为 “M3: implement layered PNG export, manifest verification, and clean archive gate”，提交时间 2026-12-03T11:53:24Z（Asia/Shanghai 为 2026-12-03 19:53）。commits/v0.2.0.atom 最新提交即该 SHA，说明同为该句。Release API 的 `tag_name` 为 v0.2.0，`name` 为 pixelsmith，`published_at` 为 2026-12-03T13:43:44Z（Asia/Shanghai 为 2026-12-03 21:43），`prerelease` 为 true，`draft` 为 false，`target_commitish` 为分支名 `main`。releases.atom 该条目标题 pixelsmith，`updated` 同为 2026-12-03T13:43:44Z。tag 上 `pyproject.toml` 的 `project.version` 是 `0.2.0`。同 tag 的 CHANGELOG.md 已有 `## 0.2.0`，其上还有 `## Unreleased`。这是 changelog 节与已发布 tag 的错位，不把 `## Unreleased` 写成另有 tag 或 Release `v0.3.0`。2026-12-04 的 Tags API 只有 `v0.2.0`、`v0.1.1`、`v0.1.0`，没有更新的 tag。
+- 来源链接：见下方本条来源链接。下列链接均在 2026-12-04 打开。除仓库首页、Release 页、标签页和 atom 外，源码与文档链接都指向 tag `v0.2.0`。
+- 核实日（Asia/Shanghai）：2026-12-04
+- 引擎版本与平台：已核 README 与 SKILL.md 点名 Aseprite 与 Unity（SKILL description 点名 Unity 2D），未点名 Cocos Creator，也未点名微信、TapTap 等小游戏目标。目标平台待确认。Creator 兼容性待确认。
+- 是否已在项目试用：否
+- 是否已安装：否
+- 授权：tag v0.2.0 的 LICENSE 为 MIT License（Copyright (c) 2026 pixelsmith contributors）。README 的 License 节写 MIT。以各站点条款为准。
+- 依赖与权限（仅文档所述，本仓库不安装、不执行）：
+  1. 不要写成已在本用户环境执行。不要安装或执行该项目的 Python 包、测试或脚本。
+  2. 文档 Install 写 `git clone https://github.com/lightvu25/pixelsmith.git && cd pixelsmith` 后 `pip install .`，注释为 Python 3.12+（Linux、macOS、Windows），只用 Pillow 和 numpy。
+  3. tag 上 `pyproject.toml` 的 `requires-python` 为 `>=3.12`，依赖为 Pillow 与 numpy。徽章也写 Python 3.12+。
+  4. README 的 Notes & Limitations 写在 Windows + Python 3.14 上验证过。CHANGELOG 的 Unreleased 节也写 verified on Windows + Python 3.14。这与安装注释的 Python 3.12+ 并存。这是作者陈述，不是本仓库实测。
+  5. 技能仍在 `skills/pixelsmith/SKILL.md`。安装示例仍是复制到 agent skills 目录。Claude Code：`cp -r skills/pixelsmith ~/.claude/skills/pixelsmith`。Gemini / Antigravity / 项目内：`cp -r skills/pixelsmith .agent/skills/pixelsmith`。未提供独立的 `codex plugin marketplace` 命令。
+
+### 本条来源链接
+
+- 仓库（github.com/lightvu25）：<https://github.com/lightvu25/pixelsmith>（2026-12-04 打开为 HTTP 200）
+- Release v0.2.0（github.com/lightvu25）：<https://github.com/lightvu25/pixelsmith/releases/tag/v0.2.0>（2026-12-04 打开为 HTTP 200）
+- 标签页（github.com/lightvu25）：<https://github.com/lightvu25/pixelsmith/tags>（2026-12-04 打开为 HTTP 200）
+- Tags API（api.github.com）：<https://api.github.com/repos/lightvu25/pixelsmith/tags?per_page=10>（2026-12-04 打开为 HTTP 200；返回的 tag 只有 `v0.2.0`、`v0.1.1` 与 `v0.1.0`）
+- Releases API（api.github.com）：<https://api.github.com/repos/lightvu25/pixelsmith/releases/tags/v0.2.0>（2026-12-04 打开为 HTTP 200；`tag_name` v0.2.0，`name` pixelsmith，`published_at` 2026-12-03T13:43:44Z，`prerelease` true，`draft` false，`target_commitish` 为 `main`）
+- releases.atom（github.com/lightvu25）：<https://github.com/lightvu25/pixelsmith/releases.atom>（2026-12-04 打开为 HTTP 200；v0.2.0 条目标题 pixelsmith，`updated` 2026-12-03T13:43:44Z）
+- git ref（api.github.com）：<https://api.github.com/repos/lightvu25/pixelsmith/git/ref/tags/v0.2.0>（2026-12-04 打开为 HTTP 200；object type 为 commit，SHA `0295f6c1689036682efc456c00b8f2636fcd2144`）
+- commits atom（github.com/lightvu25）：<https://github.com/lightvu25/pixelsmith/commits/v0.2.0.atom>（2026-12-04 打开为 HTTP 200；最新提交为上述 SHA，说明 “M3: implement layered PNG export, manifest verification, and clean archive gate”）
+- git tag 树 v0.2.0（github.com/lightvu25）：<https://github.com/lightvu25/pixelsmith/tree/v0.2.0>（2026-12-04 打开为 HTTP 200）
+- LICENSE（tag v0.2.0 raw）：<https://raw.githubusercontent.com/lightvu25/pixelsmith/v0.2.0/LICENSE>（2026-12-04 打开为 HTTP 200，MIT License）
+- README（tag v0.2.0 raw）：<https://raw.githubusercontent.com/lightvu25/pixelsmith/v0.2.0/README.md>（2026-12-04 打开为 HTTP 200）
+- CHANGELOG（tag v0.2.0 raw）：<https://raw.githubusercontent.com/lightvu25/pixelsmith/v0.2.0/CHANGELOG.md>（2026-12-04 打开为 HTTP 200）
+- pyproject.toml（tag v0.2.0 raw）：<https://raw.githubusercontent.com/lightvu25/pixelsmith/v0.2.0/pyproject.toml>（2026-12-04 打开为 HTTP 200，`project.version` 为 `0.2.0`）
+- SKILL.md（tag v0.2.0 raw）：<https://raw.githubusercontent.com/lightvu25/pixelsmith/v0.2.0/skills/pixelsmith/SKILL.md>（2026-12-04 打开为 HTTP 200）
+
+### game-polish v8.1
+
+- 资源：game-polish v8.1（仓库 nhnpro/game-polish）
+- 类型：引擎无关的游戏 UI/UX 与手感（game feel）Agent Skill（checklists + 核查脚本），不是基础查阅文档，也不是官方 Codex/Cocos 产品
+- 评估：文档核对
+- 采用结论：相对 2026-12-03 已记录的 v7.2，本条以 git tag `v8.1` 为准。v7.3、v7.4、v7.5、v8.0 为同一窗口（均在 2026-12-03 UTC）的中间标签，不另开条目，合并写入本条。标签说明、展示案例、具体作品拆解和自评分数不作为采用理由。采用理由只写 README「What is in it」与 SKILL 相对 v7.2 的可复用流程增量。其一，Stage A 在 Responsive Relayout 之外，README「What is in it」写成 Responsive Relayout 与 PC↔Mobile Topology Inversion，即文档中的跨平台拓扑反转流程，不写成已适配某个小游戏平台或 Cocos。SKILL frontmatter description 没有单独点名这一短语；SKILL 正文 Stage A 第 4 步仍写 Responsive Test & Relayout / Restructure，并写 topology breaks 时重排。`references/adaptive-responsive.md` 的 §13 标题是 “Invert control topology across PC and mobile instead of shrinking desktop HUDs”。该节里对具体商业作品的点名不作为采用理由。其二，Stage B 新增强制 De-Webification Pass，把 SaaS 顶栏、pill badge、原生下拉、空图标盒等网页骨架转成游戏 UI 工艺检查。README 把 `check_static.py` 写成 static slop 与 De-Webification 扫描，并写明包含 native `<select>`、kebab、pill-badge，以及 `Active`/`Inactive` 状态徽章。SKILL 正文 Stage B 第 6 步与第 18 条 non-negotiable 也写 De-Webification。其三，运行时检查在已有 Playwright Geometry Gate 之上，README 写 `check_web_runtime.py` 增加 `--walk-screens` 多页/标签遍历与 `--probe-triggers` 模态检查。SKILL 正文 Stage B 第 7 步的示例命令包含 `--walk-screens`。同 tag 的脚本参数说明把 `--walk-screens` 写成点击每个主导航标签并检查几何，把 `--probe-triggers` 写成在 `--walk-screens` 期间点击选择器以检查打开的模态。其四，README「What is in it」新增 `scripts/bake_ui_textures.py`，写成程序化无缝纹理与 9-slice chrome 烘焙脚本。该文件在 tag 上存在。文件开头文档字符串仍写 “game-polish (v7.5)” 并列出 6 个主题，同文件的预设表另有 `hextech-brass`。不把 README 的主题数量、清单条数或规则条数写成我方清点，也不安装或执行该脚本。README 与展示里的 15/15、0-Defect Walk、checklist 条数、规则条数、evals 分数等是作者陈述，不写成我方实测，也不当作采用理由。未在本用户项目试用。
+- 发布/更新日：git tag `v8.1` 是附注标签。标签对象 SHA 为 `90cfa5ebd9533bbbaab5893fe0d009e40dbbe29b`，解开后指向 commit `d32eec4055924a42a6aa7d5a3d9feaf23f4a1027`。标签日期 2026-12-03T09:47:14Z（Asia/Shanghai 为 2026-12-03 17:47）。标签说明为 “game-polish v8.1: Riot TFT PC & Mobile cross-platform architecture, hextech-brass 9-slice baker preset & auto-battler genre”。这是标签说明，不把其中的具体作品拆解当作采用理由。commits/v8.1.atom 最新提交即该 SHA，提交时间 2026-12-03T09:47:13Z。SKILL.md frontmatter 的 license 为 MIT，`metadata.version` 为 "8.1"。README 标题为 game-polish (v8.1)。tag 上没有 CHANGELOG.md，raw 请求为 HTTP 404，正文为 “404: Not Found”，不伪造更新日志。2026-12-04 已认证的 GitHub Releases API 列表为空（0 条）。同日 `https://api.github.com/repos/nhnpro/game-polish/releases?per_page=5` 为 HTTP 200，正文 `[]`。`https://api.github.com/repos/nhnpro/game-polish/releases/tags/v8.1` 为 HTTP 404，正文 “Not Found”。因此本条版本依据是 git tag v8.1，不记成已存在的 GitHub Release 对象。HTML `releases/tag/v8.1` 为 HTTP 200。releases.atom 有 v8.1 条目：`updated` 2026-12-03T09:47:14Z，标题 v8.1。同一窗口的中间附注标签日期为 v7.3 `2026-12-03T03:36:35Z`、v7.4 `2026-12-03T05:12:02Z`、v7.5 `2026-12-03T06:37:28Z`、v8.0 `2026-12-03T07:55:34Z`，均在 2026-12-03（UTC），不另开条目。
+- 来源链接：见下方本条来源链接。除另行注明的 404 外，下列链接均在 2026-12-04 打开为 HTTP 200。除仓库首页、atom 和 API 外，源码与文档链接都指向 tag `v8.1`。
+- 核实日（Asia/Shanghai）：2026-12-04
+- 引擎版本与平台：README 称核心规则引擎无关（度量、比例、时序、行为）。现成 Geometry Gate 适配器仍为 Web、Godot 4、Unity 6/7、Unreal Engine 5。SKILL.md 写规则可用于任何引擎或语言，并写 `examples/` 只是网页。已核 README 与 SKILL.md 没有点名 Cocos Creator，也没有点名微信、TapTap 等小游戏，本条不得记成兼容 Cocos。目标平台待确认。Creator 兼容性待确认。
+- 是否已在项目试用：否
+- 是否已安装：否
+- 授权：tag v8.1 的 LICENSE 为 MIT License（Copyright (c) 2026 nhnpro）。SKILL.md frontmatter 的 license 为 MIT，`metadata.version` 为 "8.1"。以各站点条款为准。
+- 依赖与权限（仅文档所述，本仓库不安装、不执行）：
+  1. 不要写成已在本用户环境执行。不要安装或执行其 Python 或 Playwright 脚本，包括 `scripts/bake_ui_textures.py`。
+  2. 文档 Install 写可用 `python3 tools/package_skill.py --zip` 打出技能目录或 zip。
+  3. Claude Code：把 `dist/game-polish/`（或 `SKILL.md`、`LICENSE`、`checklists/`、`references/`、`scripts/`、`schemas/`、`examples/`、`sources.md`）复制到 `~/.claude/skills/game-polish/`。
+  4. Agents CLI：文档写可用 `npx skills` 从本仓库或 `dist/game-polish/` 安装。
+  5. Cursor / Codex / Antigravity 及其他 agent：把打包后的目录放到工作区或 skills 目录，并让 agent 在做游戏 UI 或反馈工作前先读 `SKILL.md`。
+  6. 网页侧 Geometry Gate 检查脚本写明使用 Playwright。文档中的原生适配器目录为 Godot、Unity 与 Unreal。
+
+### 本条来源链接
+
+- 仓库（github.com/nhnpro）：<https://github.com/nhnpro/game-polish>（2026-12-04 打开为 HTTP 200）
+- git tag 树 v8.1（github.com/nhnpro）：<https://github.com/nhnpro/game-polish/tree/v8.1>（2026-12-04 打开为 HTTP 200；按附注标签解开的提交为 `d32eec4055924a42a6aa7d5a3d9feaf23f4a1027`。本条版本依据是这个 git tag）
+- 标签页 URL（不是正式 GitHub Release 对象）：<https://github.com/nhnpro/game-polish/releases/tag/v8.1>（2026-12-04 打开为 HTTP 200。同日已认证 Releases API 列表为空，`releases/tags/v8.1` 为 HTTP 404）
+- Releases API 列表（api.github.com）：<https://api.github.com/repos/nhnpro/game-polish/releases?per_page=5>（2026-12-04 打开为 HTTP 200，正文 `[]`。已认证的 list_releases 同日也是 0 条）
+- 按 tag 取 Release（api.github.com，不存在）：<https://api.github.com/repos/nhnpro/game-polish/releases/tags/v8.1>（2026-12-04 打开为 HTTP 404，正文 “Not Found”）
+- releases.atom（github.com/nhnpro）：<https://github.com/nhnpro/game-polish/releases.atom>（2026-12-04 打开为 HTTP 200；v8.1 条目 `updated` 2026-12-03T09:47:14Z，标题 v8.1）
+- commits atom（github.com/nhnpro）：<https://github.com/nhnpro/game-polish/commits/v8.1.atom>（2026-12-04 打开为 HTTP 200；最新提交为上述 SHA）
+- git tag 对象（api.github.com）：<https://api.github.com/repos/nhnpro/game-polish/git/ref/tags/v8.1>（2026-12-04 打开为 HTTP 200；object type 为 tag，SHA `90cfa5ebd9533bbbaab5893fe0d009e40dbbe29b`，再解开为上述 commit）
+- LICENSE（tag v8.1 raw）：<https://raw.githubusercontent.com/nhnpro/game-polish/v8.1/LICENSE>（2026-12-04 打开为 HTTP 200，MIT License）
+- README（tag v8.1 raw）：<https://raw.githubusercontent.com/nhnpro/game-polish/v8.1/README.md>（2026-12-04 打开为 HTTP 200，标题 game-polish (v8.1)）
+- SKILL.md（tag v8.1 raw）：<https://raw.githubusercontent.com/nhnpro/game-polish/v8.1/SKILL.md>（2026-12-04 打开为 HTTP 200，frontmatter license MIT，metadata.version "8.1"）
+- CHANGELOG.md（tag v8.1 raw，不存在）：<https://raw.githubusercontent.com/nhnpro/game-polish/v8.1/CHANGELOG.md>（2026-12-04 打开为 HTTP 404，正文 “404: Not Found”）
+- check_static.py（tag v8.1 raw）：<https://raw.githubusercontent.com/nhnpro/game-polish/v8.1/scripts/check_static.py>（2026-12-04 打开为 HTTP 200。只读文档，未执行）
+- check_web_runtime.py（tag v8.1 raw）：<https://raw.githubusercontent.com/nhnpro/game-polish/v8.1/scripts/check_web_runtime.py>（2026-12-04 打开为 HTTP 200。只读参数说明，未执行）
+- bake_ui_textures.py（tag v8.1 raw）：<https://raw.githubusercontent.com/nhnpro/game-polish/v8.1/scripts/bake_ui_textures.py>（2026-12-04 打开为 HTTP 200。只读文档，未执行）
+- adaptive-responsive.md（tag v8.1 raw）：<https://raw.githubusercontent.com/nhnpro/game-polish/v8.1/references/adaptive-responsive.md>（2026-12-04 打开为 HTTP 200；§13 标题为跨 PC 与 mobile 的控制拓扑反转）

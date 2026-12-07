@@ -59,6 +59,9 @@
 2026-12-03 新增 game-polish v7.2（文档核对）。
 2026-12-04 新增 pixelsmith v0.2.0（文档核对）。
 2026-12-04 新增 game-polish v8.1（文档核对）。
+2026-12-07 新增 Funplay MCP for Cocos v0.7.8（文档核对）。
+2026-12-07 新增 music-skill v0.13.0（文档核对）。
+2026-12-07 新增 pixelcore v0.2.0（文档核对）。
 
 ## 本库校验
 

@@ -1050,3 +1050,90 @@
 - cli.py（tag v1.1.0 raw）：<https://raw.githubusercontent.com/lightvu25/pixelsmith/v1.1.0/src/pixelsmith/cli.py>（2026-12-10 打开为 HTTP 200。只读子命令说明，未执行）
 - qa.py（tag v1.1.0 raw）：<https://raw.githubusercontent.com/lightvu25/pixelsmith/v1.1.0/src/pixelsmith/qa.py>（2026-12-10 打开为 HTTP 200。只读 `check_grip_contracts`，未执行）
 - review_pack.py（tag v1.1.0 raw）：<https://raw.githubusercontent.com/lightvu25/pixelsmith/v1.1.0/src/pixelsmith/review_pack.py>（2026-12-10 打开为 HTTP 200。只读 `pixelsmith-acceptance/1`，未执行）
+
+## 2026-12-14 新增
+
+本轮 2 条。不是基础查阅资源，不进入基础查阅资源表。评估为文档核对。未在项目试用。未安装。以下依赖与权限只记录已打开文档里的原句，本仓库不安装、不下载 wheel、不执行 CLI，也不克隆第三方仓库。
+
+### pixelsmith v1.3.0
+
+- 资源：pixelsmith v1.3.0（仓库 lightvu25/pixelsmith）
+- 类型：像素画清理/调色盘锁定/补丁动画与场景运动 CLI + Agent Skill，不是基础查阅文档，也不是官方 Codex/Cocos 产品
+- 评估：文档核对
+- 采用结论：这是已记录的 pixelsmith v1.1.0（以及更早的 v0.1.0、v0.1.1、v0.2.0）的实质更新，不是新项目。同一发布窗口内的 v1.2.0 只在本条注明，不另开条目。采用理由只写 tag v1.3.0 上、相对知识库 2026-12-10 已记录 v1.1.0 的可复用流程增量，服务于画风/美术一致性与动作一致性检查。不提供玩法建议。CHANGELOG 里的作者自述不写成我方实测。本条不改写已有条目。1. v1.2.0 只作窗口说明。GitHub Release v1.2.0 的正文长度为 0。tag v1.3.0 的 CHANGELOG `## 1.2.0` 写自适应多尺度细节层级 `detail_hierarchy`（primary、secondary、tertiary、micro）、子层 `layers[].details[]`、四个通用算子 `oscillate`、`pivot_rotate`、`brightness_pulse`、`pixel_pulse`，以及 `promote_to_layer`（默认 false）。该节标题写 three-form Form A/B/C packaging。同一节还写自适应细节 QA、`skills/pixelsmith/references/detail-and-micro-animation.md`，以及示例 `examples/clockwork_console_demo/`。这些都不另开条目。2. 场景共享运动场与确定性循环运动。CHANGELOG `## 1.3.0` 与 Release 正文写顶层 `scene.fields[]`，种类为 `wind`、`water_current`、`gravity`、`impulse`。CHANGELOG 还写逐对象 RK4 循环弹簧（`response_mode: "spring"`）、`pivot_rotate` 的角度迟滞，以及平面锚定的有序 Bayer 抖动，用来去掉雾气闪烁。3. 深度感知的场景光照、阴影、平面反射与依赖 DAG。CHANGELOG 写按拓扑序、并做环检查的层求值，独立于视觉 `z` 序；点名 `occlude_by_layers`、`cast_shadow`，以及挂到水源的 `planar_reflection`。Release 写在保持视觉 `z` 序的同时做这套求值，并写保持 Form A/B/C 的 `.aseprite` 对照。4. 覆盖合同、时间维度场景 QA 与审阅包。CHANGELOG 写 `coverage_contract`（`backing_layers`、`contour_reserve_px`、`motion-coverage-tear`）用来防内部撕裂；统一的可见状态 temporal churn 与 A-B-A；`visual_plan.motion.motion_hierarchy` 的 quiet-layer 检查；交互式原生 `1x` HTML 审阅包命令 `pixelsmith scene review-pack`。同一段还写 `pixelsmith scene verify-acceptance`。5. 新增 `skills/pixelsmith/references/natural-motion-and-taxonomy.md`。Release 与 SKILL.md 写四类运动：Articulated、Environmental Drift、Mechanical、Fluid。该参考的表头写作 Articulated Motion、Environmental Drift、Mechanical Motion、Fluid Motion。植被规则是六层：trunk、primary branches、secondary branches、leaf clusters、individual leaves、leaf tips；单叶绕叶柄枢轴，而不是整片平移。参考写明禁止用水平像素行平移（horizontal pixel-row shifting）或无锚点的整冠层滑动代替关节运动；Release 正文用 shearing 一词，CHANGELOG 用 shifting，参考里两词都出现。云、雾的漂移预算是 6 秒循环内大约画面宽度的 `0.5%–1.5%`，并与上升的蒸汽分开。文末标题为 Mandatory Animation Quality Gates (Pre-Delivery Checklist)，并写不能只因为 `scene build` 或 QA 退出码为 0 就当成完成。这是动作与画面一致性的检查范围，不是玩法建议。Release 与 CHANGELOG 还写了展示画廊（Botanical Research Biodome，以及 Celestial Archmage、Moonblade Sentinel、Arcane Mechanist、Clockwork Beetle Knight、Shadow Rogue）。画廊是示例，不作为本条采用理由。SKILL.md 的 description 自称 Engine-agnostic，同一句写 for any game engine，并点名可编辑的 Aseprite 工程。`pyproject.toml` 的 description 点名 Aseprite 和 Unity。README 标题同时写 Engine-agnostic 与 `.aseprite` / Unity，Quick Start 指向 `skills/pixelsmith/references/unity-export.md`；SKILL 的交接表也指向该文件。已打开的 README、CHANGELOG、LICENSE、pyproject.toml、SKILL.md 与 natural-motion-and-taxonomy.md 没有点名 Cocos Creator，也没有点名微信、TapTap，也没有点名 Codex。作者自称 engine-agnostic 或 for any game engine，本条不改写成兼容 Cocos，也不写成官方支持 Codex。未在本用户项目试用。未安装。
+- 发布/更新日：本条以 git tag / GitHub Release `v1.3.0` 为准。git tag `v1.3.0` 是轻量标签。`git/ref/tags/v1.3.0` 的 object type 为 commit，SHA 为 `8f62d7496aaf767726fc2ed55c6812f7fdfd6b57`。该提交说明为 “updated physic logic”，`committer.date` 为 2026-12-12T12:35:23Z（Asia/Shanghai 为 2026-12-12 20:35）。Release API 的 `tag_name` 为 v1.3.0，`name` 为 pixelsmith v1.3.0，`published_at` 为 2026-12-12T12:55:20Z（Asia/Shanghai 为 2026-12-12 20:55），`prerelease` 为 false，`draft` 为 false，`target_commitish` 为 `main`，`assets` 长度为 0。同一窗口的 Release `v1.2.0` 不另开条目。它的 `name` 为 pixelsmith v1.2.0，`published_at` 为 2026-12-11T08:36:38Z（Asia/Shanghai 为 2026-12-11 16:36），`prerelease` 为 false，`draft` 为 false，`target_commitish` 为 `main`，正文长度为 0，`assets` 长度为 0。轻量标签 `v1.2.0` 指向 commit `d512e689a96622a1764c2e4edafa6a5760dad307`，提交说明为 “added how it works”，`committer.date` 为 2026-12-11T01:01:00Z（Asia/Shanghai 为 2026-12-11 09:01）。2026-12-14 的 Tags API（`per_page=20`）返回 8 个 tag，顺序为 `v1.3.0`、`v1.2.0`、`v1.1.0`、`v1.0.0`、`v0.3.0`、`v0.2.0`、`v0.1.1`、`v0.1.0`。tag v1.3.0 上 `pyproject.toml` 的 `project.version` 为 `"1.3.0"`，`requires-python` 为 `>=3.12`。知识库 2026-12-10 的 pixelsmith v1.1.0 条目记录的是当时 tag 上仍写着的 `0.2.0`；本条不改写那一条，也不把当时的包内字符串说成 v1.3.0 的版本。仓库 API 的 `default_branch` 为 `main`，`pushed_at` 为 2026-12-12T13:43:08Z（Asia/Shanghai 为 2026-12-12 21:43）。默认分支在该 tag 之后还有未打 tag 的提交 `378c9ff391da`（说明 “updated ci”，`committer.date` 2026-12-12T13:42:55Z）。本条不归档该提交。
+- 来源链接：见下方本条来源链接。下列链接均在 2026-12-14 打开为 HTTP 200。除仓库首页、Release 页、仓库 API、Tags API、提交 API 与 Releases API 外，源码与文档链接都指向 tag `v1.3.0`。
+- 核实日（Asia/Shanghai）：2026-12-14
+- 引擎版本与平台：已核 README 标题点名 Aseprite 与 Unity，并指向 `unity-export.md`。SKILL description 自称 Engine-agnostic，同一句点名 Aseprite，并写 for any game engine；交接表指向 `unity-export.md`。`pyproject.toml` 的 description 点名 Aseprite 与 Unity。已打开文档未点名 Cocos Creator，也未点名微信、TapTap，也未点名 Codex。目标平台待确认。Creator 兼容性待确认。
+- 是否已在项目试用：否
+- 是否已安装：否
+- 授权：tag v1.3.0 的 LICENSE 为 MIT License（Copyright (c) 2026 pixelsmith contributors）。README 的 License 节写 MIT。`pyproject.toml` 的 `license.text` 为 MIT。以各站点条款为准。
+- 依赖与权限（仅文档所述，本仓库不安装、不下载、不执行）：
+  1. 不要写成已在本用户环境执行。不要安装或执行该项目的 Python 包、wheel、测试或 CLI，包括 `pixelsmith --version`。不要克隆该仓库。
+  2. Release 正文写 Python CLI 为 `pixelsmith-1.3.0-py3-none-any.whl`，requires Python 3.12+，并给出 `pip install pixelsmith-1.3.0-py3-none-any.whl`。同一正文写技能 zip 为 `pixelsmith-skill-v1.3.0.zip`，解压到 `~/.claude/skills/`（Claude Code）或 `.agent/skills/`（Gemini / Antigravity）。2026-12-14 该 Release 的 `assets` 数组长度为 0。本条不把这两个文件名记成已附在该 Release 上的可下载资产，也未下载。
+  3. README Install 写 Python 3.12+，运行依赖 `Pillow>=10.0` 与 `numpy>=1.24`。tag 上 `pyproject.toml` 的 `requires-python` 为 `>=3.12`，依赖为 `Pillow>=10.0` 与 `numpy>=1.24`。README 推荐安装写的是带版本占位符的 `pip install pixelsmith-<version>-py3-none-any.whl`，技能 zip 同样解压到 `~/.claude/skills/` 或 `.agent/skills/`。从源码安装写的是 `git clone` 后 `pip install -e ".[dev]"`，再 `cp -r skills/pixelsmith ~/.claude/skills/pixelsmith`。本条不执行这些命令。
+  4. 未提供独立的 `codex plugin marketplace` 命令。`pyproject.toml` 的 keywords 含 `claude-code`，不含 Codex。本条不把它写成官方支持 Codex。
+  5. README Notes 写在 Windows + Python 3.14 上测试过。这是作者陈述，不是本仓库实测。
+
+### 本条来源链接
+
+- 仓库（github.com/lightvu25）：<https://github.com/lightvu25/pixelsmith>（2026-12-14 打开为 HTTP 200）
+- 仓库 API（api.github.com）：<https://api.github.com/repos/lightvu25/pixelsmith>（2026-12-14 打开为 HTTP 200；`default_branch` main，`license.spdx_id` MIT，`pushed_at` 2026-12-12T13:43:08Z）
+- Release v1.3.0（github.com/lightvu25）：<https://github.com/lightvu25/pixelsmith/releases/tag/v1.3.0>（2026-12-14 打开为 HTTP 200）
+- Release v1.2.0（github.com/lightvu25）：<https://github.com/lightvu25/pixelsmith/releases/tag/v1.2.0>（2026-12-14 打开为 HTTP 200）
+- Releases API v1.3.0（api.github.com）：<https://api.github.com/repos/lightvu25/pixelsmith/releases/tags/v1.3.0>（2026-12-14 打开为 HTTP 200；`name` pixelsmith v1.3.0，`published_at` 2026-12-12T12:55:20Z，`prerelease` false，`draft` false，`assets` 长度为 0）
+- Releases API v1.2.0（api.github.com）：<https://api.github.com/repos/lightvu25/pixelsmith/releases/tags/v1.2.0>（2026-12-14 打开为 HTTP 200；`name` pixelsmith v1.2.0，`published_at` 2026-12-11T08:36:38Z，`prerelease` false，`draft` false，正文长度为 0，`assets` 长度为 0。本条不另开该版本条目）
+- Tags API（api.github.com）：<https://api.github.com/repos/lightvu25/pixelsmith/tags?per_page=20>（2026-12-14 打开为 HTTP 200；返回 `v1.3.0`、`v1.2.0`、`v1.1.0`、`v1.0.0`、`v0.3.0`、`v0.2.0`、`v0.1.1`、`v0.1.0`）
+- git ref v1.3.0（api.github.com）：<https://api.github.com/repos/lightvu25/pixelsmith/git/ref/tags/v1.3.0>（2026-12-14 打开为 HTTP 200；object type 为 commit，SHA `8f62d7496aaf767726fc2ed55c6812f7fdfd6b57`）
+- git ref v1.2.0（api.github.com）：<https://api.github.com/repos/lightvu25/pixelsmith/git/ref/tags/v1.2.0>（2026-12-14 打开为 HTTP 200；object type 为 commit，SHA `d512e689a96622a1764c2e4edafa6a5760dad307`）
+- commit v1.3.0（api.github.com）：<https://api.github.com/repos/lightvu25/pixelsmith/commits/8f62d7496aaf767726fc2ed55c6812f7fdfd6b57>（2026-12-14 打开为 HTTP 200；说明 “updated physic logic”，`committer.date` 2026-12-12T12:35:23Z）
+- commit v1.2.0（api.github.com）：<https://api.github.com/repos/lightvu25/pixelsmith/commits/d512e689a96622a1764c2e4edafa6a5760dad307>（2026-12-14 打开为 HTTP 200；说明 “added how it works”，`committer.date` 2026-12-11T01:01:00Z）
+- 默认分支近期提交（api.github.com）：<https://api.github.com/repos/lightvu25/pixelsmith/commits?sha=main&per_page=5>（2026-12-14 打开为 HTTP 200；最新为 `378c9ff391da`，“updated ci”，晚于 tag v1.3.0。本条不归档该提交）
+- README（tag v1.3.0 raw）：<https://raw.githubusercontent.com/lightvu25/pixelsmith/v1.3.0/README.md>（2026-12-14 打开为 HTTP 200）
+- CHANGELOG（tag v1.3.0 raw）：<https://raw.githubusercontent.com/lightvu25/pixelsmith/v1.3.0/CHANGELOG.md>（2026-12-14 打开为 HTTP 200；顶部为 `## 1.3.0`，其下有 `## 1.2.0`）
+- LICENSE（tag v1.3.0 raw）：<https://raw.githubusercontent.com/lightvu25/pixelsmith/v1.3.0/LICENSE>（2026-12-14 打开为 HTTP 200，MIT License）
+- pyproject.toml（tag v1.3.0 raw）：<https://raw.githubusercontent.com/lightvu25/pixelsmith/v1.3.0/pyproject.toml>（2026-12-14 打开为 HTTP 200，`project.version` 为 `1.3.0`）
+- SKILL.md（tag v1.3.0 raw）：<https://raw.githubusercontent.com/lightvu25/pixelsmith/v1.3.0/skills/pixelsmith/SKILL.md>（2026-12-14 打开为 HTTP 200）
+- natural-motion-and-taxonomy.md（tag v1.3.0 raw）：<https://raw.githubusercontent.com/lightvu25/pixelsmith/v1.3.0/skills/pixelsmith/references/natural-motion-and-taxonomy.md>（2026-12-14 打开为 HTTP 200）
+
+### sfx-skill v0.5.0
+
+- 资源：sfx-skill v0.5.0（仓库 owoevan-dev/sfx-skill）
+- 类型：跨引擎游戏音效 Agent Skill（含可编辑分层项目与本地渲染脚本），不是基础查阅文档，也不是官方 Codex/Cocos 产品
+- 评估：文档核对
+- 采用结论：这是已记录的 sfx-skill v0.4.0（以及 v0.2.0、v0.3.0）的实质更新，不是新项目。采用理由是音效流程里的角色对话语音、与文字同步的计时文件，以及同一项目里统一的声音设定。不提供玩法建议。本条不改写已有条目，也不把作者自称的引擎导入写成我方实测。相对 v0.4.0，以 tag v0.5.0 的 CHANGELOG `## 0.5.0` 与 Release `sfx-skill 0.5.0` 为准的增量是：1. 项目可为角色命名风格化声音。种类为 human、critter、robot、whisper。`references/voices.md` 的字段名是 `size`、`pitch`、`range`、`rate`、`breath`、`rough`。CHANGELOG 与 Release 的散文把 `rate` 称为 pace，把 `rough` 称为 roughness；记录以字段名为准，并保留这两份散文用词。voices.md 写每条声音都是为游戏角色风格化的，never imitates a real person，也不生成可听懂的言语或歌唱。只给名字、其余用默认值时，是一个偏轻、比口语更快的角色。同一文件给六个角色起点，从 sprite 到 brute。2. `babble` 把任意语言、任意文字系统的文本转成虚构音节，文档写没有语言名单。CHANGELOG 写同一个词在该方言里听起来总是一样。`emotion` 在 CHANGELOG 里改变 pace、pitch 与 range；voices.md 的情绪表还改变 breath 与 rough。疑问句上扬。每次渲染为文本的每个字符记起止，写在 `resolved.json`，导出时在每个文件旁写 `<file>.timing.json`，供对话框随声音显示文字。3. `blips` 把同一句台词做成每字符一个短音，并使用同一套计时。声音可以带该声音的 `bank`，CHANGELOG 写最多 64 个音节、每个变体一个。`references/voices.md` 写 `count` at most 64。导出列出游戏播放所需的 pace 与停顿。指南里的播放示例是 GDScript（Godot 4）、C#（该文件标明 Godot 4 .NET）和 JavaScript（网页）。`call` 是生物的 idle murmur、alert、attack、hurt cry 或 death。4. 试听页把台词放在对话框里，按计时表随片段播放逐字显示；bank 的卡片可以播放当场输入的任意一行。5. `validate` 在找到 music-production 的表时，于任何渲染之前对照一层上的 Surge XT 效果；某个效果、控件或取值会被录音拒绝时先点名，找不到表时也会说明。会中止一层渲染的问题（库、包或录音不在，录音需要的 FFmpeg 不在，乐器没有配置，多段录音的许可不能放进同一文件）在建立目录之前停止，以便同一名字可以再用；更晚才停下的渲染会留下目录，并提示渲染到新目录。Release 写 Projects made with 0.4.0 render the same。CHANGELOG 同版还有几项不作为采用理由：`sfxkit` 增加 `voice`、`blips`、`call`、`bank`；`samples` 在包不在库中时点名 `--library`；导入库目录时放入 `.gdignore`；未给 `--config` 时，`render`、`banks` 与 `doctor` 从 `MUSIC_SKILL_CONFIG` 读取 music-production 的配置。安装以 README 的 Install 节为准：Codex 是 `codex plugin marketplace add owoevan-dev/sfx-skill` 再 `codex plugin add sfx-skill@sfx-skill`；其他 agent 是 `npx skills add owoevan-dev/sfx-skill`，或复制 `skills/sound-effects`。同一 README 的 Quick start 把 Codex 和其他 agent 写成一句 `npx skills add owoevan-dev/sfx-skill`。Release 的更新说明对 Claude Code 写 `claude plugin marketplace update sfx-skill` 与 `claude plugin update sfx-skill@sfx-skill`，对 Codex 和其他 agent 写再跑一次 `npx skills add owoevan-dev/sfx-skill`。三处原文都记下，不并成一条。官方导出目标在 `references/export.md` 与 SKILL.md 的 export 命令中为 Godot、Unity、Unreal、Roblox、网页和 `generic`。README 的 How it works 导出句只列 Godot、Unity、Unreal、Roblox 和网页，该句没有写 `generic`。已核来源（README、SKILL.md、export.md、voices.md、CHANGELOG）没有点名 Cocos Creator，也没有点名微信、TapTap 等小游戏导出目标或导入设置，本条不得记成兼容 Cocos。标准音频文件能否按项目需要导入 Creator，待确认。未在本用户项目试用。
+- 发布/更新日：git tag `v0.5.0` 是轻量标签。`git/ref/tags/v0.5.0` 的 object type 为 commit，SHA 为 `f447df84f36b4fa0bc022bad9c4cae4265d2f0a0`。该提交说明为 “Character voices that talk without words for 0.5.0”，`committer.date` 为 2026-12-11T19:22:34Z（Asia/Shanghai 为 2026-12-12 03:22）。GitHub Release `sfx-skill 0.5.0` 的 `published_at` 为 2026-12-11T19:56:12Z（Asia/Shanghai 为 2026-12-12 03:56），`prerelease` 为 false，`draft` 为 false，`target_commitish` 为 `f447df84f36b4fa0bc022bad9c4cae4265d2f0a0`，`assets` 长度为 0。tag 上 `.claude-plugin/plugin.json` 的 version 为 0.5.0。2026-12-14 的 Tags API（`per_page=20`）最新为 `v0.5.0`，其下有 `v0.4.0`、`v0.3.0`、`v0.2.0`。默认分支近期提交的第一条就是该 tag 的提交。仓库 API 的 `pushed_at` 为 2026-12-11T19:56:12Z，与该 Release 的 `published_at` 相同。本条以 GitHub Release v0.5.0 为准。
+- 来源链接：见下方本条来源链接。下列链接均在 2026-12-14 打开为 HTTP 200。除仓库首页、Release 页、仓库 API、Tags API 与 Releases API 外，源码与文档链接都指向 tag `v0.5.0`。
+- 核实日（Asia/Shanghai）：2026-12-14
+- 引擎版本与平台：已核文档未点名 Cocos Creator，也未点名微信、TapTap 等小游戏目标。`references/export.md` 的导出目标为 Godot、Unity、Unreal、Roblox、网页和 `generic`。README 的导出概述句列出前五个，没有在该句写 `generic`。运行环境是开发者本机。需要 Python 3.10 以上和 NumPy。目标平台待确认。Creator 兼容性待确认。
+- 是否已在项目试用：否
+- 是否已安装：否
+- 授权：tag v0.5.0 的 LICENSE 为 MIT License（Copyright (c) 2026 sfx-skill contributors）。plugin.json 的 license 为 MIT。第三方条款见 THIRD_PARTY_NOTICES.md。可选录音来自 FSD50K 中作者在 Freesound 上声明为 CC0 的条目；该说明写数据集整体为 CC BY 4.0，本项目文档写只选用其中的 CC0 录音。可选 Surge XT 与 Surge XT Effects（及 pedalboard）在该说明中为 GPL-3.0-or-later 与 GPL-3.0；说明写 Surge 的 FAQ 称用它做出的声音归使用者。这些录音和 Surge 不在本仓库内捆绑。同一说明的 Data 节另写：`babble.py` 含 Unicode 15.1 字符库数据，许可为 Unicode License v3；`voice.py` 的元音目标来自 Hillenbrand 等人 1995 年测量的描述统计，经 Santiago Barreda 的副本、在 Jim Hillenbrand 许可下以 MIT 提供。以各站点条款为准。
+- 依赖与权限（仅文档所述，本仓库不安装、不执行）：
+  1. 不要写成已在本用户环境执行。
+  2. Python 3.10 以上，以及 NumPy（文档写在仓库目录执行 `python -m pip install -r skills/sound-effects/requirements.txt`；已安装的 skill 目录内也有 `requirements.txt`，`doctor` 会打印命令）。
+  3. README Install 节：Codex 为 `codex plugin marketplace add owoevan-dev/sfx-skill` 再 `codex plugin add sfx-skill@sfx-skill`。其他 agent 为 `npx skills add owoevan-dev/sfx-skill`，或把 `skills/sound-effects` 复制到该 agent 的 skills 文件夹。Quick start 另写 Codex 和其他 agent 都用 `npx skills add owoevan-dev/sfx-skill`。Release 的更新说明对 Codex 和其他 agent 写再跑一次该 `npx` 命令。
+  4. 可选：PATH 上的 FFmpeg，用于导出或导入 Ogg、MP3、FLAC。
+  5. 可选录音库：仅在用户同意后下载；README 写来源是本项目的 Release 或数据集在 Zenodo 的记录，每个文件比对公开校验码。文档写渲染离线，不会把数据发送出去。Release 写录音包仍在 0.1.3 release，本版没有新的录音要下载。
+  6. 可选：已安装的 music-skill（music-production），以及由它的安装带入的 Surge XT。未安装时仍可用合成音色。配套 music-skill 已另条记录，本条不重复归档。
+  7. skill 在开发者本机运行自己的 Python 脚本和已安装的 FFmpeg。不要把这一点写成已在本用户环境验证。
+
+### 本条来源链接
+
+- 仓库（github.com/owoevan-dev）：<https://github.com/owoevan-dev/sfx-skill>（2026-12-14 打开为 HTTP 200）
+- 仓库 API（api.github.com）：<https://api.github.com/repos/owoevan-dev/sfx-skill>（2026-12-14 打开为 HTTP 200；`default_branch` main，`license.spdx_id` MIT，`pushed_at` 2026-12-11T19:56:12Z）
+- Release v0.5.0（github.com/owoevan-dev）：<https://github.com/owoevan-dev/sfx-skill/releases/tag/v0.5.0>（2026-12-14 打开为 HTTP 200）
+- Releases API v0.5.0（api.github.com）：<https://api.github.com/repos/owoevan-dev/sfx-skill/releases/tags/v0.5.0>（2026-12-14 打开为 HTTP 200；`name` sfx-skill 0.5.0，`published_at` 2026-12-11T19:56:12Z，`prerelease` false，`draft` false，`target_commitish` 为 commit `f447df84f36b4fa0bc022bad9c4cae4265d2f0a0`，`assets` 长度为 0）
+- Tags API（api.github.com）：<https://api.github.com/repos/owoevan-dev/sfx-skill/tags?per_page=20>（2026-12-14 打开为 HTTP 200；最新为 `v0.5.0`，SHA `f447df84f36b4fa0bc022bad9c4cae4265d2f0a0`）
+- git ref v0.5.0（api.github.com）：<https://api.github.com/repos/owoevan-dev/sfx-skill/git/ref/tags/v0.5.0>（2026-12-14 打开为 HTTP 200；object type 为 commit，SHA `f447df84f36b4fa0bc022bad9c4cae4265d2f0a0`）
+- commit v0.5.0（api.github.com）：<https://api.github.com/repos/owoevan-dev/sfx-skill/commits/f447df84f36b4fa0bc022bad9c4cae4265d2f0a0>（2026-12-14 打开为 HTTP 200；说明 “Character voices that talk without words for 0.5.0”，`committer.date` 2026-12-11T19:22:34Z）
+- 默认分支近期提交（api.github.com）：<https://api.github.com/repos/owoevan-dev/sfx-skill/commits?sha=main&per_page=3>（2026-12-14 打开为 HTTP 200；第一条即 tag v0.5.0 的提交）
+- CHANGELOG（tag v0.5.0 raw）：<https://raw.githubusercontent.com/owoevan-dev/sfx-skill/v0.5.0/CHANGELOG.md>（2026-12-14 打开为 HTTP 200）
+- README（tag v0.5.0 raw）：<https://raw.githubusercontent.com/owoevan-dev/sfx-skill/v0.5.0/README.md>（2026-12-14 打开为 HTTP 200）
+- README 简体中文（tag v0.5.0 raw）：<https://raw.githubusercontent.com/owoevan-dev/sfx-skill/v0.5.0/README.zh-CN.md>（2026-12-14 打开为 HTTP 200）
+- LICENSE（tag v0.5.0 raw）：<https://raw.githubusercontent.com/owoevan-dev/sfx-skill/v0.5.0/LICENSE>（2026-12-14 打开为 HTTP 200，MIT License）
+- SKILL.md（tag v0.5.0 raw）：<https://raw.githubusercontent.com/owoevan-dev/sfx-skill/v0.5.0/skills/sound-effects/SKILL.md>（2026-12-14 打开为 HTTP 200）
+- plugin.json（tag v0.5.0 raw）：<https://raw.githubusercontent.com/owoevan-dev/sfx-skill/v0.5.0/.claude-plugin/plugin.json>（2026-12-14 打开为 HTTP 200，version 0.5.0，license MIT）
+- voices.md（tag v0.5.0 raw）：<https://raw.githubusercontent.com/owoevan-dev/sfx-skill/v0.5.0/skills/sound-effects/references/voices.md>（2026-12-14 打开为 HTTP 200）
+- 导出说明（tag v0.5.0 raw）：<https://raw.githubusercontent.com/owoevan-dev/sfx-skill/v0.5.0/skills/sound-effects/references/export.md>（2026-12-14 打开为 HTTP 200）
+- 第三方说明（tag v0.5.0 raw）：<https://raw.githubusercontent.com/owoevan-dev/sfx-skill/v0.5.0/THIRD_PARTY_NOTICES.md>（2026-12-14 打开为 HTTP 200）

@@ -65,6 +65,7 @@
 2026-12-10 新增 pixelsmith v1.1.0（文档核对）。
 2026-12-14 新增 pixelsmith v1.3.0（文档核对）。
 2026-12-14 新增 sfx-skill v0.5.0（文档核对）。
+2026-12-15 新增 awesome-gamedev-agent-skills v3.0.1（文档核对）。
 
 ## 本库校验
 

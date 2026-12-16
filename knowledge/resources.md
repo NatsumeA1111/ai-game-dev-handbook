@@ -1215,3 +1215,145 @@
 - contents API，create-game-assets，ref v3.0.0：<https://api.github.com/repos/gamedev-skills/awesome-gamedev-agent-skills/contents/skills/disciplines/create-game-assets/SKILL.md?ref=v3.0.0>（2026-12-15 打开为 HTTP 200；blob SHA 与 v3.0.1 相同）
 - 项目下载 ZIP（gamedev-skills.github.io，INSTALLATION 所写地址）：<https://gamedev-skills.github.io/awesome-gamedev-agent-skills/downloads/gamedev-skills.zip>（2026-12-15 打开为 HTTP 200；`Content-Length` 1782935。未解压）
 - Release 资产 ZIP（github.com/gamedev-skills）：<https://github.com/gamedev-skills/awesome-gamedev-agent-skills/releases/download/v3.0.1/gamedev-skills.zip>（2026-12-15 打开为 HTTP 200。未解压）
+
+## 2026-12-16 新增
+
+本轮 3 条。不是基础查阅资源，不进入基础查阅资源表。评估为文档核对。未在项目试用。未安装。以下依赖与权限只记录已打开文档里的原句。本仓库不安装、不执行第三方程序，不克隆第三方仓库。npm 包只从 registry 下载 tarball 后只读查看；发行包资产只核了 HTTP 状态，没有执行。
+
+### Cocos Creator MCP Kit v0.5.0
+
+- 资源：Cocos Creator MCP Kit v0.5.0（仓库 iceiko/cocos-creator-mcp-kit）。同一条注明 v0.1.0、v0.2.0、v0.3.0、v0.3.1、v0.3.2、v0.3.3、v0.4.0，不另开条目。
+- 类型：社区 Cocos Creator MCP 服务与 Agent Skill，不是基础查阅文档，也不是 Cocos 官方或 Codex 官方产品
+- 评估：文档核对
+- 采用结论：仓库属 iceiko，不是 cocos 组织。tag v0.5.0 的 README 写 Independent community project。本条不写成 Cocos 官方工具。采用理由只写已打开的 tag v0.5.0 文档，服务于画风/美术一致性核对与开发测试。未在本用户项目试用。未安装。1. 内置 skill 在 README 中的名称是 Cocos Asset Impact。`skills/cocos-asset-impact/SKILL.md` 的 frontmatter `name` 为 `cocos-asset-impact`，description 写 Trace Cocos Creator assets and SpriteFrames to saved scenes, Prefabs and component fields，并写 Compare images changed in Git, find stale UUIDs and draft a retest checklist。README 写：重新生成的 `.meta` 可以让 Prefab 仍留着旧 SpriteFrame，即使新 UUID 的匹配数为 0（zero matches）。对照 Git 工作区与 `HEAD` 可得到 retest checklist。示例命令是 `node skills/cocos-asset-impact/scripts/trace.cjs --project "D:/Games/My Project" --base HEAD`。这是换图后的回归清单范围，不是玩法建议。2. `docs/workflows.md` 文首导航是 11 个锚点：Project、Compile、Scene、Assets、UI、Text、Animation、Spine、Preview、Capture、Verify。11 个二级标题原文依次是：Get to know a project · 初识工程；Trace a compilation error · 定位编译问题；Locate a node in a linked Prefab · 定位场景里的 Prefab 节点；Trace asset dependencies and users · 查依赖和引用；Check layout and touch targets · 检查布局和触控区；Find copy across scenes · 跨场景查文案；Inspect an animation clip · 检查动画片段；Check a Spine binding · 核对 Spine 绑定；Run both preview modes · 浏览器和编辑器预览；Capture a UI issue · 截图复查界面；Review, save and read back · 试跑、保存、回读和复原。动画节下另有三级标题 Create and sample a camera pan · 创建并采样相机动画。预览节下另有 Browser · 浏览器与 Game panel · 编辑器 Game 面板。记录以这些标题为准。README 面向 Codex、Claude Code、Cursor 开发 Cocos Creator 游戏。本地 MCP 服务支持 Creator 3.8.8 工程与 Node.js 22+，可以写文件，并写 Start with a read-only request in a trusted project copy。Codex 接入命令原文是 `npx --yes --ignore-scripts https://github.com/iceiko/cocos-creator-mcp-kit/releases/download/v0.5.0/kit.tgz connect --client codex --apply`。README 写该命令运行 GitHub release，安装到 `~/.cocos-creator-mcp-kit/`，并在缺失时创建工程配置。同一节写：该命令分别在 `.codex/config.toml`、`.mcp.json` 或 `.cursor/mcp.json` 建立 `cocos` 条目；已有不同配置返回 `conflict`。SECURITY.md 写 `connect --apply` 安装到 `~/.cocos-creator-mcp-kit/`，并在缺失时创建所选客户端的工程配置。本条不执行该命令。
+- 发布/更新日：本条以 GitHub Release `v0.5.0` 为准。Release API 的 `name` 为 `v0.5.0 · Connect your Cocos project in one command · 一条命令接入编程助手`，`published_at` 为 2026-12-16T01:12:32Z（Asia/Shanghai 为 2026-12-16 09:12:32），`prerelease` 为 false，`draft` 为 false，`target_commitish` 为 `main`。`/releases/latest` 的 `tag_name` 为 v0.5.0。资产 6 个：`cocos-creator-mcp-kit-0.5.0.zip`、`cocos-creator-mcp-kit-0.5.0.zip.sha256`、`cocos-creator-mcp-kit.mcpb`、`cocos-creator-mcp-kit.mcpb.sha256`、`kit.tgz`、`kit.tgz.sha256`。这 6 个下载地址在 2026-12-16 的 HEAD 均为 HTTP 200。未解压，未执行。git tag `v0.5.0` 是轻量标签，object type 为 commit，SHA 为 `9ac33b631defc2cf2ff68c57cf1f01895574d1ee`。该提交说明为 “feat: 在 Creator 工程里用一条命令接入编程助手”，`committer.date` 为 2026-12-16T01:09:00Z（Asia/Shanghai 为 2026-12-16 09:09:00）。仓库 API 的 `created_at` 为 2026-12-15T16:31:25Z（Asia/Shanghai 为 2026-12-16 00:31:25），`license.spdx_id` 为 MIT，`pushed_at` 为 2026-12-16T01:38:58Z。默认分支在该 tag 之后还有未打 tag 的提交 `d188d808c731`（“docs: 补充 v0.5.0 发行包校验值并区分两种接入方式”，`committer.date` 2026-12-16T01:14:15Z）和 `506b0b273921`（“docs: 从接入命令直达编辑器桥并核对 Creator 就绪状态”，`committer.date` 2026-12-16T01:38:47Z）。本条不归档这两个提交，文档以 tag v0.5.0 为准。同一窗口不另开条目。releases.atom 没有 `published` 元素，各条目的 `updated` 为：v0.5.0 标题同 Release `name`，`updated` 2026-12-16T01:12:32Z（与 `published_at` 相同）；v0.4.0 标题 `v0.4.0 · Review changed sprites and find stale UUIDs · 换图回归与旧引用定位`，`updated` 2026-12-16T00:16:25Z（与 `published_at` 相同）；v0.3.3 标题 `v0.3.3 · Check your Cocos project and trace assets with Node.js alone`，`updated` 2026-12-15T23:22:57Z（与 `published_at` 相同）；v0.3.2 标题 `v0.3.2 · Trace assets offline and keep your place when switching languages`，`updated` 2026-12-15T22:37:57Z（与 `published_at` 相同）；v0.3.1 标题 `v0.3.1 · 可检索的中文入口与资源查询引导`，atom `updated` 2026-12-15T22:27:13Z，Release `published_at` 为 2026-12-15T22:17:07Z；v0.3.0 标题 `Cocos Creator MCP Kit v0.3.0 · Trace assets from a browser or coding assistant`，`updated` 2026-12-15T20:45:34Z（与 `published_at` 相同）；v0.2.0 标题 `Cocos Creator MCP Kit v0.2.0 · Scenes, animation and project setup`，atom `updated` 2026-12-15T19:28:56Z，Release `published_at` 为 2026-12-15T19:15:20Z；v0.1.0 标题 `Prefab Proof v0.1.0 · Cocos Creator MCP`，atom `updated` 2026-12-15T18:00:40Z，Release `published_at` 为 2026-12-15T17:17:27Z。v0.3.1、v0.2.0、v0.1.0 的 atom `updated` 晚于对应 Release 的 `published_at`。本条同时记下这两套时间，不把 atom `updated` 改写成 `published_at`。
+- 来源链接：见下方本条来源链接。下列链接均在 2026-12-16 打开为 HTTP 200。除仓库首页、Release 页、仓库 API、Tags API、Releases API 与 atom 外，源码与文档链接都指向 tag `v0.5.0`。
+- 核实日（Asia/Shanghai）：2026-12-16
+- 引擎版本与平台：已打开的 README、`package.json`、`docs/workflows.md` 与 skill 声明 Creator 3.8.8 与 Node.js 22+（`package.json` 的 `engines.node` 为 `>=22`）。这些文件没有说明其他 Creator 版本，也没有说明 4.0。本库的 Cocos Creator 版本与目标平台仍待确认。
+- 是否已在项目试用：否
+- 是否已安装：否
+- 授权：tag v0.5.0 的 LICENSE 为 MIT License（Copyright (c) 2026 Prefab Proof contributors）。`package.json` 的 `license` 为 MIT。仓库 API 的 `license.spdx_id` 为 MIT。THIRD_PARTY_NOTICES.md 写序列化与 Prefab 处理使用 `cocos/cocos-cli` 的一部分，并固定提交 `cde05f0f57db6a9df7d0ae65e03875efa21a1432`；该说明引用的上游许可证文本版权行是 Copyright (c) 2025 SUD。以各站点条款为准。
+- 依赖与权限（仅文档所述，本仓库不安装、不执行）：
+  1. 不要写成已在本用户环境执行。不要运行 `npx` 接入命令，不要解压后执行 CLI，也不要安装编辑器桥。
+  2. SECURITY.md 写快捷命令用 npx 下载并运行指定版本的 `kit.tgz`。`--ignore-scripts` 关闭 npm 生命周期脚本。被选中的 CLI 仍以当前账号权限执行。
+  3. 无头后端在注册组件时加载工程已编译脚本。Creator 可用当前用户权限运行导入的脚本与扩展。
+  4. `cocos_exec` 默认关闭。只在需要的客户端设置 `COCOS_MCP_ALLOW_EXEC=1`。即使 `execEnabled` 为 false，`cocos_scene`、`cocos_ui`、`cocos_asset`、`cocos_refresh` 等领域操作仍可能运行工程代码。
+  5. `asset_review` 的 `base` 与 skill 的 `--base` 会在选定仓库运行本地 Git。
+  6. 打开场景、UI 检查和预览使用编辑器桥。README 的命令是 `node tools/cocos-mcp/cli.js install-bridge --project "D:/Games/My Project"`，再加 `--apply` 才会安装。本条不执行。
+
+### 本条来源链接
+
+- 仓库（github.com/iceiko）：<https://github.com/iceiko/cocos-creator-mcp-kit>（2026-12-16 打开为 HTTP 200）
+- 仓库 API（api.github.com）：<https://api.github.com/repos/iceiko/cocos-creator-mcp-kit>（2026-12-16 打开为 HTTP 200；`created_at` 2026-12-15T16:31:25Z，`license.spdx_id` MIT，`pushed_at` 2026-12-16T01:38:58Z）
+- Release v0.5.0（github.com/iceiko）：<https://github.com/iceiko/cocos-creator-mcp-kit/releases/tag/v0.5.0>（2026-12-16 打开为 HTTP 200）
+- Releases API v0.5.0（api.github.com）：<https://api.github.com/repos/iceiko/cocos-creator-mcp-kit/releases/tags/v0.5.0>（2026-12-16 打开为 HTTP 200；`published_at` 2026-12-16T01:12:32Z，`prerelease` false，`draft` false）
+- Releases API latest（api.github.com）：<https://api.github.com/repos/iceiko/cocos-creator-mcp-kit/releases/latest>（2026-12-16 打开为 HTTP 200；`tag_name` v0.5.0）
+- releases.atom（github.com/iceiko）：<https://github.com/iceiko/cocos-creator-mcp-kit/releases.atom>（2026-12-16 打开为 HTTP 200）
+- Tags API（api.github.com）：<https://api.github.com/repos/iceiko/cocos-creator-mcp-kit/tags?per_page=20>（2026-12-16 打开为 HTTP 200）
+- git ref v0.5.0（api.github.com）：<https://api.github.com/repos/iceiko/cocos-creator-mcp-kit/git/ref/tags/v0.5.0>（2026-12-16 打开为 HTTP 200；object type 为 commit，SHA `9ac33b631defc2cf2ff68c57cf1f01895574d1ee`）
+- commit v0.5.0（api.github.com）：<https://api.github.com/repos/iceiko/cocos-creator-mcp-kit/commits/9ac33b631defc2cf2ff68c57cf1f01895574d1ee>（2026-12-16 打开为 HTTP 200）
+- 默认分支近期提交（api.github.com）：<https://api.github.com/repos/iceiko/cocos-creator-mcp-kit/commits?sha=main&per_page=5>（2026-12-16 打开为 HTTP 200；最新为 `506b0b273921`，晚于 tag v0.5.0。本条不归档该提交）
+- README（tag v0.5.0 raw）：<https://raw.githubusercontent.com/iceiko/cocos-creator-mcp-kit/v0.5.0/README.md>（2026-12-16 打开为 HTTP 200）
+- README（tag v0.5.0 blob）：<https://github.com/iceiko/cocos-creator-mcp-kit/blob/v0.5.0/README.md>（2026-12-16 打开为 HTTP 200）
+- SECURITY.md（tag v0.5.0 raw）：<https://raw.githubusercontent.com/iceiko/cocos-creator-mcp-kit/v0.5.0/SECURITY.md>（2026-12-16 打开为 HTTP 200）
+- SECURITY.md（tag v0.5.0 blob）：<https://github.com/iceiko/cocos-creator-mcp-kit/blob/v0.5.0/SECURITY.md>（2026-12-16 打开为 HTTP 200）
+- LICENSE（tag v0.5.0 raw）：<https://raw.githubusercontent.com/iceiko/cocos-creator-mcp-kit/v0.5.0/LICENSE>（2026-12-16 打开为 HTTP 200，MIT License）
+- LICENSE（tag v0.5.0 blob）：<https://github.com/iceiko/cocos-creator-mcp-kit/blob/v0.5.0/LICENSE>（2026-12-16 打开为 HTTP 200）
+- package.json（tag v0.5.0 raw）：<https://raw.githubusercontent.com/iceiko/cocos-creator-mcp-kit/v0.5.0/package.json>（2026-12-16 打开为 HTTP 200，`license` MIT，`version` 0.5.0）
+- THIRD_PARTY_NOTICES.md（tag v0.5.0 raw）：<https://raw.githubusercontent.com/iceiko/cocos-creator-mcp-kit/v0.5.0/THIRD_PARTY_NOTICES.md>（2026-12-16 打开为 HTTP 200）
+- workflows.md（tag v0.5.0 raw）：<https://raw.githubusercontent.com/iceiko/cocos-creator-mcp-kit/v0.5.0/docs/workflows.md>（2026-12-16 打开为 HTTP 200）
+- workflows.md（tag v0.5.0 blob）：<https://github.com/iceiko/cocos-creator-mcp-kit/blob/v0.5.0/docs/workflows.md>（2026-12-16 打开为 HTTP 200）
+- Cocos Asset Impact SKILL.md（tag v0.5.0 raw）：<https://raw.githubusercontent.com/iceiko/cocos-creator-mcp-kit/v0.5.0/skills/cocos-asset-impact/SKILL.md>（2026-12-16 打开为 HTTP 200）
+- Cocos Asset Impact SKILL.md（tag v0.5.0 blob）：<https://github.com/iceiko/cocos-creator-mcp-kit/blob/v0.5.0/skills/cocos-asset-impact/SKILL.md>（2026-12-16 打开为 HTTP 200）
+- kit.tgz（github.com/iceiko）：<https://github.com/iceiko/cocos-creator-mcp-kit/releases/download/v0.5.0/kit.tgz>（2026-12-16 HEAD 为 HTTP 200。未执行）
+- ZIP（github.com/iceiko）：<https://github.com/iceiko/cocos-creator-mcp-kit/releases/download/v0.5.0/cocos-creator-mcp-kit-0.5.0.zip>（2026-12-16 HEAD 为 HTTP 200。未解压）
+- MCPB（github.com/iceiko）：<https://github.com/iceiko/cocos-creator-mcp-kit/releases/download/v0.5.0/cocos-creator-mcp-kit.mcpb>（2026-12-16 HEAD 为 HTTP 200。未执行）
+
+### TapTap CLI（官方）v2026.12.15
+
+- 资源：TapTap CLI（官方）v2026.12.15（npm 包 `@taptap/cli`）。同一条注明 v2026.12.14，不另开条目。
+- 类型：TapTap 官方命令行工具 / 随版本提供的 AI Agent Skills，不是基础查阅文档，也不是 Cocos 引擎工具
+- 评估：文档核对
+- 采用结论：相对已记录的 v2026.12.1，这一版的采用理由是官方工具在开发测试与发布流程上的实质更新：官方文档查询、跨端能力矩阵、只读构建预检与静态检查、小游戏发布准备度，以及开发版本和自测二维码。它不是 Cocos 引擎工具。不写成兼容 Cocos。未在本用户项目试用。未安装。包内 CHANGELOG `[v2026.12.15] - 2026-12-15` 写：`development docs` 迁到官方 TapTap 小游戏文档站 `https://developer.taptap.cn/minigameapidoc/`，按需把 HTML 转成 Markdown，24 小时本地磁盘缓存，`--refresh`，离线回退，以及全文搜索（`--query`、`--api`、`--errno`、`--sources`、`--coverage`）；新增 `development capabilities` 与 `development check`，覆盖 Instant、H5、UrhoX 的跨运行时能力矩阵和本地静态扫描，并增强 `development build` 与 `development integrate`；新增 `app +ecosystem-status`、`app +bind-spark-project`、`package-management +create-mini-app-version`；`game-service` 新增 `achievement +publish` 与 `iap +check-readiness`。官方中文更新日志 2026-12-15、`v2026.12.15` 与英文更新日志同一日期、同一版本号相互对应。中文写：`development docs` 支持直接拉取和搜索官方开发文档，并用 `--errno` 解释常见客户端错误码；新增 `development capabilities` 和 `development check`，接入前查看各平台能力支持，开发时本地静态检查跨平台兼容性与常见联机问题，`development integrate` 新增成就和内购检查；`game-service` 新增成就（含一键发布检查与发布）、小游戏内购（含就绪检查、商品、简称、支付面板、发货回调与沙盒测试）、服务器域名白名单和云存档查询；排行榜补齐详情、修改、删除、测试白名单、玩家成绩查询与屏蔽及清分，分享模板支持修改和删除，广告配置支持创建激励视频广告位；`app +ecosystem-status` 一次查看小游戏和 H5 游戏在多端的发布准备度与待办项；`package-management +create-mini-app-version` 从已上传包体创建小游戏开发版本并可一并生成自测二维码，同时支持管理小游戏自测用户白名单、最低基础库版本和屏幕方向。英文对应句是 fetches and searches official development documentation、`--errno`、platform support、local code scan、achievement and IAP prerequisites、guided publish checks and publishing、mini-game IAP readiness checks、cross-platform release readiness and missing items for Tap Mini Games and H5 games、optional self-test QR code。中英站点正文一致。与包内 CHANGELOG 的差异如实记下，不并成一句：官方站点该日章节没有写出 `app +bind-spark-project`，也没有写出 `--refresh`、24 小时缓存和 `--coverage` 这几个参数名；包内 CHANGELOG 没有把排行榜删除、分享模板修改删除、激励视频广告位、自测用户白名单、最低基础库和屏幕方向写成单独句子。包内 `skills/taptap-development/references/build-and-static-check.md` 写构建预检适用 Instant (`mini_app`)、H5 (`h5`)、UrhoX (`spark` / TapTap 制造)。`mini_app` 以根或 `dist/build/public` 下的 `game.json` 识别。findings 表包括 `game_json_invalid`、`subpackage_root_missing`、`package_size_exceeded`（可打包总字节数 > 60 MiB）、`ios_wasm_split_recommended`、`sourcemap_present`，同表还有 `orientation_missing_or_invalid`、`index_html_missing`、`h5_size_exceeded`（H5 包体 > 300 MiB）、`project_json_invalid`、`urhox_managed_by_maker`。该文件写 `inspect` 与 `check` 都只读。`skills/taptap-development/SKILL.md` 写「小游戏/H5 是首批适用场景」。已打开的包内 Markdown（CHANGELOG、README、上述 skill 与 references）没有点名 Cocos。各平台 CLI 二进制里的内嵌文档索引含有 path `/dev/engine/Cocos-Laya-Egret/`、title「Cocos/Laya/Egret引擎适配」、heading「Cocos Creator 适配」，以及「Android 小游戏运行时（Unity / Cocos / Laya / Egret）注入全局 tap.* 桥。」这是只读扫描二进制字符串看到的内嵌索引，不是执行结果。本条不据此写成兼容 Cocos。同窗口的 v2026.12.14 不另开条目。官方中文与英文更新日志都把该日写成 Windows 包体启动配置继承：`upload-pc-package` 新增 `--inherit-launch-configs`。包内 CHANGELOG `[v2026.12.14] - 2026-12-14` 写该参数复用同一 Windows 分支上一个有效包的完整 `launch_configs`，并与 `--launch-exe`、`--launch-arg` 互斥。上次入库的 TapTap CLI 是 v2026.12.1。npm 在二者之间还有 `2026.12.2`、`2026.12.3`、`2026.12.7`、`2026.12.8`、`2026.12.10`。这些版本不作为本条采用理由，也不另开条目。
+- 发布/更新日：这个 CLI 不是本窗口首次发布（npm `time.created` 为 `2026-08-28T11:51:15.775Z`）。`dist-tags.latest` 为 `2026.12.15`。`time["2026.12.15"]` 为 `2026-12-15T06:47:19.700Z`（Asia/Shanghai 为 2026-12-15 14:47:19.700）。`dist-tags.beta` 为 `2026.12.14-beta.3`，`time["2026.12.14-beta.3"]` 为 `2026-12-15T13:21:53.915Z`（Asia/Shanghai 为 2026-12-15 21:21:53.915），晚于 latest 的发布时间。同名窗口内还有 `2026.12.14-beta.1`（`2026-12-14T08:11:45.926Z`）与 `2026.12.14-beta.2`（`2026-12-15T10:39:48.739Z`）。beta 不另开条目。`time["2026.12.14"]` 为 `2026-12-14T08:34:09.720Z`（Asia/Shanghai 为 2026-12-14 16:34:09.720）。`package.json` 的 `version` 为 `2026.12.15`。
+- 来源链接：见下方本条来源链接。除另行注明的 HTTP 403 与 HTTP 404 外，下列链接均在 2026-12-16 打开为 HTTP 200。
+- 核实日（Asia/Shanghai）：2026-12-16
+- 引擎版本与平台：这是 TapTap 开发者中心 CLI，不是 Cocos 构建工具，引擎版本不适用。目标平台仍待确认。各小游戏平台、TapTap 应用分发、TapTap 小游戏不是同一件事。新命令点名 Instant / 小游戏、H5 与 UrhoX（Spark / TapTap 制造），不把当前目标改写成已经确定是其中某一个。内嵌文档索引里的「Cocos Creator 适配」不记成已确认的 Creator 版本或目标平台。
+- 是否已在项目试用：否
+- 是否已安装：否
+- 授权：包内 LICENSE 为 MIT License（Copyright (c) 2026 TapTap）。`package.json` 的 `license` 为 MIT。以各站点条款为准。
+- 依赖与权限（仅文档所述，本仓库不安装、不登录、不执行）：
+  1. 不要写成已在本用户环境执行。不写入任何凭证。本轮只从 registry 下载 tarball 做只读查看，没有执行包内二进制或脚本。
+  2. 需要已安装的 `taptap-cli`。npm 分发版 `engines.node` 为 `>=16`。包内 `skills/taptap-development/SKILL.md` 的 `requires.bins` 为 `taptap-cli`。
+  3. 部分命令需要登录开发者账号。README.zh.md 写 `auth login` 在本机保存登录凭证（token）。
+  4. 只读或本地检查：`development build inspect` 与 `development build check` 在 build-and-static-check.md 中写明都只读。`development check` 写静态扫描不运行代码。`app +ecosystem-status` 在 `ecosystem-readiness.md` 中写只读聚合。`game-service iap +check-readiness` 在 `iap.md` 中写只读，不修改配置，也不输出密钥明文。`development integrate --check` 在官方文档索引说明里写的是读取成就列表或内购配置。`development capabilities` 是能力矩阵查询。
+  5. 会写入或发布的命令要与上一组分开。`app +bind-spark-project` 在 `taptap-app-edit` 的 SKILL.md 中与审核、发布并列，写明必须先 dry-run 或等待用户明确确认，并写 Spark 项目绑定不可逆。`package-management +create-mini-app-version` 会创建小游戏开发版本；`--dry-run` 预检失败时不会创建远端产物；`--qr-output` 在读回成功后把自测二维码写成 PNG。`game-service achievement +publish` 是发布流程：先读 `check-publish`，`publishable=false` 时不发送写请求，通过后才发布。`development docs` 默认会按需拉取官方页面并写入本地 24 小时缓存，`--refresh` 强刷，`--offline` 或 `--no-fetch` 不拉取正文。
+  6. README 仍把可能有副作用的命令的 `--dry-run` 写成预览，把确认执行写成另一步。这是文档写法，不是本仓库已执行的结果。
+
+### 本条来源链接
+
+- 官方中文更新日志（developer.taptap.cn）：<https://developer.taptap.cn/v3/cli/changelog/>（2026-12-16 打开为 HTTP 200）
+- 官方中文更新日志 Markdown（developer.taptap.cn）：<https://developer.taptap.cn/v3/cli/changelog/index.md>（2026-12-16 打开为 HTTP 200）
+- 官方英文更新日志（developer.taptap.cn）：<https://developer.taptap.cn/v3/cli/en/changelog/>（2026-12-16 打开为 HTTP 200）
+- 官方英文更新日志 Markdown（developer.taptap.cn）：<https://developer.taptap.cn/v3/cli/en/changelog/index.md>（2026-12-16 打开为 HTTP 200）
+- npm registry 元数据（registry.npmjs.org）：<https://registry.npmjs.org/@taptap/cli>（2026-12-16 打开为 HTTP 200。据此读取 `dist-tags` 与 version time）
+- npm 包页（www.npmjs.com）：<https://www.npmjs.com/package/@taptap/cli>。2026-12-16 直接请求为 HTTP 403，不记成页面不存在。
+- 包内 CHANGELOG（cdn.jsdelivr.net）：<https://cdn.jsdelivr.net/npm/@taptap/cli@2026.12.15/CHANGELOG.md>（2026-12-16 打开为 HTTP 200）
+- 包内 LICENSE（cdn.jsdelivr.net）：<https://cdn.jsdelivr.net/npm/@taptap/cli@2026.12.15/LICENSE>（2026-12-16 打开为 HTTP 200，MIT License）
+- 包内 package.json（cdn.jsdelivr.net）：<https://cdn.jsdelivr.net/npm/@taptap/cli@2026.12.15/package.json>（2026-12-16 打开为 HTTP 200，`license` MIT，`version` 2026.12.15）
+- 包内 README.zh.md（cdn.jsdelivr.net）：<https://cdn.jsdelivr.net/npm/@taptap/cli@2026.12.15/README.zh.md>（2026-12-16 打开为 HTTP 200）
+- 包内 taptap-development SKILL.md（cdn.jsdelivr.net）：<https://cdn.jsdelivr.net/npm/@taptap/cli@2026.12.15/skills/taptap-development/SKILL.md>（2026-12-16 打开为 HTTP 200）
+- 包内 build-and-static-check.md（cdn.jsdelivr.net）：<https://cdn.jsdelivr.net/npm/@taptap/cli@2026.12.15/skills/taptap-development/references/build-and-static-check.md>（2026-12-16 打开为 HTTP 200）
+- 包内 official-docs-and-integrate.md（cdn.jsdelivr.net）：<https://cdn.jsdelivr.net/npm/@taptap/cli@2026.12.15/skills/taptap-development/references/official-docs-and-integrate.md>（2026-12-16 打开为 HTTP 200）
+- 包内 ecosystem-readiness.md（cdn.jsdelivr.net）：<https://cdn.jsdelivr.net/npm/@taptap/cli@2026.12.15/skills/taptap-app-edit/references/ecosystem-readiness.md>（2026-12-16 打开为 HTTP 200）
+- 包内 mini-app-version-workflow.md（cdn.jsdelivr.net）：<https://cdn.jsdelivr.net/npm/@taptap/cli@2026.12.15/skills/taptap-package-management/references/mini-app-version-workflow.md>（2026-12-16 打开为 HTTP 200）
+- 包内 taptap-game-service SKILL.md（cdn.jsdelivr.net）：<https://cdn.jsdelivr.net/npm/@taptap/cli@2026.12.15/skills/taptap-game-service/SKILL.md>（2026-12-16 打开为 HTTP 200）
+- 包内 achievement.md（cdn.jsdelivr.net）：<https://cdn.jsdelivr.net/npm/@taptap/cli@2026.12.15/skills/taptap-game-service/references/achievement.md>（2026-12-16 打开为 HTTP 200）
+- 包内 iap.md（cdn.jsdelivr.net）：<https://cdn.jsdelivr.net/npm/@taptap/cli@2026.12.15/skills/taptap-game-service/references/iap.md>（2026-12-16 打开为 HTTP 200）
+- 不作为来源：<https://github.com/taptap/cli>（2026-12-16 打开为 HTTP 404）
+
+### pixelsmith v1.5.0
+
+- 资源：pixelsmith v1.5.0（仓库 lightvu25/pixelsmith）。同一条注明 v1.4.0，不另开条目。
+- 类型：像素画动作、枢轴旋转、临时动作特效与只读交付验收 CLI + Agent Skill，不是基础查阅文档，也不是官方 Codex/Cocos 产品
+- 评估：文档核对
+- 采用结论：这是已记录的 pixelsmith v1.3.0（以及更早的 v0.1.0、v0.1.1、v0.2.0、v1.1.0）的实质更新，不是新项目。本条不改写已有条目。v1.4.0 此前没有单独归档。它的 Release `published_at` 为 2026-12-14T05:29:44Z，`prerelease` 为 false，`assets` 长度为 0。CHANGELOG `## 1.4.0` 的标题是 Diagnostic character kinematics, key-pose acceptance scope separation, motion QA parity fixes, and native-1x 9-axis blind human evaluation tooling。该版本只在本条注明，不作为本条采用理由，也不另开条目。采用理由只写 tag v1.5.0 上、服务于画风/美术一致性与动作检查的增量。不提供玩法建议。Release 正文与 CHANGELOG 里的测试数字是作者陈述，不写成我方实测。1. 12 帧以上的动作模板。CHANGELOG 与 Release 写默认 `smooth` / `snappy` 脚手架升到 `12+` 帧，`attack_enemy` 为 `16+`，`death` 为 `14+`，并新增 `jump`、`attack_hero`、`attack_enemy`、`power_up` 模板。2. 像素画枢轴旋转。CHANGELOG 写 `rotate_part` / `rotate_segment`，3x3 超采样、调色盘锁定、关节接缝焊接。Release 写 3×3 supersampled outline-priority，关节缝 `<=1px`。两处用词都记下。3. 临时战斗/动作 VFX。两边都写 `vfx_smear_arc`、`vfx_swoosh`、`vfx_impact`、`vfx_dust`、`vfx_clear`，`LINEAGE_VFX_SMEAR = 8`。4. `pixelsmith anim draft` 用缓动曲线填充关键姿势之间尚未填写的 in-between。CHANGELOG 写 `--curve`、`--arc-lift`、`--overwrite`。5. 全身反僵硬与 3D 深度 QA。检查名包括 `frozen-torso-in-active-motion`、`single-limb-only-motion`、`high-frame-static-inflation`、`attack-missing-vfx-or-arc`、`receding-limb-contrast-flat`、`bg-flat-depth-planes`、`bg-missing-ground-contact`。6. 只读 Definition-of-Done `pixelsmith gate`。Release 写 `pixelsmith gate TARGET --profile deliver`。CHANGELOG 写 `--profile deliver|review`。Tier-4 盲评人工审查仍为 `PENDING_HUMAN_REVIEW`。7. 2.5D rig 草案。CHANGELOG 写 `pixelsmith-rig25d/1` 与 `pixelsmith rig draft`，把 Z-buffered 2.5D 光栅化成可编辑的 12 帧以上 M2 工程。Release 自称 This preview release。Release API 的 `prerelease` 为 false。两处都记下，不把正文里的 preview 改写成 API 的 prerelease 标志。作者陈述的自动化测试是 Release 正文中的 `692 passed, 4 skipped` locally on Windows (Python 3.14)。这不是本仓库实测。
+- 发布/更新日：本条以 git tag / GitHub Release `v1.5.0` 为准。git tag `v1.5.0` 是轻量标签。`git/ref/tags/v1.5.0` 的 object type 为 commit，SHA 为 `073f33381b5689802ee6032db5a1111768027a0c`。该提交说明为 “Merge pull request #2 from lightvu25/feat/v1-5-0-universal-animation-quality”，`committer.date` 为 2026-12-15T03:24:39Z（Asia/Shanghai 为 2026-12-15 11:24:39）。Release API 的 `name` 为 pixelsmith v1.5.0，`published_at` 为 2026-12-15T03:34:24Z（Asia/Shanghai 为 2026-12-15 11:34:24），`prerelease` 为 false，`draft` 为 false，`target_commitish` 为 `main`。资产 3 个：`pixelsmith-1.5.0-py3-none-any.whl`、`pixelsmith-skill-v1.5.0.zip`、`SHA256SUMS.txt`。这三个下载地址在 2026-12-16 的 HEAD 均为 HTTP 200。未安装 wheel，未解压 skill ZIP，未执行。releases.atom 中 v1.5.0 的 `updated` 为 2026-12-15T03:41:15Z，晚于 `published_at`。本条以 `published_at` 为发布时间，并记下 atom `updated`。2026-12-16 的 Tags API（`per_page=20`）顺序为 `v1.5.0`、`v1.4.0`、`v1.3.0`、`v1.2.0`、`v1.1.0`、`v1.0.0`、`v0.3.0`、`v0.2.0`、`v0.1.1`、`v0.1.0`。tag 上 `pyproject.toml` 的 `project.version` 为 `1.5.0`，`requires-python` 为 `>=3.12`。仓库 API 的 `default_branch` 为 `main`，`pushed_at` 为 2026-12-15T13:55:21Z。默认分支近期提交的第一条就是 tag v1.5.0 的提交。本条不把更晚的 `pushed_at` 写成另有未打 tag 的提交。
+- 来源链接：见下方本条来源链接。下列链接均在 2026-12-16 打开为 HTTP 200。除仓库首页、Release 页、仓库 API、Tags API 与 Releases API 外，源码与文档链接都指向 tag `v1.5.0`。
+- 核实日（Asia/Shanghai）：2026-12-16
+- 引擎版本与平台：tag v1.5.0 的 SKILL.md description 自称 Engine-agnostic，并写 for any game engine，点名可编辑的 Aseprite 工程。README 标题同时写 Engine-agnostic 与 `.aseprite` / Unity。安装节把 skill ZIP 解压到 `~/.claude/skills/`（Claude Code）或 `.agent/skills/`（Gemini / Antigravity），没有写 Codex 专用路径。`pyproject.toml` 的 description 点名 Aseprite 与 Unity，keywords 含 `claude-code` 与 `mcp`，不含 Codex。已打开的 README、CHANGELOG、LICENSE、pyproject.toml 与 SKILL.md 没有点名 Cocos Creator，也没有点名 Codex。作者自称 Engine-agnostic 或 for any game engine，本条不改写成兼容 Cocos，也不写成官方支持 Codex。要求 Python 3.12+。目标平台待确认。Creator 兼容性待确认。
+- 是否已在项目试用：否
+- 是否已安装：否
+- 授权：tag v1.5.0 的 LICENSE 为 MIT License（Copyright (c) 2026 pixelsmith contributors）。README 的 License 节写 MIT。`pyproject.toml` 的 `license.text` 为 MIT。仓库 API 的 `license.spdx_id` 为 MIT。以各站点条款为准。
+- 依赖与权限（仅文档所述，本仓库不安装、不下载后执行、不克隆）：
+  1. 不要写成已在本用户环境执行。不要安装或执行该项目的 Python 包、wheel、测试或 CLI，包括 `pixelsmith --version`。不要克隆该仓库。
+  2. README 与 Release 写 Python 3.12+。运行依赖为 `Pillow>=10.0` 与 `numpy>=1.24`。Release 的安装示例是 `pip install pixelsmith-1.5.0-py3-none-any.whl`。本条未安装。
+  3. skill ZIP 的解压目标是 `~/.claude/skills/` 或 `.agent/skills/`。未提供 Codex 专用安装路径，也没有独立的 `codex plugin marketplace` 命令。
+  4. `pixelsmith gate` 在已打开的文档中写为只读验收。`--require-human-acceptance` 才会要求已签署的 Tier-4 验收；否则 Tier-4 保持 `PENDING_HUMAN_REVIEW`。本条不运行该命令。
+  5. Release 写在 Windows + Python 3.14 上 `692 passed, 4 skipped`。README 写 Verified locally on Windows (Python 3.14)。这是作者陈述，不是本仓库实测。
+
+### 本条来源链接
+
+- 仓库（github.com/lightvu25）：<https://github.com/lightvu25/pixelsmith>（2026-12-16 打开为 HTTP 200）
+- 仓库 API（api.github.com）：<https://api.github.com/repos/lightvu25/pixelsmith>（2026-12-16 打开为 HTTP 200；`default_branch` main，`license.spdx_id` MIT，`pushed_at` 2026-12-15T13:55:21Z）
+- Release v1.5.0（github.com/lightvu25）：<https://github.com/lightvu25/pixelsmith/releases/tag/v1.5.0>（2026-12-16 打开为 HTTP 200）
+- Release v1.4.0（github.com/lightvu25）：<https://github.com/lightvu25/pixelsmith/releases/tag/v1.4.0>（2026-12-16 打开为 HTTP 200）
+- Releases API v1.5.0（api.github.com）：<https://api.github.com/repos/lightvu25/pixelsmith/releases/tags/v1.5.0>（2026-12-16 打开为 HTTP 200；`name` pixelsmith v1.5.0，`published_at` 2026-12-15T03:34:24Z，`prerelease` false，`draft` false，`assets` 长度为 3）
+- Releases API v1.4.0（api.github.com）：<https://api.github.com/repos/lightvu25/pixelsmith/releases/tags/v1.4.0>（2026-12-16 打开为 HTTP 200；`published_at` 2026-12-14T05:29:44Z，`prerelease` false，`assets` 长度为 0。本条不另开该版本条目）
+- releases.atom（github.com/lightvu25）：<https://github.com/lightvu25/pixelsmith/releases.atom>（2026-12-16 打开为 HTTP 200；v1.5.0 条目 `updated` 2026-12-15T03:41:15Z）
+- Tags API（api.github.com）：<https://api.github.com/repos/lightvu25/pixelsmith/tags?per_page=20>（2026-12-16 打开为 HTTP 200；最新为 `v1.5.0`）
+- git ref v1.5.0（api.github.com）：<https://api.github.com/repos/lightvu25/pixelsmith/git/ref/tags/v1.5.0>（2026-12-16 打开为 HTTP 200；object type 为 commit，SHA `073f33381b5689802ee6032db5a1111768027a0c`）
+- commit v1.5.0（api.github.com）：<https://api.github.com/repos/lightvu25/pixelsmith/commits/073f33381b5689802ee6032db5a1111768027a0c>（2026-12-16 打开为 HTTP 200）
+- 默认分支近期提交（api.github.com）：<https://api.github.com/repos/lightvu25/pixelsmith/commits?sha=main&per_page=3>（2026-12-16 打开为 HTTP 200；第一条即 tag v1.5.0 的提交）
+- README（tag v1.5.0 raw）：<https://raw.githubusercontent.com/lightvu25/pixelsmith/v1.5.0/README.md>（2026-12-16 打开为 HTTP 200）
+- README（tag v1.5.0 blob）：<https://github.com/lightvu25/pixelsmith/blob/v1.5.0/README.md>（2026-12-16 打开为 HTTP 200）
+- CHANGELOG（tag v1.5.0 raw）：<https://raw.githubusercontent.com/lightvu25/pixelsmith/v1.5.0/CHANGELOG.md>（2026-12-16 打开为 HTTP 200；顶部为 `## 1.5.0`，其下有 `## 1.4.0`）
+- CHANGELOG（tag v1.5.0 blob）：<https://github.com/lightvu25/pixelsmith/blob/v1.5.0/CHANGELOG.md>（2026-12-16 打开为 HTTP 200）
+- LICENSE（tag v1.5.0 raw）：<https://raw.githubusercontent.com/lightvu25/pixelsmith/v1.5.0/LICENSE>（2026-12-16 打开为 HTTP 200，MIT License）
+- LICENSE（tag v1.5.0 blob）：<https://github.com/lightvu25/pixelsmith/blob/v1.5.0/LICENSE>（2026-12-16 打开为 HTTP 200）
+- pyproject.toml（tag v1.5.0 raw）：<https://raw.githubusercontent.com/lightvu25/pixelsmith/v1.5.0/pyproject.toml>（2026-12-16 打开为 HTTP 200，`project.version` 为 `1.5.0`）
+- SKILL.md（tag v1.5.0 raw）：<https://raw.githubusercontent.com/lightvu25/pixelsmith/v1.5.0/skills/pixelsmith/SKILL.md>（2026-12-16 打开为 HTTP 200）
+- SKILL.md（tag v1.5.0 blob）：<https://github.com/lightvu25/pixelsmith/blob/v1.5.0/skills/pixelsmith/SKILL.md>（2026-12-16 打开为 HTTP 200）
+- wheel（github.com/lightvu25）：<https://github.com/lightvu25/pixelsmith/releases/download/v1.5.0/pixelsmith-1.5.0-py3-none-any.whl>（2026-12-16 HEAD 为 HTTP 200。未安装）
+- skill ZIP（github.com/lightvu25）：<https://github.com/lightvu25/pixelsmith/releases/download/v1.5.0/pixelsmith-skill-v1.5.0.zip>（2026-12-16 HEAD 为 HTTP 200。未解压）
+- SHA256SUMS.txt（github.com/lightvu25）：<https://github.com/lightvu25/pixelsmith/releases/download/v1.5.0/SHA256SUMS.txt>（2026-12-16 HEAD 为 HTTP 200）

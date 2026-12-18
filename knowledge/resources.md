@@ -1416,3 +1416,93 @@
 - wheel（github.com/lightvu25）：<https://github.com/lightvu25/pixelsmith/releases/download/v1.6.0/pixelsmith-1.6.0-py3-none-any.whl>（2026-12-17 HEAD 为 HTTP 404。未安装。不写成可下载）
 - skill ZIP（github.com/lightvu25）：<https://github.com/lightvu25/pixelsmith/releases/download/v1.6.0/pixelsmith-skill-v1.6.0.zip>（2026-12-17 HEAD 为 HTTP 404。未解压。不写成可下载）
 - SHA256SUMS.txt（github.com/lightvu25）：<https://github.com/lightvu25/pixelsmith/releases/download/v1.6.0/SHA256SUMS.txt>（2026-12-17 HEAD 为 HTTP 404。不写成可下载）
+
+## 2026-12-18 新增
+
+本轮 2 条。不是基础查阅资源，不进入基础查阅资源表。评估为文档核对。未在项目试用。未安装。以下依赖与权限只记录已打开文档里的原句。本仓库不安装、不执行第三方程序，不克隆第三方仓库。
+
+### GameDev Craft（commit 70bd3e4）
+
+- 资源：GameDev Craft（仓库 ndragun92/gamedev-craft，默认分支提交 `70bd3e40346808d323a5b4c0b921cafe412a778f`）
+- 类型：面向 Codex 与 Claude Code 的独立 Markdown Agent Skills 集合与游戏开发审查检查项，不是基础查阅文档，也不是官方 Codex/Cocos 产品
+- 评估：文档核对
+- 采用结论：直接补齐本库已有的一人开发跨游戏可复用 SOP、品质与发布控制与缺口自查，不提供具体玩法建议。未在本用户项目试用。未安装。采用理由只写 commit `70bd3e40346808d323a5b4c0b921cafe412a778f` 上已打开的文档。1. 整包审计。`skills/gamedev-craft-audit/SKILL.md` 写 Default to a **read-only review**，并写 Use **observed**, **inferred** and **untested** explicitly。README 的 Claude Code 示例写 Separate what you tested from what you inferred。同一 README 指向示例报告 `docs/example-audit.md`。该文件首句写 This is a fictional example。2. 先做样片再量产。README 技能表把 `gamedev-craft-vertical-slice` 写成 Decide what a prototype must prove, what to cut and why a player might return。3. 里程碑协作。README 写用 `gamedev-craft-director` to coordinate a playable milestone。4. 手感、视觉、音效、测试与发布。同一张技能表的 When to use it 包括 `gamedev-craft-feedback`（Tune hit feedback, resource alarms and reduced-motion alternatives）、`gamedev-craft-controls`（Trace missed inputs, focus changes, remapping and shortcut conflicts）、`gamedev-craft-movement`（Reconcile visible surfaces, collision, slopes and moving platforms）、`gamedev-craft-frame-pacing`（Investigate long frames, first-use stalls and adaptive quality）、`gamedev-craft-visual-readability`（Compare lighting, HUD treatments and effects at play scale）、`gamedev-craft-character-animation`（Match gait, contact and sound, or simplify an unreadable pose）、`gamedev-craft-audio`（Compare mixes, align signals and keep credits accurate）、`gamedev-craft-playtesting`（Reproduce feedback, isolate test tools and interpret drop-off）、`gamedev-craft-shipping`（Define ownership, review a release and write player-facing notes）、`gamedev-craft-loading`（Find the work behind a black screen or a stalled progress bar）、`gamedev-craft-recovery`（Shorten retries and make skips, checkpoints and scripted waits reliable）。5. 检查清单。`docs/lessons.md` 标题为 60 game development checks，表内编号为 1 到 60。文首写 Each question comes from an issue encountered while making Lullwood or Kringle。
+- 发布/更新日：尚未发布 GitHub Release，也没有 tag。2026-12-18 的 Releases API（`per_page=20`）与 Tags API（`per_page=20`）都是空数组。本条以默认分支提交 `70bd3e40346808d323a5b4c0b921cafe412a778f` 为准。该提交说明为 “Add Game Director, a cross-client workflow and the website link”，`author.date` 与 `committer.date` 都是 2026-12-17T21:23:21Z（Asia/Shanghai 为 2026-12-18 05:23:21）。仓库 API 的 `default_branch` 为 `main`，`license.spdx_id` 为 MIT，`created_at` 为 2026-12-17T20:44:35Z，`pushed_at` 为 2026-12-17T21:23:27Z（Asia/Shanghai 为 2026-12-18 05:23:27）。默认分支提交列表（`per_page=100`）共 3 条，最新一条就是上述 SHA。更早两条是 `bab97be27e32`（2026-12-17T21:06:26Z，“Publish GameDev Craft with 18 portable skills and 60 game development checks”）与首次提交 `ecf4db8d2520`（2026-12-17T20:44:37Z，“Initial commit”，无 parent）。`created_at` 比首次提交早 2 秒。本条以首次提交的 `committer.date` 为仓库首次提交时间，不把 `created_at` 改写成同一次提交。上一提交的说明写 18 个 skill；本提交的 README 写 19 Agent Skills，并写 The audit works independently of the director and 17 specialist skills。本条以本提交的 README 与已核对的 19 个 `SKILL.md` 路径为准。
+- 来源链接：见下方本条来源链接。下列链接均在 2026-12-18 打开为 HTTP 200。源码与文档链接都指向提交 `70bd3e40346808d323a5b4c0b921cafe412a778f`。
+- 核实日（Asia/Shanghai）：2026-12-18
+- 引擎版本与平台：README 写 The engine, rendering style and target devices come from your project。已打开的 README、LICENSE、`docs/lessons.md`、`docs/example-audit.md`、`skills/gamedev-craft-audit/SKILL.md` 与 `tools/install.py` 没有点名 Cocos Creator。这是通用、引擎无关的 Markdown 流程与审查规范，不包含 Cocos Creator 专项适配或引擎集成。本条不写成兼容 Cocos。Cocos Creator 版本与目标平台仍待确认。
+- 是否已在项目试用：否（未在真实项目试用，不标试用通过）
+- 是否已安装：否
+- 授权：commit 上的 LICENSE 为 MIT License（Copyright (c) 2026 Nemanja Dragun）。README 写 Skills, code and written documentation are available under the MIT license。同一段写 Game screenshots have separate terms，指向 `assets/README.md`。本轮没有打开 `assets/README.md`，不把截图记成与代码同一份授权结论。仓库 API 的 `license.spdx_id` 为 MIT。以各站点条款为准。
+- 依赖与权限（仅文档原句，本仓库不安装、不执行、不克隆）：
+  1. 不要写成已在本用户环境执行。不要运行 `tools/install.py`，不要复制技能进游戏项目，不要克隆该仓库。
+  2. README Installation 原句：Copy its entire folder from `skills/` to the appropriate location in **your game project**. No installer is required。Codex 示例目的地是 `.agents/skills/gamedev-craft-audit/SKILL.md`，调用为 `$gamedev-craft-audit`。Claude Code 示例目的地是 `.claude/skills/gamedev-craft-audit/SKILL.md`，调用为 `/gamedev-craft-audit`。跨项目个人目录是 `~/.agents/skills/` 与 `~/.claude/skills/`。同一节写 The skills follow the Agent Skills specification。
+  3. 可选本地脚本 `tools/install.py` 的模块说明是 Copy selected Markdown skills to an existing project. No network or overwrite。README 写 Run these commands from the GameDev Craft directory with Python 3.12 or later，并写 The installer uses the standard library, makes no network requests and copies only skill Markdown. It checks all destinations before writing and refuses existing skill folders。脚本在 `sys.version_info < (3, 12)` 时退出，并写 Use Python 3.12 or newer, or copy the skill folder manually。`--dry-run` 的 help 是 List destinations without writing。目标目录已存在时抛出 Already present. Review the existing folder。
+  4. README 写经验来自两款浏览器游戏 Lullwood 与 Kringle，并给出 opengame.io 链接。本轮没有打开这两个游戏页面，也不把页面上的玩法记成建议。
+
+### 本条来源链接
+
+- 仓库（github.com/ndragun92）：<https://github.com/ndragun92/gamedev-craft>（2026-12-18 打开为 HTTP 200）
+- 仓库 API（api.github.com）：<https://api.github.com/repos/ndragun92/gamedev-craft>（2026-12-18 打开为 HTTP 200；`default_branch` main，`license.spdx_id` MIT，`created_at` 2026-12-17T20:44:35Z，`pushed_at` 2026-12-17T21:23:27Z）
+- 默认分支近期提交（api.github.com）：<https://api.github.com/repos/ndragun92/gamedev-craft/commits?per_page=100>（2026-12-18 打开为 HTTP 200；共 3 条，最新为 `70bd3e40346808d323a5b4c0b921cafe412a778f`）
+- commit 70bd3e4（api.github.com）：<https://api.github.com/repos/ndragun92/gamedev-craft/commits/70bd3e40346808d323a5b4c0b921cafe412a778f>（2026-12-18 打开为 HTTP 200；`committer.date` 2026-12-17T21:23:21Z）
+- 首次提交（api.github.com）：<https://api.github.com/repos/ndragun92/gamedev-craft/commits/ecf4db8d2520>（2026-12-18 打开为 HTTP 200；`committer.date` 2026-12-17T20:44:37Z，无 parent）
+- Releases API（api.github.com）：<https://api.github.com/repos/ndragun92/gamedev-craft/releases?per_page=20>（2026-12-18 打开为 HTTP 200；正文为 `[]`）
+- Tags API（api.github.com）：<https://api.github.com/repos/ndragun92/gamedev-craft/tags?per_page=20>（2026-12-18 打开为 HTTP 200；正文为 `[]`）
+- README（commit 70bd3e4 blob）：<https://github.com/ndragun92/gamedev-craft/blob/70bd3e40346808d323a5b4c0b921cafe412a778f/README.md>（2026-12-18 打开为 HTTP 200）
+- README（commit 70bd3e4 raw）：<https://raw.githubusercontent.com/ndragun92/gamedev-craft/70bd3e40346808d323a5b4c0b921cafe412a778f/README.md>（2026-12-18 打开为 HTTP 200）
+- LICENSE（commit 70bd3e4 blob）：<https://github.com/ndragun92/gamedev-craft/blob/70bd3e40346808d323a5b4c0b921cafe412a778f/LICENSE>（2026-12-18 打开为 HTTP 200，MIT License）
+- LICENSE（commit 70bd3e4 raw）：<https://raw.githubusercontent.com/ndragun92/gamedev-craft/70bd3e40346808d323a5b4c0b921cafe412a778f/LICENSE>（2026-12-18 打开为 HTTP 200，MIT License）
+- docs/lessons.md（commit 70bd3e4 blob）：<https://github.com/ndragun92/gamedev-craft/blob/70bd3e40346808d323a5b4c0b921cafe412a778f/docs/lessons.md>（2026-12-18 打开为 HTTP 200）
+- docs/lessons.md（commit 70bd3e4 raw）：<https://raw.githubusercontent.com/ndragun92/gamedev-craft/70bd3e40346808d323a5b4c0b921cafe412a778f/docs/lessons.md>（2026-12-18 打开为 HTTP 200；编号 1 到 60）
+- docs/example-audit.md（commit 70bd3e4 blob）：<https://github.com/ndragun92/gamedev-craft/blob/70bd3e40346808d323a5b4c0b921cafe412a778f/docs/example-audit.md>（2026-12-18 打开为 HTTP 200）
+- docs/example-audit.md（commit 70bd3e4 raw）：<https://raw.githubusercontent.com/ndragun92/gamedev-craft/70bd3e40346808d323a5b4c0b921cafe412a778f/docs/example-audit.md>（2026-12-18 打开为 HTTP 200；首句为 fictional example）
+- audit SKILL.md（commit 70bd3e4 blob）：<https://github.com/ndragun92/gamedev-craft/blob/70bd3e40346808d323a5b4c0b921cafe412a778f/skills/gamedev-craft-audit/SKILL.md>（2026-12-18 打开为 HTTP 200）
+- audit SKILL.md（commit 70bd3e4 raw）：<https://raw.githubusercontent.com/ndragun92/gamedev-craft/70bd3e40346808d323a5b4c0b921cafe412a778f/skills/gamedev-craft-audit/SKILL.md>（2026-12-18 打开为 HTTP 200）
+- tools/install.py（commit 70bd3e4 blob）：<https://github.com/ndragun92/gamedev-craft/blob/70bd3e40346808d323a5b4c0b921cafe412a778f/tools/install.py>（2026-12-18 打开为 HTTP 200）
+- tools/install.py（commit 70bd3e4 raw）：<https://raw.githubusercontent.com/ndragun92/gamedev-craft/70bd3e40346808d323a5b4c0b921cafe412a778f/tools/install.py>（2026-12-18 打开为 HTTP 200。未执行）
+- 其余 18 个 SKILL.md（commit 70bd3e4，只核了 HTTP 状态，没有通读正文）：`gamedev-craft-director`、`gamedev-craft-vertical-slice`、`gamedev-craft-loading`、`gamedev-craft-onboarding`、`gamedev-craft-recovery`、`gamedev-craft-controls`、`gamedev-craft-movement`、`gamedev-craft-level-design`、`gamedev-craft-encounters`、`gamedev-craft-loot`、`gamedev-craft-coop`、`gamedev-craft-audio`、`gamedev-craft-character-animation`、`gamedev-craft-feedback`、`gamedev-craft-visual-readability`、`gamedev-craft-frame-pacing`、`gamedev-craft-playtesting`、`gamedev-craft-shipping`。路径形式为 `https://raw.githubusercontent.com/ndragun92/gamedev-craft/70bd3e40346808d323a5b4c0b921cafe412a778f/skills/<name>/SKILL.md`。2026-12-18 的 HEAD 均为 HTTP 200。
+
+### ply2d v0.1.1
+
+- 资源：ply2d v0.1.1（仓库 danielwh2/ply2d）。同一条注明 v0.1.0 与 npm 上的 `0.0.0-stage` 占位，不另开条目。
+- 类型：零 WebGL 2.5D 像素画 Sprite Stacking 渲染库、资源转换 CLI 与独立编码代理技能，不是基础查阅文档，也不是官方 Codex/Cocos 产品
+- 评估：文档核对
+- 采用结论：解决俯视角或 2.5D 像素资产要多角度旋转、逐角度手绘成本高且风格容易漂移的生产与验收问题。不提供具体玩法建议。未在本用户项目试用。未安装。采用理由只写 tag v0.1.1 上已打开的文档与 Release 正文。1. 来源可以是四视图视觉外壳，也可以是模型。README 写 Bring a `.glb`, `.obj`, `.vox`, `.aseprite`, or PNG slice strip。格式表另有一行 4 orthographic views，importer 为 `ply2d/importers/carve`，说明是 Visual-hull carving。`skills/sprite-stacking/SKILL.md` 写 Turns four orthographic views (top, side, front, back) into a visual-hull carved slice strip。2. 产出是 PNG 切片带和开放清单。README 写 `ply2d convert` writes an open `ply2d-stack/1` JSON manifest alongside each strip。3. v0.1.1 的增量写在 Release 正文：Vanilla controller 会在挂载时给普通 canvas 加上 `ply2d-canvas` 与键盘 `tabindex`；CLI 新增 `-v` / `--version`、直接检查和转换 `.stack.json`，并对 `--resolution`、`--colors`、`--frame`、`--sheet` 做整数边界校验。4. 交付前要看转盘。SKILL.md 原句是 Never ship a stack you have not rendered and looked at。同文件要求切开后先看 `check.png`，再写集成代码。
+- 发布/更新日：本条以 GitHub Release `v0.1.1` 为准。Release API 的 `name` 为 ply2d v0.1.1，`published_at` 为 2026-12-17T23:14:05Z（Asia/Shanghai 为 2026-12-18 07:14:05），`prerelease` 为 false，`draft` 为 false，`target_commitish` 为 `main`。git tag `v0.1.1` 是附注标签。tag 对象 SHA 为 `84da77556a814a7f2d7c77a952b71009e75c64bd`，`tagger.date` 为 2026-12-17T23:12:34Z（Asia/Shanghai 为 2026-12-18 07:12:34），指向 commit `d375859b6950fd9b33c91dbf69a991bbf1e4a784`。该提交说明为 “0.1.1”，`committer.date` 与 tagger 相同。npm `time["0.1.1"]` 为 2026-12-17T23:14:03.803Z（Asia/Shanghai 为 2026-12-18 07:14:03.803），比 Release `published_at` 早约 1 秒。三处时间都记下，不并成一个数字。同日首发的 `v0.1.0` 不另开条目。它的 Release `published_at` 为 2026-12-17T22:59:31Z（Asia/Shanghai 为 2026-12-18 06:59:31），`prerelease` 为 false，`draft` 为 false。附注标签的 `tagger.date` 为 2026-12-17T22:59:29Z，指向 commit `11b47df6c5e115287435f82f5c39dd6d81af46ed`。npm `time["0.1.0"]` 为 2026-12-17T23:03:37.693Z（Asia/Shanghai 为 2026-12-18 07:03:37.693）。npm 全量元数据里还有 `0.0.0-stage`，`time["0.0.0-stage"]` 与 `time.created` 都是 2026-12-17T23:00:59.875Z。该版本对象的 `description` 为 Temporary package placeholder for staged publishing，并带 `stub: true`。本轮没有打开 www.npmjs.com 页面。它不是本条采用理由。`dist-tags.latest` 为 `0.1.1`。仓库 API 的 `default_branch` 为 `main`，`license.spdx_id` 为 MIT，`created_at` 为 2026-11-20T14:32:43Z，`pushed_at` 为 2026-12-17T23:12:35Z。默认分支最新提交就是 tag v0.1.1 的 commit。tag 上 `package.json` 的 `version` 为 `0.1.1`。
+- 来源链接：见下方本条来源链接。除另行注明的 HTTP 404 外，下列链接均在 2026-12-18 打开为 HTTP 200。除仓库首页、Release 页、仓库 API、Tags API、Releases API 与 npm 元数据外，源码与文档链接都指向 tag `v0.1.1`。
+- 核实日（Asia/Shanghai）：2026-12-18
+- 引擎版本与平台：README 的适配器表列出 Vanilla DOM（`ply2d` / `createSpriteStack`，plain 2D canvas）、React 18 / 19（`ply2d/react`）、Godot 4、Phaser 3 与 Unity。`package.json` 的 `peerDependencies.react` 为 `>=18 <20`，且 `peerDependenciesMeta.react.optional` 为 true。SKILL.md 的 description 点名 web Canvas, Godot, Unity or Phaser。tag v0.1.1 的文件树有 `adapters/godot`、`adapters/phaser`、`adapters/unity`，以及 `examples/vanilla` 与 `examples/react.tsx`。已打开的 README、LICENSE、`package.json`、SKILL.md 与这份文件树没有 Cocos Creator 适配器。本条不写成兼容 Cocos。PNG 切片带与开放的 `ply2d-stack/1` `.stack.json` 是文件格式；已列出的加载入口不含 Cocos。若用于 Cocos，需要项目自建切片渲染与加载层。Agent Skill 的安装原句是 copy the folder into `~/.claude/skills/` or `~/.agents/skills/`，客户端名单写 Claude Code, Codex, Cursor, OpenCode, Gemini CLI, Pi。Cocos Creator 版本与目标平台仍待确认。
+- 是否已在项目试用：否（未在真实项目试用，不标试用通过）
+- 是否已安装：否
+- 授权：tag v0.1.1 的 LICENSE 为 MIT License（Copyright (c) 2026 Daniel White）。README 的 Licence 节写 MIT。`package.json` 的 `license` 为 MIT。npm 元数据的 `license` 为 MIT。仓库 API 的 `license.spdx_id` 为 MIT。以各站点条款为准。
+- 依赖与权限（仅文档原句，本仓库不安装、不执行、不克隆）：
+  1. 不要写成已在本用户环境执行。不要运行 `npm i ply2d`、`npx ply2d` 或 `npx skills add danielwh2/ply2d`。不要执行 Python 切片脚本。不要克隆该仓库。本轮没有下载 npm tarball。
+  2. README Install 原句：Library and CLI (Node 20+ or any modern browser)，安装命令是 `npm i ply2d`。同一节写 React (`>= 18 < 20`) is an optional peer dependency. Vanilla JS, TypeScript, and the CLI have zero dependencies and do not require Python。`package.json` 没有 `dependencies` 字段。`engines.node` 为 `>=20`。徽章文案是 Zero runtime dependencies 与 No WebGL required。
+  3. 技能安装原句：`npx skills add danielwh2/ply2d`，或 copy the folder into `~/.claude/skills/` or `~/.agents/skills/`。
+  4. 四视图切片脚本。README 写 The Python 4-view slicer requires Python 3 with Pillow and NumPy (`pip install pillow numpy`)。SKILL.md 写 `scripts/views_to_slices.py` needs Python 3 with Pillow and NumPy。
+
+### 本条来源链接
+
+- 仓库（github.com/danielwh2）：<https://github.com/danielwh2/ply2d>（2026-12-18 打开为 HTTP 200）
+- 仓库 API（api.github.com）：<https://api.github.com/repos/danielwh2/ply2d>（2026-12-18 打开为 HTTP 200；`default_branch` main，`license.spdx_id` MIT，`created_at` 2026-11-20T14:32:43Z，`pushed_at` 2026-12-17T23:12:35Z）
+- Release v0.1.1（github.com/danielwh2）：<https://github.com/danielwh2/ply2d/releases/tag/v0.1.1>（2026-12-18 打开为 HTTP 200）
+- Release v0.1.0（github.com/danielwh2）：<https://github.com/danielwh2/ply2d/releases/tag/v0.1.0>（2026-12-18 打开为 HTTP 200。本条不另开该版本条目）
+- Releases API v0.1.1（api.github.com）：<https://api.github.com/repos/danielwh2/ply2d/releases/tags/v0.1.1>（2026-12-18 打开为 HTTP 200；`published_at` 2026-12-17T23:14:05Z，`prerelease` false，`draft` false）
+- Releases API v0.1.0（api.github.com）：<https://api.github.com/repos/danielwh2/ply2d/releases/tags/v0.1.0>（2026-12-18 打开为 HTTP 200；`published_at` 2026-12-17T22:59:31Z，`prerelease` false，`draft` false）
+- Tags API（api.github.com）：<https://api.github.com/repos/danielwh2/ply2d/tags?per_page=20>（2026-12-18 打开为 HTTP 200；顺序为 `v0.1.1`、`v0.1.0`）
+- git ref v0.1.1（api.github.com）：<https://api.github.com/repos/danielwh2/ply2d/git/ref/tags/v0.1.1>（2026-12-18 打开为 HTTP 200；object type 为 tag，SHA `84da77556a814a7f2d7c77a952b71009e75c64bd`）
+- 附注标签 v0.1.1（api.github.com）：<https://api.github.com/repos/danielwh2/ply2d/git/tags/84da77556a814a7f2d7c77a952b71009e75c64bd>（2026-12-18 打开为 HTTP 200；`tagger.date` 2026-12-17T23:12:34Z，指向 commit `d375859b6950fd9b33c91dbf69a991bbf1e4a784`）
+- 附注标签 v0.1.0（api.github.com）：<https://api.github.com/repos/danielwh2/ply2d/git/tags/a9c2caf6e00244e8438f26511fb217e5fe653feb>（2026-12-18 打开为 HTTP 200；`tagger.date` 2026-12-17T22:59:29Z，指向 commit `11b47df6c5e115287435f82f5c39dd6d81af46ed`）
+- 默认分支近期提交（api.github.com）：<https://api.github.com/repos/danielwh2/ply2d/commits?sha=main&per_page=3>（2026-12-18 打开为 HTTP 200；第一条即 tag v0.1.1 的提交）
+- tag 文件树（api.github.com）：<https://api.github.com/repos/danielwh2/ply2d/git/trees/v0.1.1?recursive=1>（2026-12-18 打开为 HTTP 200；适配器目录为 godot、phaser、unity）
+- README（tag v0.1.1 blob）：<https://github.com/danielwh2/ply2d/blob/v0.1.1/README.md>（2026-12-18 打开为 HTTP 200）
+- README（tag v0.1.1 raw）：<https://raw.githubusercontent.com/danielwh2/ply2d/v0.1.1/README.md>（2026-12-18 打开为 HTTP 200）
+- LICENSE（tag v0.1.1 blob）：<https://github.com/danielwh2/ply2d/blob/v0.1.1/LICENSE>（2026-12-18 打开为 HTTP 200，MIT License）
+- LICENSE（tag v0.1.1 raw）：<https://raw.githubusercontent.com/danielwh2/ply2d/v0.1.1/LICENSE>（2026-12-18 打开为 HTTP 200，MIT License）
+- package.json（tag v0.1.1 raw）：<https://raw.githubusercontent.com/danielwh2/ply2d/v0.1.1/package.json>（2026-12-18 打开为 HTTP 200；`version` 0.1.1，`license` MIT，无 `dependencies` 字段）
+- sprite-stacking SKILL.md（tag v0.1.1 blob）：<https://github.com/danielwh2/ply2d/blob/v0.1.1/skills/sprite-stacking/SKILL.md>（2026-12-18 打开为 HTTP 200）
+- sprite-stacking SKILL.md（tag v0.1.1 raw）：<https://raw.githubusercontent.com/danielwh2/ply2d/v0.1.1/skills/sprite-stacking/SKILL.md>（2026-12-18 打开为 HTTP 200）
+- CHANGELOG.md（tag v0.1.1 raw）：<https://raw.githubusercontent.com/danielwh2/ply2d/v0.1.1/CHANGELOG.md>（2026-12-18 打开为 HTTP 404。该路径在 v0.1.1 不存在。增量以 Release 正文为准）
+- npm 包元数据 0.1.1（registry.npmjs.org）：<https://registry.npmjs.org/ply2d/0.1.1>（2026-12-18 打开为 HTTP 200；`version` 0.1.1，`license` MIT，`gitHead` `d375859b6950fd9b33c91dbf69a991bbf1e4a784`）
+- npm 包全量元数据（registry.npmjs.org）：<https://registry.npmjs.org/ply2d>（2026-12-18 打开为 HTTP 200；`dist-tags.latest` 为 0.1.1，`time["0.1.1"]` 为 2026-12-17T23:14:03.803Z）

@@ -70,6 +70,7 @@
 2026-12-16 新增 TapTap CLI v2026.12.15（文档核对）。
 2026-12-16 新增 pixelsmith v1.5.0（文档核对）。
 2026-12-17 新增 pixelsmith v1.6.0（文档核对）。
+2026-12-18 新增 GameDev Craft（commit 70bd3e4）与 ply2d v0.1.1（文档核对）。
 
 ## 本库校验
 

@@ -43,6 +43,40 @@
 2026-11-16 新增 8 项可复用实践详解（文档核对，未试用）。
 2026-11-17 新增 Cocos MCP AI Master v1.0.0（文档核对）。
 2026-11-18 新增 awesome-gamedev-agent-skills v2.0.0（文档核对）。
+2026-11-19 新增 Funplay MCP for Cocos v0.7.5（文档核对）。
+2026-11-24 新增 @alanwalk/cocos-cli v1.0.0（文档核对）。
+2026-11-25 新增 sfx-skill v0.2.0（文档核对）。
+2026-11-26 新增 so-hot-right-now v0.2.0（文档核对）。
+2026-11-27 新增 game-audio-free v0.1.0（文档核对）。
+2026-11-27 新增 so-hot-right-now v0.3.0（文档核对）。
+2026-11-30 新增 sfx-skill v0.3.0（文档核对）。
+2026-12-01 新增 music-skill v0.12.0（文档核对）。
+2026-12-02 新增 sfx-skill v0.4.0（文档核对）。
+2026-12-02 新增 pixelsmith v0.1.0（文档核对）。
+2026-12-02 新增 game-polish v4.1（文档核对）。
+2026-12-03 新增 TapTap CLI v2026.12.1（文档核对）。
+2026-12-03 新增 pixelsmith v0.1.1（文档核对）。
+2026-12-03 新增 game-polish v7.2（文档核对）。
+2026-12-04 新增 pixelsmith v0.2.0（文档核对）。
+2026-12-04 新增 game-polish v8.1（文档核对）。
+2026-12-07 新增 Funplay MCP for Cocos v0.7.8（文档核对）。
+2026-12-07 新增 music-skill v0.13.0（文档核对）。
+2026-12-07 新增 pixelcore v0.2.0（文档核对）。
+2026-12-10 新增 pixelsmith v1.1.0（文档核对）。
+2026-12-14 新增 pixelsmith v1.3.0（文档核对）。
+2026-12-14 新增 sfx-skill v0.5.0（文档核对）。
+2026-12-15 新增 awesome-gamedev-agent-skills v3.0.1（文档核对）。
+2026-12-16 新增 Cocos Creator MCP Kit v0.5.0（文档核对）。
+2026-12-16 新增 TapTap CLI v2026.12.15（文档核对）。
+2026-12-16 新增 pixelsmith v1.5.0（文档核对）。
+2026-12-17 新增 pixelsmith v1.6.0（文档核对）。
+2026-12-18 新增 GameDev Craft（commit 70bd3e4）与 ply2d v0.1.1（文档核对）。
+2026-12-21 新增 awesome-gamedev-agent-skills v3.1.0（文档核对）。
+2026-12-21 新增 pixelcore v0.3.0（文档核对）。
+2026-12-21 新增 Funplay MCP for Cocos v0.8.0（文档核对）。
+2026-12-22 新增 TapTap CLI v2026.12.20（文档核对）。
+2026-12-22 新增 GameDev Superpowers v0.6.0（commit fe73853）（文档核对）。
+2026-12-22 新增 GameDev Craft（commit 81f8576）（文档核对）。
 
 ## 本库校验
 

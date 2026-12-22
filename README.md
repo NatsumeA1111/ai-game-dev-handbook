@@ -74,6 +74,9 @@
 2026-12-21 新增 awesome-gamedev-agent-skills v3.1.0（文档核对）。
 2026-12-21 新增 pixelcore v0.3.0（文档核对）。
 2026-12-21 新增 Funplay MCP for Cocos v0.8.0（文档核对）。
+2026-12-22 新增 TapTap CLI v2026.12.20（文档核对）。
+2026-12-22 新增 GameDev Superpowers v0.6.0（commit fe73853）（文档核对）。
+2026-12-22 新增 GameDev Craft（commit 81f8576）（文档核对）。
 
 ## 本库校验
 

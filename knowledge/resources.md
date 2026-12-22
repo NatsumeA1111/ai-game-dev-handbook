@@ -1650,3 +1650,119 @@
 - npm registry 包文档（含 time 与 dist-tags）：<https://registry.npmjs.org/funplay-cocos-mcp>（2026-12-21 打开为 HTTP 200；`dist-tags.latest` 为 `0.8.0`，`time["0.8.0"]` 为 2026-12-15T10:33:45.668Z）
 - npmjs.com 包页（Cloudflare 拦截，不记成不存在）：<https://www.npmjs.com/package/funplay-cocos-mcp>（2026-12-21 直接请求为 HTTP 403）
 - Cocos 商店页（store.cocos.com，页面显示 v0.8.0）：<https://store.cocos.com/app/detail/8913>（2026-12-21 打开为 HTTP 200；版本 v0.8.0，最近更新时间 2026-12-18，Creator版本要求 v3.8.8）
+
+## 2026-12-22 新增
+
+本轮 3 条。不是基础查阅资源，不进入基础查阅资源表。评估为文档核对。未在项目试用。未安装。以下依赖与权限只记录已打开文档里的原句。本仓库不安装、不执行第三方程序，不克隆第三方仓库。发行包与 npm 元数据只做只读查看，没有执行。
+
+### TapTap CLI（官方）v2026.12.20
+
+- 资源：TapTap CLI（官方）v2026.12.20（npm 包 `@taptap/cli`）。同一条覆盖 v2026.12.16、v2026.12.17 与 v2026.12.19，不另开条目。
+- 类型：平台发布与小游戏/H5 排查 CLI + Agent Skill，不是基础查阅文档，也不是 Cocos 引擎工具
+- 评估：文档核对
+- 采用结论：这是已记录的 TapTap CLI v2026.12.15 的实质更新，不是新项目。本条不改写 2026-12-16 的 v2026.12.15 记录。采用理由只写已打开的 v2026.12.20 文档与 CHANGELOG，服务于测试、构建校验、提审发布与线上运营排查。不提供玩法建议。它不是 Cocos 引擎工具。不写成兼容 Cocos。未在本用户项目试用。未安装。涉及发布、绑定、提审等外部写操作前须经人工明确确认。1. v2026.12.20。包内 CHANGELOG `[v2026.12.20] - 2026-12-20` 写：The app editing Skill now guides agents to confirm the ad setting for the H5 or TapTap Maker build under review when the API exposes that choice (#319)。Use `development capabilities update` to check runtime support for `tap.getUpdateManager`. The H5 code checker now warns when a game calls this unsupported API (#335)。`package-management diagnose-package-type` now explains why a first H5 upload is blocked and suggests the next step (#330)。Mini-game build and upload checks now flag a missing or empty `game.js`. Use `development troubleshoot mini-app-package` to investigate a blank screen on a test device (#336)。官方中文更新日志 2026-12-20 写：提审 H5 或 TapTap 制造游戏时，若尚未设置小游戏广告，助手会请你确认是否开启；首次上传 H5 包体受阻、包体与所选平台冲突，或制造游戏隐私扫描受限时，CLI 会提示如何处理；小游戏构建和上传会检查 `game.js` 是否缺失或为空。H5 代码检查会提示不支持的 `tap.getUpdateManager` 调用。英文更新日志同一日期、同一版本号相互对应。中英站点没有写出 `development capabilities update`、`package-management diagnose-package-type` 与 `development troubleshoot mini-app-package` 这几个命令名；包内 CHANGELOG 没有把「包体与所选平台冲突」和「制造游戏隐私扫描受限」写成单独句子。两套原句都记下，不并成一句。2. v2026.12.19。包内 CHANGELOG 写：With `app +publish-game`, an explicit request to publish an H5 build or APK can upload the build, bind it, submit it for review and open configured platforms after approval (#338)。`upload-pc-package` and `upload-apk` now reject mismatched builds before transfer, including in dry runs. For Windows ZIPs, the CLI checks explicit and inherited launch paths and lists available executables on a mismatch。官方中文写：用 `app +publish-game` 上传 H5 或 APK 包体、绑定草稿并提审，审核通过后自动上线；上传 APK 或 Windows 包体前会检查文件类型。预览 H5 游戏时，可查看全屏布局和安全区建议。包内 CHANGELOG 另有 CI 节：Pull requests now run the shared AI review workflow (#339)。该 CI 句不作为采用理由。中英站点没有写出 dry run 拦截与 Windows ZIP 启动路径校验；包内 CHANGELOG 没有写出 H5 全屏布局和安全区建议。两套原句都记下。3. v2026.12.16 与 v2026.12.17。包内 CHANGELOG `[v2026.12.16]` 写 `taptap-cli new-version` 管理更新预约页、配置礼包并安排发布，以及 `taptap-cli image-gallery` 管理图集活动、浏览投稿、配置名次奖品，并在本地规划与校验画廊图集。`[v2026.12.17]` 写 `player-feedback +complain-reviews` 可预览最多 100 条投诉，确认后按相同理由分批提交最多 50 条，以及 `player-feedback get-complaint-candidates` 按原评价 ID 查询投诉状态。官方中文 2026-12-16 与 2026-12-17 对应写出 `new-version`、`image-gallery` 与国内商店批量投诉。2026-12-17 中英站点还写了 H5/WebGL 本地预览、小游戏局域网扫码、游戏生态服务批量同步、排行榜客户端编号与隐私声明扫描提示。这些句子在包内 CHANGELOG 的 `[v2026.12.17]` 中没有出现。两套原句都记下，不把站点多出的句子改写成包内 CHANGELOG 已写。npm 与两份更新日志在 v2026.12.15 之后没有 `2026.12.18`。`https://registry.npmjs.org/@taptap/cli/2026.12.18` 为 HTTP 404。
+- 发布/更新日：npm `dist-tags.latest` 为 `2026.12.20`。`time["2026.12.20"]` 为 `2026-12-21T08:39:20.056Z`（Asia/Shanghai 为 2026-12-21 16:39:20.056）。包内 CHANGELOG 日期为 2026-12-20。官方中英文更新日志标题日期同为 2026-12-20。`time["2026.12.19"]` 为 `2026-12-21T03:09:44.358Z`。`time["2026.12.17"]` 为 `2026-12-18T10:22:38.909Z`。`time["2026.12.16"]` 为 `2026-12-16T08:19:02.297Z`。此前 2026-12-16 已归档 v2026.12.15。`package.json` 的 `version` 为 `2026.12.20`。
+- 来源链接：见下方本条来源链接。下列链接均在 2026-12-22 打开为 HTTP 200。`@taptap/cli@2026.12.18` 的 registry 地址为 HTTP 404，不记成已发布版本。
+- 核实日（Asia/Shanghai）：2026-12-22
+- 适用阶段：测试、构建校验、提审发布与线上运营排查
+- 引擎版本与平台：官方定位面向 TapTap 开发者。README 写覆盖账号与游戏、游戏创建、资料维护、上架资质、审核发布、包体管理等；包体管理写上传和管理 APK、Windows、H5 包。CHANGELOG 点名 H5、TapTap Maker / TapTap 制造与小游戏。不限定具体游戏引擎。已打开的 CHANGELOG、README.zh.md、`package.json` 与官方更新日志没有把本 CLI 写成 Cocos 构建工具。不代表与本库待确认的 Cocos Creator 版本已实测通过。各小游戏平台、TapTap 应用分发、TapTap 小游戏不是同一件事。Node.js `>=16`（README.zh.md 写 Node.js `v16`+；`package.json` 的 `engines.node` 为 `>=16`）。本库的 Cocos Creator 版本与目标平台仍待确认。
+- 是否已在项目试用：否
+- 是否已安装：否
+- 授权：包内 LICENSE 为 MIT License（Copyright (c) 2026 TapTap）。`package.json` 的 `license` 为 MIT。npm registry 的 License 为 MIT。以各站点条款为准。
+- 依赖与权限（仅文档所述，本仓库不安装、不登录、不执行）：
+  1. 不要写成已在本用户环境执行。不写入任何凭证。本轮只打开 registry、jsDelivr 与官方文档，没有执行包内二进制或脚本。
+  2. `@taptap/cli` 通过 npm 安装。README 安装命令是 `npm i -g @taptap/cli`。`package.json` 的 bin 为 `taptap-cli`，指向 `scripts/run.js`。`engines.node` 为 `>=16`。
+  3. 调用 TapTap 开放/开发者接口时需对应开发者账号凭据与网络访问。README 写已注册并完成必要认证的 TapTap 开发者账号。`auth login` 在本机保存登录凭证（token）。
+  4. 写操作支持 `--dry-run` 预览。`app +publish-game`、包体上传、绑定与提审属于外部写操作。本条不执行这些命令。
+
+### 本条来源链接
+
+- npm registry 版本 2026.12.20：<https://registry.npmjs.org/@taptap/cli/2026.12.20>（2026-12-22 打开为 HTTP 200）
+- npm registry 包文档（含 time 与 dist-tags）：<https://registry.npmjs.org/@taptap/cli>（2026-12-22 打开为 HTTP 200；`dist-tags.latest` 为 `2026.12.20`，`time["2026.12.20"]` 为 2026-12-21T08:39:20.056Z）
+- npm registry 版本 2026.12.18：<https://registry.npmjs.org/@taptap/cli/2026.12.18>（2026-12-22 打开为 HTTP 404。更新日志与 npm 版本列表均无此版本）
+- 包内 CHANGELOG（cdn.jsdelivr.net）：<https://cdn.jsdelivr.net/npm/@taptap/cli@2026.12.20/CHANGELOG.md>（2026-12-22 打开为 HTTP 200；顶部为 `[v2026.12.20] - 2026-12-20`）
+- 包内 package.json（cdn.jsdelivr.net）：<https://cdn.jsdelivr.net/npm/@taptap/cli@2026.12.20/package.json>（2026-12-22 打开为 HTTP 200；`version` 2026.12.20，`license` MIT，`engines.node` 为 `>=16`，bin 为 `taptap-cli`）
+- 包内 LICENSE（cdn.jsdelivr.net）：<https://cdn.jsdelivr.net/npm/@taptap/cli@2026.12.20/LICENSE>（2026-12-22 打开为 HTTP 200，MIT License）
+- 包内 README.zh.md（cdn.jsdelivr.net）：<https://cdn.jsdelivr.net/npm/@taptap/cli@2026.12.20/README.zh.md>（2026-12-22 打开为 HTTP 200；写 Node.js `v16`+）
+- 官方文档 Changelog：<https://developer.taptap.cn/v3/cli/changelog/>（2026-12-22 打开为 HTTP 200）
+- 官方英文 Changelog：<https://developer.taptap.cn/v3/cli/en/changelog/>（2026-12-22 打开为 HTTP 200）
+- 官方文档 Skill Reference：<https://developer.taptap.cn/v3/cli/skill-reference/>（2026-12-22 打开为 HTTP 200）
+
+### GameDev Superpowers v0.6.0（commit fe73853）
+
+- 资源：GameDev Superpowers（仓库 gamedev-superpowers/gamedev-superpowers，`.codex-plugin/plugin.json` 版本 `0.6.0`，commit `fe73853ff9500f4822524ad42b2354804028f9a9`）
+- 类型：跨引擎通用游戏开发诊断与验证 Skill 插件（Codex / Claude Code / SKILL.md），不是基础查阅文档，也不是官方 Codex/Cocos 产品
+- 评估：文档核对
+- 采用结论：针对模糊反馈做诊断与改后测量，契合跨游戏可复用 SOP 与手感/美术/音效质检需求。不提供玩法建议。未在本用户项目试用。未安装。采用理由只写 commit `fe73853ff9500f4822524ad42b2354804028f9a9` 上已打开的文档。1. `gamedev` 技能。SKILL.md 的 description 写 Method and technique reference for game development in any engine or language。工作流要求先读代码，把完成标准写成可测量结果，列出全部成因与不可破坏项，再检索课页做交叉核对。README 表把 “the jump sucks”、“combat feels weak”、“the art feels off”、“it lags when the boss spawns” 写成症状到检查项的例子。SKILL.md 写 `python scripts/find.py` searches 320 lessons。README 一处写 320 game development techniques across 30 chapters，另一处写 312 lessons。两处数字都记下，不并成一个。课页含 shipping bar：what a shipped version does that a first working version leaves out。2. `game-verify`。SKILL.md 写改前改后测量，引擎表只列 Godot 4、Unity 6、Unreal 5 与 Browser。已打开的 README、plugin.json、两份 SKILL.md 与 `hooks/game-project.sh` 没有点名 Cocos Creator。`game-verify` 的无头验证配方不含 Cocos Creator。Cocos 专用脚本记为不适用 / 未支持。仅跨引擎方法论与 Web 预览验证思路可参考。不可将其 `game-verify` 引擎脚本直接当作 Cocos 兼容工具使用。3. 会话 hook。README 写 `hooks/game-project.sh` 在会话启动时查找游戏项目文件名与清单，找到则加入短注。hook 正文按 Godot、Unity、Unreal、GameMaker、Defold、LÖVE、若干 web / Rust / Python / .NET / C/C++ 库以及浏览器 canvas 循环识别，没有 Cocos 或 `settings` / Creator 工程文件。这是 hook 识别范围，不是本仓库实测。
+- 发布/更新日：尚未发布 GitHub Release，也没有 tag。2026-12-22 的 Releases 与 Tags 列表都是空数组。本条以 `.codex-plugin/plugin.json` 的 `version` `0.6.0` 与 commit SHA 记录。仓库 API 的 `created_at` 为 2026-12-16T12:04:54Z（Asia/Shanghai 为 2026-12-16 20:04:54），`license.spdx_id` 为 MIT，`default_branch` 为 `main`，`pushed_at` 为 2026-12-21T22:58:46Z。默认分支最新提交就是 `fe73853ff9500f4822524ad42b2354804028f9a9`。该提交说明为 “Merge pull request #106 from coffeewhistle/lesson/radiance-cascades”，`author.date` 与 `committer.date` 都是 2026-12-21T22:58:46Z（Asia/Shanghai 为 2026-12-22 06:58:46）。
+- 来源链接：见下方本条来源链接。下列链接均在 2026-12-22 打开为 HTTP 200。源码与文档链接都指向 commit `fe73853ff9500f4822524ad42b2354804028f9a9`。
+- 核实日（Asia/Shanghai）：2026-12-22
+- 适用阶段：手感调参、美术/可读性排查、音效与性能诊断、改动前后量化验证
+- 引擎版本与平台：官方支持 Codex 插件与 `SKILL.md` 代理。README 安装节列出 Claude Code、Codex，以及 Cursor, Gemini CLI, Copilot and other agents that read `SKILL.md`。`gamedev` 技能自称 any engine or language。plugin.json 的 keywords 为 gamedev、game-design、unity、unreal、godot、skills，没有 Cocos。`game-verify` 无头验证只覆盖 Godot、Unity、Unreal 与浏览器/Web。本条不写成兼容 Cocos。本库的 Cocos Creator 版本与目标平台仍待确认。
+- 是否已在项目试用：否
+- 是否已安装：否
+- 授权：commit 上的 LICENSE 为 MIT License（Copyright (c) 2026 GameDev Superpowers contributors）。README 的 License 节指向 LICENSE。plugin.json 的 `license` 为 MIT。仓库 API 的 `license.spdx_id` 为 MIT。以各站点条款为准。
+- 依赖与权限（仅文档所述，本仓库不安装、不执行、不克隆）：
+  1. 不要写成已在本用户环境执行。不要运行 `codex plugin marketplace add`、`codex plugin add` 或 `npx skills add`。不要执行 `hooks/game-project.sh` 或 `python scripts/find.py`。不要克隆该仓库。
+  2. Codex 安装原句：`codex plugin marketplace add gamedev-superpowers/gamedev-superpowers` 与 `codex plugin add gamedev-superpowers@gamedev-superpowers`。
+  3. 其他代理：`npx skills add gamedev-superpowers/gamedev-superpowers`。README 写 `npx skills add` installs the skills without the hook。
+  4. 插件含会话启动脚本 `hooks/game-project.sh`。README 写它是 POSIX shell script，reads file names and a few manifest files, writes nothing and uses no network。Codex asks you to review a plugin's hooks before they run。亦可把同一段说明写入项目 `AGENTS.md` 或 `CLAUDE.md` 以跳过 hook。
+  5. 检索脚本：SKILL.md 写 `python scripts/find.py`，路径相对该 skill 目录。已打开的 `skills/gamedev/scripts/find.py` 首行是 `#!/usr/bin/env python3`，并写 Standard library only。README Develop 节写 Requires Python 3.11+ and Node 22+，那是仓库开发依赖，不改写成 skill 检索的最低版本。
+
+### 本条来源链接
+
+- 仓库主页：<https://github.com/gamedev-superpowers/gamedev-superpowers>（2026-12-22 打开为 HTTP 200）
+- 仓库 API（api.github.com）：<https://api.github.com/repos/gamedev-superpowers/gamedev-superpowers>（2026-12-22 经 GitHub 接口读取；`created_at` 2026-12-16T12:04:54Z，`license.spdx_id` MIT，`pushed_at` 2026-12-21T22:58:46Z，`default_branch` main）
+- 提交 fe73853：<https://github.com/gamedev-superpowers/gamedev-superpowers/commit/fe73853ff9500f4822524ad42b2354804028f9a9>（2026-12-22 打开为 HTTP 200）
+- commit API：<https://api.github.com/repos/gamedev-superpowers/gamedev-superpowers/commits/fe73853ff9500f4822524ad42b2354804028f9a9>（2026-12-22 经 GitHub 接口读取；`committer.date` 2026-12-21T22:58:46Z）
+- 默认分支近期提交（api.github.com）：<https://api.github.com/repos/gamedev-superpowers/gamedev-superpowers/commits?sha=main&per_page=3>（2026-12-22 经 GitHub 接口读取；第一条即 `fe73853ff9500f4822524ad42b2354804028f9a9`）
+- Releases API（api.github.com）：<https://api.github.com/repos/gamedev-superpowers/gamedev-superpowers/releases>（2026-12-22 经 GitHub 接口读取；空数组）
+- Tags API（api.github.com）：<https://api.github.com/repos/gamedev-superpowers/gamedev-superpowers/tags>（2026-12-22 经 GitHub 接口读取；空数组）
+- README：<https://raw.githubusercontent.com/gamedev-superpowers/gamedev-superpowers/fe73853ff9500f4822524ad42b2354804028f9a9/README.md>（2026-12-22 打开为 HTTP 200）
+- LICENSE：<https://raw.githubusercontent.com/gamedev-superpowers/gamedev-superpowers/fe73853ff9500f4822524ad42b2354804028f9a9/LICENSE>（2026-12-22 打开为 HTTP 200，MIT License）
+- Codex 插件清单：<https://raw.githubusercontent.com/gamedev-superpowers/gamedev-superpowers/fe73853ff9500f4822524ad42b2354804028f9a9/.codex-plugin/plugin.json>（2026-12-22 打开为 HTTP 200；`version` 0.6.0，`license` MIT）
+- gamedev SKILL.md：<https://raw.githubusercontent.com/gamedev-superpowers/gamedev-superpowers/fe73853ff9500f4822524ad42b2354804028f9a9/skills/gamedev/SKILL.md>（2026-12-22 打开为 HTTP 200）
+- game-verify SKILL.md：<https://raw.githubusercontent.com/gamedev-superpowers/gamedev-superpowers/fe73853ff9500f4822524ad42b2354804028f9a9/skills/game-verify/SKILL.md>（2026-12-22 打开为 HTTP 200）
+- hooks/game-project.sh：<https://raw.githubusercontent.com/gamedev-superpowers/gamedev-superpowers/fe73853ff9500f4822524ad42b2354804028f9a9/hooks/game-project.sh>（2026-12-22 打开为 HTTP 200。未执行）
+- skills/gamedev/scripts/find.py：<https://raw.githubusercontent.com/gamedev-superpowers/gamedev-superpowers/fe73853ff9500f4822524ad42b2354804028f9a9/skills/gamedev/scripts/find.py>（2026-12-22 打开为 HTTP 200。未执行）
+
+### GameDev Craft（commit 81f8576）
+
+- 资源：GameDev Craft（仓库 ndragun92/gamedev-craft，commit `81f8576c1e7e24d97fc2ea39621a369d3888f760`）
+- 类型：跨客户端、跨引擎通用游戏开发专项 Skill 集（文档核对增量更新），不是基础查阅文档，也不是官方 Codex/Cocos 产品
+- 评估：文档核对
+- 采用结论：这是已记录的 GameDev Craft（commit `70bd3e4`）的实质更新，不是新项目。本条不改写 2026-12-18 的记录。采用理由只写 commit `81f8576c1e7e24d97fc2ea39621a369d3888f760` 上已打开的文档。不提供玩法建议。未在本用户项目试用。未安装。1. 新增 `gamedev-craft-concept`。README 写 Starting a new game? Write its concept first with gamedev-craft-concept。技能表 When to use it 写 Write the concept and design bible first: pillars, loop, story, world, look and concept art the owner picks。SKILL.md 写分主题页：Overview、Story、World、Look and sound、Systems。Overview 含 The game in one sentence、named groups、Three pillars that every decision serves, phrased as rules a feature can pass or fail、The loop the player repeats, then a minute-by-minute walk through the first session。Look and sound 写风格用 plain visual terms，owner 选定 style target image 后再写入。文首写 The owner decides; record each decision with its date。Existing game 节写 Reconstruct the bible from the build, the code and any design notes，并写 Mark what the game already does, what was planned and what contradicts the stated direction。这与先把设计写成文档、锁定画风参考、再开发的工作流对应。2. 17 个专项技能补充 `Build it`。README 写 Each specialist also has a Build it section with structures and starting values taken from released games。提交说明写 Each of the 17 specialist skills gains a Build it section: the structure to build, labelled starting values from released games and the deterministic cases to automate。已打开的 17 个专项 `SKILL.md` 均有且仅有一处 `## Build it`。`tests/test_collection.py` 把 audit、concept、director 标为 GENERALISTS，并断言专项技能恰好有一处 `## Build it`。已打开的 audio、feedback 两份专项技能在 Build it 中给出起手参数，并写 When asked to implement, make the smallest change that works and add these deterministic cases as automated tests。`docs/evaluations.md` 新增 `## Implementation cases`。CONTRIBUTING.md 写 Give each specialist skill one `## Build it` section。这些是文档与仓库测试约束，不是本仓库实测。3. GPU 排队。提交说明写 Skills that run GPU work now queue it one job at a time。concept SKILL.md 写 On a local GPU, queue takes and run one job at a time after freeing memory held by other GPU programs。director SKILL.md 写 GPU work runs in one queue。character-animation 的 Build it 写 Queue GPU steps such as model generation, rigging and preview renders, and run them one at a time。README 正文没有单独写出这句 GPU 规则。
+- 发布/更新日：尚未发布 GitHub Release，也没有 tag。2026-12-22 的 Releases 与 Tags 列表都是空数组。本条以 commit `81f8576c1e7e24d97fc2ea39621a369d3888f760` 为准。该提交说明为 “Add build guidance to every specialist skill and a concept skill”，`author.date` 与 `committer.date` 都是 2026-12-18T20:29:14Z（Asia/Shanghai 为 2026-12-19 04:29:14）。默认分支最新提交就是该 SHA。其 parent 是 `3657dd668099efae6ab61447f7cbbc8040020cee`（2026-12-18T09:53:07Z，“Add a security policy for private vulnerability reports”），再上一提交才是已归档的 `70bd3e40346808d323a5b4c0b921cafe412a778f`。安全政策提交不作为本条采用理由，也不另开条目。仓库 API 的 `default_branch` 为 `main`，`license.spdx_id` 为 MIT，`pushed_at` 为 2026-12-19T05:56:37Z（Asia/Shanghai 为 2026-12-19 13:56:37），晚于该提交的 `committer.date`。默认分支提交列表的第一条仍是 `81f8576`。本条不把更晚的 `pushed_at` 写成另有未列出的默认分支提交。此前 2026-12-18 已归档 commit `70bd3e4`。README 现写 20 Agent Skills，并写 The audit works independently of the director, the concept skill and 17 specialist skills。
+- 来源链接：见下方本条来源链接。下列链接均在 2026-12-22 打开为 HTTP 200。源码与文档链接都指向 commit `81f8576` 或完整 SHA `81f8576c1e7e24d97fc2ea39621a369d3888f760`。
+- 核实日（Asia/Shanghai）：2026-12-22
+- 适用阶段：立项概念与设计圣经定稿、概念美术方向收敛、专项系统搭建与修复（音频、角色动画、操控、反馈、帧节奏等）
+- 引擎版本与平台：README 写 The engine, rendering style and target devices come from your project。已打开的 README、LICENSE、concept SKILL.md 与上述专项 SKILL.md 没有点名 Cocos Creator。这是通用跨引擎/跨客户端工作流技能，未针对 Cocos Creator 适配或实测。本条不写成兼容 Cocos。Cocos 工程细节与平台限制仍需以项目档案为准。本库的 Cocos Creator 版本与目标平台仍待确认。
+- 是否已在项目试用：否
+- 是否已安装：否
+- 授权：commit 上的 LICENSE 为 MIT License（Copyright (c) 2026 Nemanja Dragun）。README 写 Skills, code and written documentation are available under the MIT license。同一段写 Game screenshots have separate terms，指向 `assets/README.md`。本轮没有打开 `assets/README.md`，不把截图记成与代码同一份授权结论。仓库 API 的 `license.spdx_id` 为 MIT。以各站点条款为准。
+- 依赖与权限（仅文档所述，本仓库不安装、不执行、不克隆）：
+  1. 不要写成已在本用户环境执行。不要运行 `tools/install.py`，不要复制技能进游戏项目，不要克隆该仓库，也不要运行 `python -B -m unittest discover -s tests -v`。
+  2. 安装方式与前次 commit `70bd3e4` 记录一致。README Installation 原句：Copy its entire folder from `skills/` to the appropriate location in **your game project**. No installer is required。Codex 示例目的地是 `.agents/skills/gamedev-craft-audit/SKILL.md`。Claude Code 示例目的地是 `.claude/skills/gamedev-craft-audit/SKILL.md`。可选本地脚本仍要求 Python 3.12 or later，并写 uses the standard library, makes no network requests and copies only skill Markdown。
+  3. 本次新增规则：涉及 GPU 任务的技能按单任务排队执行，避免并发抢占本地显存。concept 技能还写 Never install image software, download models or create accounts without asking。
+  4. README Testing and license 写行为评测见 `docs/evaluations.md`，仓库测试命令是 `python -B -m unittest discover -s tests -v`。本条未运行。
+
+### 本条来源链接
+
+- 仓库主页：<https://github.com/ndragun92/gamedev-craft>（2026-12-22 打开为 HTTP 200）
+- 仓库 API（api.github.com）：<https://api.github.com/repos/ndragun92/gamedev-craft>（2026-12-22 经 GitHub 接口读取；`default_branch` main，`license.spdx_id` MIT，`pushed_at` 2026-12-19T05:56:37Z）
+- 提交 81f8576：<https://github.com/ndragun92/gamedev-craft/commit/81f8576>（2026-12-22 打开为 HTTP 200）
+- commit API：<https://api.github.com/repos/ndragun92/gamedev-craft/commits/81f8576c1e7e24d97fc2ea39621a369d3888f760>（2026-12-22 经 GitHub 接口读取；`committer.date` 2026-12-18T20:29:14Z）
+- 默认分支近期提交（api.github.com）：<https://api.github.com/repos/ndragun92/gamedev-craft/commits?sha=main&per_page=5>（2026-12-22 经 GitHub 接口读取；最新为 `81f8576c1e7e24d97fc2ea39621a369d3888f760`，其下为 `3657dd668099` 与已归档的 `70bd3e403468`）
+- Releases API（api.github.com）：<https://api.github.com/repos/ndragun92/gamedev-craft/releases>（2026-12-22 经 GitHub 接口读取；空数组）
+- Tags API（api.github.com）：<https://api.github.com/repos/ndragun92/gamedev-craft/tags>（2026-12-22 经 GitHub 接口读取；空数组）
+- README（commit 81f8576）：<https://raw.githubusercontent.com/ndragun92/gamedev-craft/81f8576/README.md>（2026-12-22 打开为 HTTP 200）
+- LICENSE（commit 81f8576）：<https://raw.githubusercontent.com/ndragun92/gamedev-craft/81f8576/LICENSE>（2026-12-22 打开为 HTTP 200，MIT License）
+- gamedev-craft-concept SKILL.md：<https://raw.githubusercontent.com/ndragun92/gamedev-craft/81f8576/skills/gamedev-craft-concept/SKILL.md>（2026-12-22 打开为 HTTP 200）
+- gamedev-craft-audio SKILL.md：<https://raw.githubusercontent.com/ndragun92/gamedev-craft/81f8576/skills/gamedev-craft-audio/SKILL.md>（2026-12-22 打开为 HTTP 200；含 `## Build it`）
+- gamedev-craft-feedback SKILL.md：<https://raw.githubusercontent.com/ndragun92/gamedev-craft/81f8576/skills/gamedev-craft-feedback/SKILL.md>（2026-12-22 打开为 HTTP 200；含 `## Build it`）
+- gamedev-craft-character-animation SKILL.md：<https://raw.githubusercontent.com/ndragun92/gamedev-craft/81f8576/skills/gamedev-craft-character-animation/SKILL.md>（2026-12-22 打开为 HTTP 200；含 GPU 排队句）
+- gamedev-craft-director SKILL.md：<https://raw.githubusercontent.com/ndragun92/gamedev-craft/81f8576/skills/gamedev-craft-director/SKILL.md>（2026-12-22 打开为 HTTP 200；含 GPU work runs in one queue）
+- docs/evaluations.md：<https://raw.githubusercontent.com/ndragun92/gamedev-craft/81f8576/docs/evaluations.md>（2026-12-22 打开为 HTTP 200；含 Implementation cases）
+- CONTRIBUTING.md：<https://raw.githubusercontent.com/ndragun92/gamedev-craft/81f8576/CONTRIBUTING.md>（2026-12-22 打开为 HTTP 200）
+- tests/test_collection.py：<https://raw.githubusercontent.com/ndragun92/gamedev-craft/81f8576/tests/test_collection.py>（2026-12-22 打开为 HTTP 200。未执行）
+- 其余 14 个专项 SKILL.md（commit 81f8576，只核了 HTTP 状态与是否含 `## Build it`）：`gamedev-craft-controls`、`gamedev-craft-coop`、`gamedev-craft-encounters`、`gamedev-craft-frame-pacing`、`gamedev-craft-level-design`、`gamedev-craft-loading`、`gamedev-craft-loot`、`gamedev-craft-movement`、`gamedev-craft-onboarding`、`gamedev-craft-playtesting`、`gamedev-craft-recovery`、`gamedev-craft-shipping`、`gamedev-craft-vertical-slice`、`gamedev-craft-visual-readability`。路径形式为 `https://raw.githubusercontent.com/ndragun92/gamedev-craft/81f8576/skills/<name>/SKILL.md`。2026-12-22 均为 HTTP 200，且各有一处 `## Build it`。

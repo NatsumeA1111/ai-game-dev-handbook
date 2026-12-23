@@ -77,6 +77,9 @@
 2026-12-22 新增 TapTap CLI v2026.12.20（文档核对）。
 2026-12-22 新增 GameDev Superpowers v0.6.0（commit fe73853）（文档核对）。
 2026-12-22 新增 GameDev Craft（commit 81f8576）（文档核对）。
+2026-12-23 新增 copse2 v0.1.0（commit 6fe96e4）（文档核对）。
+2026-12-23 新增 Funplay MCP for Cocos v0.8.2（文档核对）。
+2026-12-23 新增 Cocos CLI 0.2.0-beta.4（文档核对）。
 
 ## 本库校验
 

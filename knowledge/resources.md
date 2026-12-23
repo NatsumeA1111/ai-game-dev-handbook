@@ -1766,3 +1766,155 @@
 - CONTRIBUTING.md：<https://raw.githubusercontent.com/ndragun92/gamedev-craft/81f8576/CONTRIBUTING.md>（2026-12-22 打开为 HTTP 200）
 - tests/test_collection.py：<https://raw.githubusercontent.com/ndragun92/gamedev-craft/81f8576/tests/test_collection.py>（2026-12-22 打开为 HTTP 200。未执行）
 - 其余 14 个专项 SKILL.md（commit 81f8576，只核了 HTTP 状态与是否含 `## Build it`）：`gamedev-craft-controls`、`gamedev-craft-coop`、`gamedev-craft-encounters`、`gamedev-craft-frame-pacing`、`gamedev-craft-level-design`、`gamedev-craft-loading`、`gamedev-craft-loot`、`gamedev-craft-movement`、`gamedev-craft-onboarding`、`gamedev-craft-playtesting`、`gamedev-craft-recovery`、`gamedev-craft-shipping`、`gamedev-craft-vertical-slice`、`gamedev-craft-visual-readability`。路径形式为 `https://raw.githubusercontent.com/ndragun92/gamedev-craft/81f8576/skills/<name>/SKILL.md`。2026-12-22 均为 HTTP 200，且各有一处 `## Build it`。
+
+## 2026-12-23 新增
+
+本轮 3 条。不是基础查阅资源，不进入基础查阅资源表。评估为文档核对。未在项目试用。未安装。以下依赖与权限只记录已打开文档里的原句。本仓库不安装、不执行第三方程序，不克隆第三方仓库。发行包与 npm 元数据只做只读查看，没有执行。
+
+### copse2 v0.1.0（commit 6fe96e4）
+
+- 资源：copse2 v0.1.0（仓库 aaronhg/copse2，commit `6fe96e4f76766f32807449ce1454dc449d01f966`）
+- 类型：面向运行中 Cocos Creator 3.x / PixiJS 8 网页画布游戏的 MCP Server、运行时驱动与 CI 脚本回放工具，不是基础查阅文档，也不是编辑器插件
+- 评估：文档核对
+- 采用结论：值得作为运行时测试、视口回归与 CI 回放的候选接入点记录。采用理由只写 commit `6fe96e4f76766f32807449ce1454dc449d01f966` 上已打开的文档。不提供玩法建议。未在本用户项目试用。未安装。1. 运行中游戏会话。README 写 Lets an AI agent, or a test, work inside a running Cocos Creator 3.x or PixiJS 8 canvas game: `eval` with the game's own helpers in scope, real browser input, and scripts that replay in CI。仓库 API 的 description 写 Lets an AI agent, or a test, work inside a running Cocos Creator 3.x or PixiJS 8 canvas game。`docs/MCP.md` 的工具表列出 `eval`、`input_click`、`input_touch`、`input_key`、`viewport`、`screenshot`、`logs`、`run_script`、`dump_script`。`viewport` 参数含 `width`、`height`、`scale`、`mobile` 与 `reset`。`screenshot` 参数含 `node`、`path`。`docs/MCP.md` 写 `synthTap()` in an eval is a touch inside the engine and goes through overlays; `input_*` is what a player does。2. 接入方式。README 与 `docs/MCP.md` 都写先 `npm install && npm run build`，再以 `node /abs/path/to/copse2/src/cli.js mcp` 作为 MCP Server。`docs/MCP.md` 写登录后的游戏可由用户用 `--remote-debugging-port=9222` 启动 Chrome 并登录，再 `connect({attach:true, browserURL:"http://127.0.0.1:9222", match:"<part of the url>"})`；其他情况 `connect({url})` launches a Chrome。已打开的 README、`docs/MCP.md`、`docs/ENGINES.md`、`docs/SELECTORS.md`、`docs/SCRIPTS.md`、`CLAUDE.md` 与 `package.json` 没有点名微信、抖音或其他小程序真机运行时。本条不写成支持那些运行时。3. 选择器修复。commit `6fe96e4` 说明为 “fix: selectors accept cc., sp. and dragonBones. class names, and refuse a path into a member”。正文写 The class was cut at the first dot, so cc.Label.string (as coir prints it) found no component, and a Skeleton, whose only name is sp.Skeleton, could not be read at all。同 commit 的 `docs/SELECTORS.md` 写 The engine's prefix may stay on, as coir prints it: `cc.Label.string` is `Label.string`。`sp.` and `dragonBones.` must stay on (`sp.Skeleton.timeScale`)。4. Pixi 实测范围。`docs/ENGINES.md` 写 Everything here was measured on pixi 8.14.1, dev and minified production builds，并写 Pixi 8 only: v7 differs in `label`, `eventMode` and what `getBounds()` returns。这是作者陈述，不是本仓库实测。`CLAUDE.md` 写 Not testable here: how it looks, timing and feel, physics, audio, state kept in closures。手感结论仍须另做测量，不把本工具写成手感已验证。
+- 发布/更新日：尚未发布 GitHub Release，也没有 tag。2026-12-23 的 Releases 与 Tags 列表都是空数组。本条以 `package.json` 的 `version` `0.1.0` 与 commit SHA 记录。仓库首次提交 `90d12d03c4a114bb60a0ce9390f28e7d332c1dcb` 的说明为 “copse2: drive a running Cocos or Pixi game, with the checks that keep it honest”，`author.date` 与 `committer.date` 都是 2026-12-22T15:44:45Z（Asia/Shanghai 为 2026-12-22 23:44:45）。默认分支最新提交是 `6fe96e4f76766f32807449ce1454dc449d01f966`，说明见上，`author.date` 与 `committer.date` 都是 2026-12-22T16:13:45Z（Asia/Shanghai 为 2026-12-23 00:13:45）。仓库 API 的 `created_at` 为 2026-12-22T15:52:22Z（Asia/Shanghai 为 2026-12-22 23:52:22），晚于首次提交时间；`pushed_at` 为 2026-12-22T16:13:47Z（Asia/Shanghai 为 2026-12-23 00:13:47）。`default_branch` 为 `main`，`license.spdx_id` 为 MIT。commit 上 `package.json` 的 `version` 为 `0.1.0`。本条以该 commit 与 `package.json` 版本为准。
+- 来源链接：见下方本条来源链接。下列链接均在 2026-12-23 打开为 HTTP 200。源码与文档链接都指向 commit `6fe96e4` 或完整 SHA `6fe96e4f76766f32807449ce1454dc449d01f966`。
+- 核实日（Asia/Shanghai）：2026-12-23
+- 适用阶段：运行时测试、视口回归、手感调参与 CI 自动化回放
+- 引擎版本与平台：README 与仓库 description 写面向运行中的 Cocos Creator 3.x 或 PixiJS 8 网页画布游戏。`docs/ENGINES.md` 注记 Pixi 侧基于 pixi 8.14.1 实测，且 Pixi 8 only。已打开文档没有点名微信、抖音等小程序真机运行时。不宣称支持那些运行时。目标项目 Cocos Creator 版本与平台仍待确认。本库的 Cocos Creator 版本与目标平台仍待确认。不把工具声明的 3.x 记为用户项目版本。
+- 是否已在项目试用：否
+- 是否已安装：否
+- 授权：commit 上的 LICENSE 为 MIT License（Copyright (c) 2026 aaron）。README 写 MIT。`package.json` 的 `license` 为 MIT。仓库 API 的 `license.spdx_id` 为 MIT。以各站点条款为准。
+- 依赖与权限（仅文档所述，本仓库不安装、不执行、不克隆）：
+  1. 不要写成已在本用户环境执行。不要运行 `npm install`、`npm run build`、`claude mcp add` 或 `node .../src/cli.js mcp`。不要启动或附着 Chrome。不要克隆该仓库。
+  2. README 安装与构建原句：`npm install && npm run build`。MCP 接入原句：`claude mcp add copse2 -- node /abs/path/to/copse2/src/cli.js mcp`。`docs/MCP.md` 另给 `.mcp.json` 写法：`{ "mcpServers": { "copse2": { "command": "node", "args": ["/abs/path/to/copse2/src/cli.js", "mcp"] } } }`。
+  3. `package.json` 没有 `engines` 字段。`devDependencies` 含 `puppeteer-core` `^24.43.1`。`peerDependencies.puppeteer-core` 为 `>=22`，`peerDependenciesMeta.puppeteer-core.optional` 为 true。`CLAUDE.md` 写 `src/drivers/puppeteer.js` Needs `puppeteer-core` (optional peer)。同一文件的 l2 测试写 needs a real Chrome / engine source。已打开文档写 Chrome，没有另写 Chromium 一词。
+  4. 无云端账号依赖的句子未在已打开文档中作为产品要求出现。`docs/MCP.md` 写登录场景由用户自己启动 Chrome 并登录。`eval` 与 `input_*` 可驱动运行中页面。`docs/MCP.md` 写 `eval` 返回 `{ok, value}` 或 `{ok:false, error}`。这是文档所述能力，不是本仓库实测。
+  5. `.github/workflows/ci.yml` 写 The checks that need no browser，`actions/setup-node` 的 `node-version` 为 22。该 CI 句不作为本条采用理由。
+
+### 本条来源链接
+
+- 仓库主页：<https://github.com/aaronhg/copse2>（2026-12-23 打开为 HTTP 200）
+- 仓库 API（api.github.com）：<https://api.github.com/repos/aaronhg/copse2>（2026-12-23 经 GitHub 接口读取；`created_at` 2026-12-22T15:52:22Z，`default_branch` main，`license.spdx_id` MIT，`pushed_at` 2026-12-22T16:13:47Z）
+- 提交 6fe96e4：<https://github.com/aaronhg/copse2/commit/6fe96e4f76766f32807449ce1454dc449d01f966>（2026-12-23 打开为 HTTP 200）
+- commit API 6fe96e4：<https://api.github.com/repos/aaronhg/copse2/commits/6fe96e4>（2026-12-23 经 GitHub 接口读取；完整 SHA `6fe96e4f76766f32807449ce1454dc449d01f966`，`committer.date` 2026-12-22T16:13:45Z）
+- commit API 90d12d0：<https://api.github.com/repos/aaronhg/copse2/commits/90d12d0>（2026-12-23 经 GitHub 接口读取；完整 SHA `90d12d03c4a114bb60a0ce9390f28e7d332c1dcb`，`committer.date` 2026-12-22T15:44:45Z）
+- 默认分支近期提交（api.github.com）：<https://api.github.com/repos/aaronhg/copse2/commits?per_page=10>（2026-12-23 经 GitHub 接口读取；最新为 `6fe96e4`，其下为 `90d12d0`）
+- Releases API（api.github.com）：<https://api.github.com/repos/aaronhg/copse2/releases>（2026-12-23 经 GitHub 接口读取；空数组）
+- Tags API（api.github.com）：<https://api.github.com/repos/aaronhg/copse2/tags>（2026-12-23 经 GitHub 接口读取；空数组）
+- docs/MCP.md（commit 6fe96e4 blob）：<https://github.com/aaronhg/copse2/blob/6fe96e4/docs/MCP.md>（2026-12-23 打开为 HTTP 200）
+- README（commit 6fe96e4 raw）：<https://raw.githubusercontent.com/aaronhg/copse2/6fe96e4/README.md>（2026-12-23 打开为 HTTP 200）
+- README（commit 6fe96e4 blob）：<https://github.com/aaronhg/copse2/blob/6fe96e4/README.md>（2026-12-23 打开为 HTTP 200）
+- LICENSE（commit 6fe96e4 raw）：<https://raw.githubusercontent.com/aaronhg/copse2/6fe96e4/LICENSE>（2026-12-23 打开为 HTTP 200，MIT License）
+- LICENSE（commit 6fe96e4 blob）：<https://github.com/aaronhg/copse2/blob/6fe96e4/LICENSE>（2026-12-23 打开为 HTTP 200）
+- package.json（commit 6fe96e4 raw）：<https://raw.githubusercontent.com/aaronhg/copse2/6fe96e4/package.json>（2026-12-23 打开为 HTTP 200；`version` 0.1.0，`license` MIT）
+- package.json（commit 6fe96e4 blob）：<https://github.com/aaronhg/copse2/blob/6fe96e4/package.json>（2026-12-23 打开为 HTTP 200）
+- docs/MCP.md（commit 6fe96e4 raw）：<https://raw.githubusercontent.com/aaronhg/copse2/6fe96e4/docs/MCP.md>（2026-12-23 打开为 HTTP 200）
+- docs/ENGINES.md（commit 6fe96e4 raw）：<https://raw.githubusercontent.com/aaronhg/copse2/6fe96e4/docs/ENGINES.md>（2026-12-23 打开为 HTTP 200；写 measured on pixi 8.14.1）
+- docs/ENGINES.md（commit 6fe96e4 blob）：<https://github.com/aaronhg/copse2/blob/6fe96e4/docs/ENGINES.md>（2026-12-23 打开为 HTTP 200）
+- docs/SELECTORS.md（commit 6fe96e4 raw）：<https://raw.githubusercontent.com/aaronhg/copse2/6fe96e4/docs/SELECTORS.md>（2026-12-23 打开为 HTTP 200）
+- docs/SCRIPTS.md（commit 6fe96e4 raw）：<https://raw.githubusercontent.com/aaronhg/copse2/6fe96e4/docs/SCRIPTS.md>（2026-12-23 打开为 HTTP 200）
+- CLAUDE.md（commit 6fe96e4 raw）：<https://raw.githubusercontent.com/aaronhg/copse2/6fe96e4/CLAUDE.md>（2026-12-23 打开为 HTTP 200）
+- CI workflow（commit 6fe96e4 raw）：<https://raw.githubusercontent.com/aaronhg/copse2/6fe96e4/.github/workflows/ci.yml>（2026-12-23 打开为 HTTP 200。未执行）
+
+### Funplay MCP for Cocos v0.8.2（含 v0.8.1 Lite Mode）
+
+- 资源：Funplay MCP for Cocos v0.8.2（仓库 FunplayAI/funplay-cocos-mcp，npm 包 funplay-cocos-mcp）。同一条覆盖 v0.8.1，不另开条目。
+- 类型：Cocos Creator 嵌入式 MCP Server 扩展与工作流 Skill，不是基础查阅文档
+- 评估：文档核对
+- 采用结论：这是已记录的 Funplay MCP for Cocos v0.8.0 的实质更新，不是新项目。本条不改写 2026-12-21 的 v0.8.0 记录，也不改写更早的 v0.7.2、v0.7.5 与 v0.7.8 记录。采用理由只写已打开的 v0.8.1 / v0.8.2 Release 正文、tag 上 CHANGELOG 与 README。不提供玩法建议。未在本用户项目试用。未安装。1. v0.8.1 Lite mode。Release 正文与 tag v0.8.2 上 CHANGELOG `[0.8.1] - 2026-12-22` 都写：Lite mode reduces the default tool list from 42 definitions to three entry points. Choose `lite` under **Funplay → Tool Exposure** and reconnect your MCP client. Core remains the default, and existing projects keep their settings。同一处写 Use `search_tools` to find enabled tools by name or keywords, then `call_tool` to run one。Review the target and arguments before approving a call because it can run scripts or change the project。The MCP Server and Tool Exposure panels estimate the token cost of visible tool definitions. The workflow Skill v5 and built-in prompts include Lite instructions。tag v0.8.2 的 README Lite 节写 Lite lists three entries in `tools/list` by default，三入口为 `get_editor_state`、`search_tools`、`call_tool`。同一节写 The panel estimates about 400 tokens for these definitions versus 6,100 for Core. Actual usage depends on the client, model and search results。这些 token 数字是面板估计，不是本仓库实测。README_CN 对应写在 **Funplay → 工具开放范围** 选择 `lite`，并写批准 `call_tool` 前请核对目标工具和参数。中英原句都记下。2. v0.8.2 客户端配置。Release 正文与 CHANGELOG `[0.8.2] - 2026-12-22` 都写可分别配置 Qoder CN IDE、Qoder CN CLI、Qoder IDE 或 Qoder CLI / App，并新增 WorkBuddy Code IDE 5+、TRAE CLI 2、VS Code Insiders 与 native GitHub Copilot 的独立 setup 选项。Fixed 写 Claude Code setup honors `CLAUDE_CONFIG_DIR`. Kimi Code detects legacy SSE entries, and Kiro recognizes HTTP entries with only a URL。3. 版本并存。2026-12-23 打开的 Cocos 商店页仍显示版本 v0.8.0，最近更新时间 2026-12-18，Creator版本要求 v3.8.8，标价免费。本条的 v0.8.2 以 GitHub Release 与 npm registry 为准，商店页版本与仓库声明并存记下。`https://www.npmjs.com/package/funplay-cocos-mcp` 直接请求返回 HTTP 403，正文是 Cloudflare 拦截页（标题 “Just a moment...”），不记成页面不存在；包与版本以 registry 为准。
+- 发布/更新日：轻量 tag `v0.8.2`。`git/ref/tags/v0.8.2` 的 object type 为 commit，SHA 为 `2b72d81fed50361e4afc42c3ec46d8049079f91f`。该提交说明为 “Release v0.8.2”，`committer.date` 为 2026-12-22T13:43:19Z（Asia/Shanghai 为 2026-12-22 21:43:19）。GitHub Release 名称 `v0.8.2`，`published_at` 2026-12-22T13:43:50Z（Asia/Shanghai 为 2026-12-22 21:43:50），`prerelease` 为 false，`draft` 为 false，`target_commitish` 为 `main`。CHANGELOG 将 [0.8.2] 记为 2026-12-22。npm registry 包文档的 `time["0.8.2"]` 为 2026-12-22T13:46:19.091Z；`dist-tags.latest` 为 `0.8.2`。tag 上 package.json 的 `version` 为 `0.8.2`；registry 上该版本的 `gitHead` 同为上述 SHA。同一条覆盖的 v0.8.1：轻量 tag `v0.8.1` 指向 commit `6f72981fddfd44b5136a68e5bb8bca16198a091a`，提交说明 “Release v0.8.1”，`committer.date` 2026-12-22T13:25:23Z（Asia/Shanghai 为 2026-12-22 21:25:23）。Release `published_at` 2026-12-22T13:26:12Z（Asia/Shanghai 为 2026-12-22 21:26:12），`prerelease` 为 false，`draft` 为 false。npm `time["0.8.1"]` 为 2026-12-22T13:29:49.928Z。此前 2026-12-21 已归档 v0.8.0。2026-12-23 的 Tags API（`per_page=10`）最新为 `v0.8.2`，其下为 `v0.8.1`、`v0.8.0`。仓库 API 的 `default_branch` 为 `main`，`license.spdx_id` 为 MIT，`pushed_at` 为 2026-12-22T13:43:24Z。
+- 来源链接：见下方本条来源链接。除另行注明的 HTTP 403 与一次超时外，下列仓库首页、Release 页、raw、registry 与商店页均在 2026-12-23 用 HTTP GET 打开为 200。除仓库首页、Release 页、商店页、registry 与 Releases API 外，源码与文档链接都指向 tag `v0.8.2`；对照用的 v0.8.1 链接指向该 tag。
+- 核实日（Asia/Shanghai）：2026-12-23
+- 适用阶段：AI 编码开发、场景/预制体/组件操作与上下文 Token 预算控制
+- 引擎版本与平台：商店页写 Creator版本要求 v3.8.8。仓库 README 与 README_CN 的徽章写 Cocos Creator 3.8+。v0.8.2 的扩展 manifest（package.json 的 `editor`）声明 `>=3.8.0`；`readme.en.md` 写 Requires Cocos Creator 3.8.0 or later，`readme.zh.md` 写需要 Cocos Creator 3.8.0 或更高版本。这些是来源声明，并存记下。不覆盖 Cocos Creator 2.x。已打开 README 没有把本扩展写成小程序平台运行时。目标平台待确认。Creator 兼容性（对用户项目）保持待确认。本仓库全局「Cocos Creator 版本：待确认」不因本条改写。不把工具声明的 3.8.0 或商店页的 v3.8.8 记为用户项目版本。README 写明该扩展是 Editor-only。README_CN 写这是一个仅限 Editor 的扩展。商店页「支持平台」一栏写的是 `Android | IOS | HTML5`，不记为该扩展的运行平台。npm 包声明 `engines.node` 为 `>=18`。package.json 的 `engines.node` 同为 `>=18`。
+- 是否已在项目试用：否
+- 是否已安装：否
+- 授权：tag v0.8.2 的 LICENSE 为 MIT License（Copyright (c) 2026 Funplay）。package.json 的 `license` 字段为 `MIT`。npm 元数据的 `license` 为 MIT。商店页标价为免费。以各站点条款为准。
+- 依赖与权限（仅文档所述，本仓库不安装、不执行）：
+  1. 不要写成已在本用户环境执行。不要安装或执行该扩展、npm 包、脚本或测试。不要下载 Release ZIP。
+  2. 需在 Cocos Creator 中安装扩展。要用 v0.8.2，应以 GitHub Release 的 `Funplay.CocosMcp.v0.8.2.zip` 为准。Release 正文列出 `release-manifest.json` 与 `SHA256SUMS.txt`，校验命令是 `shasum -a 256 -c SHA256SUMS.txt`。Release API 的 zip size 为 290104。本轮没有下载该 ZIP，也没有执行校验命令。
+  3. Release 正文写 npm 发布 `funplay-cocos-mcp@0.8.2`，以及 MCP Registry `io.github.FunplayAI/funplay-cocos-mcp` version `0.8.2`。package.json 的 `mcpName` 同为该 Registry 名。本条不执行 npm 安装，也没有打开 MCP Registry 页面。
+  4. Lite 模式按 Release 与 README 记录。官方发行说明提醒：批准 `call_tool` 前需审查目标与参数，因为该调用可运行脚本或修改工程。README 写 Review the target and arguments before approving `call_tool`。A blanket approval may also allow writes and script execution。
+  5. 默认档仍为 `core`。README 写 The default `core` profile exposes 42 tools。Choose Lite for a smaller tool list, `full` for all 109 tools。这是文档数字，本条不把任一数字当作我方清点。
+
+### 本条来源链接
+
+- 仓库（github.com/FunplayAI）：<https://github.com/FunplayAI/funplay-cocos-mcp>（2026-12-23 打开为 HTTP 200）
+- 仓库 API（api.github.com）：<https://api.github.com/repos/FunplayAI/funplay-cocos-mcp>（2026-12-23 打开为 HTTP 200；`default_branch` main，`license.spdx_id` MIT，`pushed_at` 2026-12-22T13:43:24Z）
+- Release v0.8.2（github.com/FunplayAI）：<https://github.com/FunplayAI/funplay-cocos-mcp/releases/tag/v0.8.2>（2026-12-23 第一次打开为 HTTP 200；其后一次重试超时，再重试后仍为 HTTP 200）
+- Release v0.8.1（github.com/FunplayAI）：<https://github.com/FunplayAI/funplay-cocos-mcp/releases/tag/v0.8.1>（2026-12-23 打开为 HTTP 200。本条不另开该版本条目）
+- Releases API v0.8.2（api.github.com）：<https://api.github.com/repos/FunplayAI/funplay-cocos-mcp/releases/tags/v0.8.2>（2026-12-23 打开为 HTTP 200；`name` v0.8.2，`published_at` 2026-12-22T13:43:50Z，`prerelease` false，`draft` false）
+- Releases API v0.8.1（api.github.com）：<https://api.github.com/repos/FunplayAI/funplay-cocos-mcp/releases/tags/v0.8.1>（2026-12-23 打开为 HTTP 200；`published_at` 2026-12-22T13:26:12Z，`prerelease` false）
+- Tags API（api.github.com）：<https://api.github.com/repos/FunplayAI/funplay-cocos-mcp/tags?per_page=10>（2026-12-23 打开为 HTTP 200；最新为 `v0.8.2`，其下为 `v0.8.1`、`v0.8.0`）
+- git ref v0.8.2（api.github.com）：<https://api.github.com/repos/FunplayAI/funplay-cocos-mcp/git/ref/tags/v0.8.2>（2026-12-23 打开为 HTTP 200；object type 为 commit，SHA `2b72d81fed50361e4afc42c3ec46d8049079f91f`）
+- git ref v0.8.1（api.github.com）：<https://api.github.com/repos/FunplayAI/funplay-cocos-mcp/git/ref/tags/v0.8.1>（2026-12-23 打开为 HTTP 200；object type 为 commit，SHA `6f72981fddfd44b5136a68e5bb8bca16198a091a`）
+- commit v0.8.2（api.github.com）：<https://api.github.com/repos/FunplayAI/funplay-cocos-mcp/commits/2b72d81fed50361e4afc42c3ec46d8049079f91f>（2026-12-23 打开为 HTTP 200；说明 “Release v0.8.2”，`committer.date` 2026-12-22T13:43:19Z）
+- commit v0.8.1（api.github.com）：<https://api.github.com/repos/FunplayAI/funplay-cocos-mcp/commits/6f72981fddfd44b5136a68e5bb8bca16198a091a>（2026-12-23 打开为 HTTP 200；说明 “Release v0.8.1”，`committer.date` 2026-12-22T13:25:23Z）
+- CHANGELOG（tag v0.8.2 raw）：<https://raw.githubusercontent.com/FunplayAI/funplay-cocos-mcp/v0.8.2/CHANGELOG.md>（2026-12-23 打开为 HTTP 200；[0.8.2] 与 [0.8.1] 日期都是 2026-12-22）
+- CHANGELOG（tag v0.8.2 blob）：<https://github.com/FunplayAI/funplay-cocos-mcp/blob/v0.8.2/CHANGELOG.md>（2026-12-23 打开为 HTTP 200）
+- CHANGELOG（tag v0.8.1 raw，对照）：<https://raw.githubusercontent.com/FunplayAI/funplay-cocos-mcp/v0.8.1/CHANGELOG.md>（2026-12-23 打开为 HTTP 200；[0.8.1] 日期 2026-12-22）
+- README（tag v0.8.2 raw）：<https://raw.githubusercontent.com/FunplayAI/funplay-cocos-mcp/v0.8.2/README.md>（2026-12-23 打开为 HTTP 200）
+- README（tag v0.8.2 blob）：<https://github.com/FunplayAI/funplay-cocos-mcp/blob/v0.8.2/README.md>（2026-12-23 打开为 HTTP 200）
+- README_CN（tag v0.8.2 raw）：<https://raw.githubusercontent.com/FunplayAI/funplay-cocos-mcp/v0.8.2/README_CN.md>（2026-12-23 打开为 HTTP 200）
+- LICENSE（tag v0.8.2 raw）：<https://raw.githubusercontent.com/FunplayAI/funplay-cocos-mcp/v0.8.2/LICENSE>（2026-12-23 打开为 HTTP 200，MIT License）
+- LICENSE（tag v0.8.2 blob）：<https://github.com/FunplayAI/funplay-cocos-mcp/blob/v0.8.2/LICENSE>（2026-12-23 打开为 HTTP 200）
+- package.json（tag v0.8.2 raw）：<https://raw.githubusercontent.com/FunplayAI/funplay-cocos-mcp/v0.8.2/package.json>（2026-12-23 打开为 HTTP 200；`version` 0.8.2，`editor` 为 `>=3.8.0`，`engines.node` 为 `>=18`，`mcpName` 为 `io.github.FunplayAI/funplay-cocos-mcp`）
+- package.json（tag v0.8.2 blob）：<https://github.com/FunplayAI/funplay-cocos-mcp/blob/v0.8.2/package.json>（2026-12-23 打开为 HTTP 200）
+- package.json（tag v0.8.1 raw，对照）：<https://raw.githubusercontent.com/FunplayAI/funplay-cocos-mcp/v0.8.1/package.json>（2026-12-23 打开为 HTTP 200；`version` 0.8.1，`editor` 为 `>=3.8.0`）
+- readme.en.md（tag v0.8.2 raw）：<https://raw.githubusercontent.com/FunplayAI/funplay-cocos-mcp/v0.8.2/readme.en.md>（2026-12-23 打开为 HTTP 200；写 Cocos Creator 3.8.0 or later）
+- readme.zh.md（tag v0.8.2 raw）：<https://raw.githubusercontent.com/FunplayAI/funplay-cocos-mcp/v0.8.2/readme.zh.md>（2026-12-23 打开为 HTTP 200；写 Cocos Creator 3.8.0 或更高版本）
+- npm registry 版本 0.8.2：<https://registry.npmjs.org/funplay-cocos-mcp/0.8.2>（2026-12-23 打开为 HTTP 200；`version` 0.8.2，`gitHead` 为上述 SHA，`engines.node` 为 `>=18`）
+- npm registry 包文档（含 time 与 dist-tags）：<https://registry.npmjs.org/funplay-cocos-mcp>（2026-12-23 打开为 HTTP 200；`dist-tags.latest` 为 `0.8.2`，`time["0.8.2"]` 为 2026-12-22T13:46:19.091Z）
+- npmjs.com 包页（Cloudflare 拦截，不记成不存在）：<https://www.npmjs.com/package/funplay-cocos-mcp>（2026-12-23 直接请求为 HTTP 403）
+- Cocos 商店页（store.cocos.com，页面仍显示 v0.8.0）：<https://store.cocos.com/app/detail/8913>（2026-12-23 打开为 HTTP 200；版本 v0.8.0，最近更新时间 2026-12-18，Creator版本要求 v3.8.8）
+
+### Cocos CLI（官方）0.2.0-beta.4
+
+- 资源：Cocos CLI（官方）0.2.0-beta.4（仓库 cocos/cocos-cli）
+- 类型：官方 Cocos 引擎 CLI 构建与项目管理工具，不是基础查阅文档
+- 评估：文档核对
+- 采用结论：这是已记录的 Cocos CLI（官方）0.2.0-beta.1 的累计实质更新，不是新项目。本条不改写 2026-11-13 的 0.2.0-beta.1 记录。采用理由只写已打开的 tag `0.2.0-beta.4` 文档与该 Release 正文，服务于 CLI 项目初始化、场景/资源处理、多平台自动化构建与 CI 集成。不提供玩法建议。未在本用户项目试用。未安装。仍是 beta。Release 正文 “What's Changed” 列出、且本条作为累计工程与构建修复记下的条目包括：`fix(scene): 脚本资产引用降级为占位实例，保留 uuid 不丢引用`（#1046）；`feat(workflow): sync configured repositories during init`（#1060）；`fix(builder): silence repetitive progress heartbeat logs by default`（#1069）；`fix(builder): disable debug mode by default`（#1071）；`feat(workflow): stash local changes before updating repositories with init:update`（#1082）；`feat(builder): serve remote bundles through the built-in server`（#1080）；`fix(builder): honor the iOS splash screen option`（#1095）；`fix(builder): expose native build panel options`（#1111）；`fix(builder): expose platform build options in the CLI`（#1099），其后有 Revert #1117 与 Reapply #1118；`fix(builder): expose Windows build panel options`（#1122）；`fix(builder): preserve sRGB colors in PVRTC textures`（#1129）。同一 Release 还列出 Electron / PinK 目标更新、release helpers、glTF 纹理变换、PVRTexToolCLI 格式名、MD5 路径替换与 Google Play debug keystore 等条目，本条不把未展开核对的条目写成已逐项实测。Release 的 Full Changelog 指向 `0.2.0-beta.3...0.2.0-beta.4`。中间还有 2026-11-20 发布的 0.2.0-beta.2 与 2026-12-08 发布的 0.2.0-beta.3，本条不另开这两版条目。2026-12-23 的 Tags API（`per_page=20`）还列出 `0.2.0-beta.5` 与若干 `1.0.0-alpha.*`。`0.2.0-beta.5` 的 Releases API 为 HTTP 404，不记成已发布的 GitHub Release。对应 tag 指向 commit `05de3b9a6a56add1f7f06f6dcce40d21ab548f3d`，说明为 “chore: bump CLI version to 0.2.0-beta.5”，`committer.date` 为 2026-12-21T09:11:16Z。本条以用户指定并已打开 Release 的 0.2.0-beta.4 为准，不把 beta.5 或 alpha tag 并进本条。Releases API（`per_page=10`）当前最新 Release 仍是 `0.2.0-beta.4`。
+- 发布/更新日：轻量 tag `0.2.0-beta.4`。`git/ref/tags/0.2.0-beta.4` 的 object type 为 commit，SHA 为 `a014da7beba333a79dd0c6e72fa45de21c1ba39f`。该提交说明为 “fix(google-play): resolve the bundled debug keystore under static/tools (#1132)”，`author.date` 与 `committer.date` 都是 2026-12-17T09:40:10Z（Asia/Shanghai 为 2026-12-17 17:40:10）。GitHub Release 名称 `0.2.0-beta.4`，`created_at` 2026-12-17T09:40:10Z，`published_at` 2026-12-21T06:42:23Z（Asia/Shanghai 为 2026-12-21 14:42:23），`prerelease` 为 false，`draft` 为 false，`target_commitish` 为 `main`，`assets` 长度为 0。tag 上 package.json 的 `version` 为 `0.2.0-beta.4`。此前 2026-11-13 已归档 0.2.0-beta.1，其 Release `published_at` 仍为 2026-11-12T13:04:57Z。0.2.0-beta.2 的 `published_at` 为 2026-11-20T08:27:47Z。0.2.0-beta.3 的 `published_at` 为 2026-12-08T01:10:44Z。仓库 API 的 `default_branch` 为 `main`，`license.spdx_id` 为 MIT，`pushed_at` 为 2026-12-22T10:18:06Z（Asia/Shanghai 为 2026-12-22 18:18:06）。本条以 GitHub Release 0.2.0-beta.4 的 `published_at` 为准。
+- 来源链接：见下方本条来源链接。除另行注明的 HTTP 404 与一次超时外，下列链接均在 2026-12-23 打开为 HTTP 200。除仓库首页、Release 页、仓库 API 与 Releases / Tags API 外，源码与文档链接都指向 tag `0.2.0-beta.4`。
+- 核实日（Asia/Shanghai）：2026-12-23
+- 适用阶段：CLI 项目初始化、场景/资源处理、多平台自动化构建与 CI 集成
+- 引擎版本与平台：tag `0.2.0-beta.4` 的 `engine-compatibility.json` 写 `"stable": "~4.0.0"`，`prereleases` 列出 `4.0.0` alpha `min` 32、`4.0.0` beta `min` 0，以及 experimental 的 `4.1.0` alpha `min` 0。README-zh.md 的引擎徽章指向 `https://github.com/cocos/cocos4`。这是面向 Cocos 4 的来源声明，不是 Cocos Creator 3.x CLI。切勿将其当作 Cocos Creator 3.x CLI 使用。`docs/zh/commands.md` 点名的构建平台示例是 web-desktop、web-mobile、android、ios 等，未点名微信、TapTap 等小游戏目标。已打开的 README-zh.md 与 commands.md 没有把本 CLI 写成微信或 TapTap 构建工具。目标项目引擎版本仍待确认。本库的 Cocos Creator 版本与目标平台仍待确认。不把 `~4.0.0` 记为用户项目版本。
+- 是否已在项目试用：否
+- 是否已安装：否
+- 授权：tag 上 LICENSE 文件为 MIT License（Copyright (c) 2025 SUD）。README-zh.md 许可证节写 MIT License，徽章亦指向 LICENSE。仓库 API 的 `license.spdx_id` 为 MIT。同一 tag 的 package.json 中 `license` 字段为 `ISC`。两处差异并存记下，以官方仓库条款为准。
+- 依赖与权限（仅文档所述，本仓库不安装、不编译、不执行、不克隆）：
+  1. 不要写成已在本用户环境执行。不要克隆该仓库，不要运行 `npm install`、`npm run setup:cli`、`npm link` 或 `cocos` 命令。
+  2. README-zh.md 环境要求列出 Node.js 22.17.0、Git、Visual Studio with C++ build tools (Windows 系统)、Xcode (macOS 系统)。安装步骤另有 `npm install -g node-gyp`。`docs/zh/quick-start.md` 写 Node.js 22.17.0 或更高版本。tag 内 `.nvmrc` 为 22.17.0。两处 Node 原句都记下。
+  3. README-zh.md 写将已准备好的 Engine SDK 放到 `packages/engine`，或在 CLI 根目录被 Git 忽略的 `config.local.json` 中配置本机地址。原生开发环境链接仍指向 Creator 3.8 英文手册；该链接不记成对现有 3.x 项目的兼容结论。
+  4. 仍是 beta。MCP 端口记载与 2026-11-13 记录相同方向：tag 上 `docs/zh/commands.md` 写 `cocos start-mcp-server` 默认端口 3000；README-zh.md 示例仍为 `--port 9527`。`9527` 也是 commands.md 里 preview server 端口的默认值。
+  5. package.json 的 `engines` 写 `vscode` `>=1.107.1`、`electron` `43.8.3`、`pink` `>=0.0.2.4`，没有 `engines.node`。bin 为 `cocos`，指向 `./dist/cli.js`。官方仓库与已记录的 `@alanwalk/cocos-cli` 若同时出现在 PATH，仍会争用同一命令名。本条不改写那条第三方 CLI 记录。
+
+### 本条来源链接
+
+- 仓库主页：<https://github.com/cocos/cocos-cli>（2026-12-23 打开为 HTTP 200）
+- 仓库 API（api.github.com）：<https://api.github.com/repos/cocos/cocos-cli>（2026-12-23 经 GitHub 接口读取；`default_branch` main，`license.spdx_id` MIT，`pushed_at` 2026-12-22T10:18:06Z）
+- Release 0.2.0-beta.4（github.com/cocos）：<https://github.com/cocos/cocos-cli/releases/tag/0.2.0-beta.4>（2026-12-23 打开为 HTTP 200）
+- Releases API 0.2.0-beta.4（api.github.com）：<https://api.github.com/repos/cocos/cocos-cli/releases/tags/0.2.0-beta.4>（2026-12-23 打开为 HTTP 200；`name` 0.2.0-beta.4，`published_at` 2026-12-21T06:42:23Z，`prerelease` false，`draft` false，`assets` 长度为 0）
+- Releases API 列表（api.github.com）：<https://api.github.com/repos/cocos/cocos-cli/releases?per_page=10>（2026-12-23 经 GitHub 接口读取；最新 Release 为 `0.2.0-beta.4`，其下为 `0.2.0-beta.3`、`0.2.0-beta.2`、`0.2.0-beta.1`）
+- Releases API 0.2.0-beta.3（api.github.com）：<https://api.github.com/repos/cocos/cocos-cli/releases/tags/0.2.0-beta.3>（2026-12-23 打开为 HTTP 200；`published_at` 2026-12-08T01:10:44Z。本条不另开该版本条目）
+- Releases API 0.2.0-beta.2（api.github.com）：<https://api.github.com/repos/cocos/cocos-cli/releases/tags/0.2.0-beta.2>（2026-12-23 打开为 HTTP 200；`published_at` 2026-11-20T08:27:47Z。本条不另开该版本条目）
+- Releases API 0.2.0-beta.1（api.github.com）：<https://api.github.com/repos/cocos/cocos-cli/releases/tags/0.2.0-beta.1>（2026-12-23 打开为 HTTP 200；`published_at` 2026-11-12T13:04:57Z）
+- Releases API 0.2.0-beta.5（api.github.com）：<https://api.github.com/repos/cocos/cocos-cli/releases/tags/0.2.0-beta.5>（2026-12-23 打开为 HTTP 404。有 tag，无 GitHub Release，不记成已发布 Release）
+- Tags API（api.github.com）：<https://api.github.com/repos/cocos/cocos-cli/tags?per_page=20>（2026-12-23 打开为 HTTP 200；列出 `1.0.0-alpha.6`、`1.0.0-alpha.3`、`1.0.0-alpha.2`、`0.2.0-beta.5`、`0.2.0-beta.4` 等）
+- git ref 0.2.0-beta.4（api.github.com）：<https://api.github.com/repos/cocos/cocos-cli/git/ref/tags/0.2.0-beta.4>（2026-12-23 打开为 HTTP 200；object type 为 commit，SHA `a014da7beba333a79dd0c6e72fa45de21c1ba39f`）
+- git ref 0.2.0-beta.5（api.github.com）：<https://api.github.com/repos/cocos/cocos-cli/git/ref/tags/0.2.0-beta.5>（2026-12-23 打开为 HTTP 200；object type 为 commit，SHA `05de3b9a6a56add1f7f06f6dcce40d21ab548f3d`）
+- commit 0.2.0-beta.4（api.github.com）：<https://api.github.com/repos/cocos/cocos-cli/commits/a014da7beba333a79dd0c6e72fa45de21c1ba39f>（2026-12-23 打开为 HTTP 200；`committer.date` 2026-12-17T09:40:10Z）
+- commit 0.2.0-beta.5（api.github.com）：<https://api.github.com/repos/cocos/cocos-cli/commits/05de3b9a6a56add1f7f06f6dcce40d21ab548f3d>（2026-12-23 打开为 HTTP 200；说明 “chore: bump CLI version to 0.2.0-beta.5”，`committer.date` 2026-12-21T09:11:16Z）
+- engine-compatibility.json（tag 0.2.0-beta.4 raw）：<https://raw.githubusercontent.com/cocos/cocos-cli/0.2.0-beta.4/engine-compatibility.json>（2026-12-23 打开为 HTTP 200；`stable` 为 `~4.0.0`）
+- engine-compatibility.json（tag 0.2.0-beta.4 blob）：<https://github.com/cocos/cocos-cli/blob/0.2.0-beta.4/engine-compatibility.json>（2026-12-23 第一次请求超时，重试后打开为 HTTP 200）
+- LICENSE（tag 0.2.0-beta.4 raw）：<https://raw.githubusercontent.com/cocos/cocos-cli/0.2.0-beta.4/LICENSE>（2026-12-23 打开为 HTTP 200，MIT License，Copyright (c) 2025 SUD）
+- LICENSE（tag 0.2.0-beta.4 blob）：<https://github.com/cocos/cocos-cli/blob/0.2.0-beta.4/LICENSE>（2026-12-23 打开为 HTTP 200）
+- package.json（tag 0.2.0-beta.4 raw）：<https://raw.githubusercontent.com/cocos/cocos-cli/0.2.0-beta.4/package.json>（2026-12-23 打开为 HTTP 200；`version` 0.2.0-beta.4，`license` ISC）
+- package.json（tag 0.2.0-beta.4 blob）：<https://github.com/cocos/cocos-cli/blob/0.2.0-beta.4/package.json>（2026-12-23 打开为 HTTP 200）
+- README-zh.md（tag 0.2.0-beta.4 raw）：<https://raw.githubusercontent.com/cocos/cocos-cli/0.2.0-beta.4/README-zh.md>（2026-12-23 打开为 HTTP 200；环境要求写 Node.js 22.17.0）
+- README-zh.md（tag 0.2.0-beta.4 blob）：<https://github.com/cocos/cocos-cli/blob/0.2.0-beta.4/README-zh.md>（2026-12-23 打开为 HTTP 200）
+- README.md（tag 0.2.0-beta.4 raw）：<https://raw.githubusercontent.com/cocos/cocos-cli/0.2.0-beta.4/README.md>（2026-12-23 打开为 HTTP 404。该 tag 以 README-zh.md 为已打开的仓库说明）
+- docs/zh/quick-start.md（tag 0.2.0-beta.4 raw）：<https://raw.githubusercontent.com/cocos/cocos-cli/0.2.0-beta.4/docs/zh/quick-start.md>（2026-12-23 打开为 HTTP 200；写 Node.js 22.17.0 或更高版本）
+- docs/zh/commands.md（tag 0.2.0-beta.4 raw）：<https://raw.githubusercontent.com/cocos/cocos-cli/0.2.0-beta.4/docs/zh/commands.md>（2026-12-23 打开为 HTTP 200；构建平台示例含 web-desktop、web-mobile、android、ios）
+- .nvmrc（tag 0.2.0-beta.4 raw）：<https://raw.githubusercontent.com/cocos/cocos-cli/0.2.0-beta.4/.nvmrc>（2026-12-23 打开为 HTTP 200；内容为 22.17.0）

@@ -1918,3 +1918,136 @@
 - docs/zh/quick-start.md（tag 0.2.0-beta.4 raw）：<https://raw.githubusercontent.com/cocos/cocos-cli/0.2.0-beta.4/docs/zh/quick-start.md>（2026-12-23 打开为 HTTP 200；写 Node.js 22.17.0 或更高版本）
 - docs/zh/commands.md（tag 0.2.0-beta.4 raw）：<https://raw.githubusercontent.com/cocos/cocos-cli/0.2.0-beta.4/docs/zh/commands.md>（2026-12-23 打开为 HTTP 200；构建平台示例含 web-desktop、web-mobile、android、ios）
 - .nvmrc（tag 0.2.0-beta.4 raw）：<https://raw.githubusercontent.com/cocos/cocos-cli/0.2.0-beta.4/.nvmrc>（2026-12-23 打开为 HTTP 200；内容为 22.17.0）
+
+## 2026-12-24 新增
+
+本轮 3 条。不是基础查阅资源，不进入基础查阅资源表。评估为文档核对。未在项目试用。未安装。以下依赖与权限只记录已打开文档里的原句。本仓库不安装、不执行第三方程序，不克隆第三方仓库。发行包资产只核了 HTTP 状态，没有下载、没有执行。不提供玩法建议。
+
+### ChatGPT 与 Codex 原生音效生成（OpenAI 官方）
+
+- 资源：ChatGPT 与 Codex 原生音效生成（Generating sound in ChatGPT and Codex，OpenAI 官方）
+- 类型：Codex 官方原生音频生成能力（非第三方 skill，也不是基础查阅文档）
+- 评估：文档核对
+- 采用结论：值得作为单人开发者在 Codex 内起草游戏音效、环境音与器乐配乐的候选能力记录。采用理由只写 2026-12-24 已打开的 OpenAI Help Center 与 Sound System Card。不提供玩法建议。未在本用户项目试用。未登录、未生成音频。1. 能力范围。Help Center 标题为 Generating sound in ChatGPT and Codex。Overview 写 You can generate and layer realistic sound effects, ambience, instrumental music, and speech in high-fidelity stereo for your videos, animations, games, and other creative projects. Simply describe what you want to hear in ChatGPT or Codex。Sound System Card 文首写 Published December 23, 2026，并写 We're bringing high-fidelity sound generation to ChatGPT and Codex so people can create sound effects, ambience, instrumental music and speech for their games, videos and animations。同一卡片写 These capabilities are powered by a new model trained specifically to generate audio from text。2. 迭代调整。Help Center 写 Describe the sound you want and when it should play。示例原句是 “Add quiet rain throughout the scene and a clap of thunder when the sky lights up.” 调整示例原句是 “Make the rain quieter and delay the thunder by two seconds.” 这是文档示例，不是本仓库实测。3. 可用范围。Help Center Availability 写 Sound generation is available globally on all paid ChatGPT plans on web and desktop. It's enabled by default for eligible users. In ChatGPT, use Work with higher reasoning enabled. Sound generation isn't available in Instant. Usage limits apply. This sound generation capability isn't currently available through the API。System Card 写 Sound generation is available in ChatGPT and Codex on paid plans, starting with Go and above。两处付费范围原句并存记下：Help Center 写 all paid ChatGPT plans，System Card 写 Go and above。Help Center 写 web and desktop，没有单独写移动端。4. 明确不支持的输入与输出。Help Center FAQ 写 You can generate instrumental music for creative projects. Standalone songs, lyrics, and singing aren't supported。同一 FAQ 写 voice cloning isn't supported，并写 You can generate dialogue and narration using synthetic voices。另一问写 Sound generation creates new audio from text prompts and doesn't support audio inputs，对应不能编辑已上传音频、不能去背景噪声、不能把音频片段当参考。System Card 写 The model generates new audio from text and does not support editing existing audio recordings。5. 来源标识。System Card 第 4 节写 we use Google DeepMind's SynthID to embed an imperceptible watermark in each clip。同一节写 The watermark can be harder to detect in very short clips or when the audio is mixed with other sounds。已打开的 Help Center 正文没有写 SynthID。本条把水印记为 System Card 陈述。6. 已打开 Help Center 页面显示 Updated: 1 hour ago。本条不把这句相对时间改写成固定日历时刻。中文路径 `https://help.openai.com/zh-cn/articles/20001764-generating-sound-in-chatgpt-and-codex` 于 2026-12-24 打开为 HTTP 404，不记成该说明不存在。
+- 发布/更新日：Sound System Card 标明 Published December 23, 2026。Help Center 于 2026-12-24 打开为 HTTP 200，页面写 Updated: 1 hour ago。
+- 来源链接：见下方本条来源链接。下列链接均在 2026-12-24 打开为 HTTP 200，另行注明的 404 除外。
+- 核实日（Asia/Shanghai）：2026-12-24
+- 引擎版本与平台：引擎无关。Help Center 写生成结果可用于 games。导出音频能否进入具体工程，仍取决于目标平台音频格式与包体限制。目标 Cocos Creator 版本、TapTap 应用分发或 TapTap 小游戏形态，以及具体小程序平台仍待确认。各小游戏平台、TapTap 应用分发、TapTap 小游戏不是同一件事。本库的 Cocos Creator 版本与目标平台仍待确认。
+- 是否已在项目试用：否
+- 是否已安装：否
+- 授权：以 OpenAI 官方条款为准。已打开 Terms of Use 页写 Published: January 1, 2026，Effective: January 1, 2026。System Card 写生成音频嵌入 SynthID 不可感知水印。本条不把服务条款改写成可任意商用的独立授权结论。
+- 依赖与权限（仅文档所述，本仓库不安装、不登录、不执行）：
+  1. 不要写成已在本用户环境生成或导出音频。不要登录 ChatGPT 或 Codex，不要调用未开放的音频 API。
+  2. Help Center 写该能力面向付费 ChatGPT 方案的 web 与 desktop，受用量限制，Instant 不可用，目前不通过 API 提供。System Card 写 paid plans, starting with Go and above。
+  3. Help Center 写 If you're using a managed workspace, check with your administrator about access。
+  4. 已打开文档写该能力从文本提示生成新音频，不接受音频输入。
+
+### 本条来源链接
+
+- OpenAI Help Center（Generating sound in ChatGPT and Codex）：<https://help.openai.com/en/articles/20001764-generating-sound-in-chatgpt-and-codex>（2026-12-24 打开为 HTTP 200；页面写 Updated: 1 hour ago）
+- OpenAI Help Center 短链：<https://help.openai.com/en/articles/20001764>（2026-12-24 打开为 HTTP 200）
+- OpenAI Help Center 中文路径：<https://help.openai.com/zh-cn/articles/20001764-generating-sound-in-chatgpt-and-codex>（2026-12-24 打开为 HTTP 404。不记成英文说明不存在）
+- OpenAI Sound System Card：<https://deploymentsafety.openai.com/sound>（2026-12-24 打开为 HTTP 200；Published December 23, 2026）
+- OpenAI Terms of Use：<https://openai.com/policies/terms-of-use/>（2026-12-24 打开为 HTTP 200；Effective: January 1, 2026）
+- ChatGPT pricing：<https://chatgpt.com/pricing>（2026-12-24 打开为 HTTP 200；页面出现 Go、Plus、Pro。本条不以定价页改写 Help Center 与 System Card 的可用范围原句）
+
+### pixelsmith v1.6.0（2026-12-22 重切正式版，commit 5eb75a4）
+
+- 资源：pixelsmith v1.6.0（仓库 lightvu25/pixelsmith，2026-12-22 重切正式版，tag 提交 `5eb75a4ccd489bfa72de69f01224dd3b6239966b`）
+- 类型：像素画双模式 2D/3D 混合动作管线、地面锁、2D 特效分表导出 CLI + Agent Skill，不是基础查阅文档，也不是官方 Codex/Cocos 产品
+- 评估：文档核对
+- 采用结论：这是对 2026-12-17 已记录的 pixelsmith v1.6.0 的重切正式版补充记录，不改写旧条目。不提供玩法建议。未在本用户项目试用。未安装。采用理由以 2026-12-24 已打开的 tag `v1.6.0` / commit `5eb75a4` 文档为准，并把同日 GitHub Release 正文与默认分支 `main` 的差异一并记下。1. 重切事实。2026-12-17 记录写轻量 tag `v1.6.0` 指向 commit `e1fcf57042d85b9842a857ae984bfc68d67c2443`，Release `published_at` 为 2026-12-16T16:12:27Z。2026-12-24 的 `git/ref/tags/v1.6.0` 仍是轻量标签，object type 为 commit，SHA 已改为 `5eb75a4ccd489bfa72de69f01224dd3b6239966b`。该提交说明为 “Merge pull request #5 from lightvu25/feat/v1-6-0-dual-mode-hybrid-pipeline”，`author.date` 与 `committer.date` 都是 2026-12-21T11:52:36Z（Asia/Shanghai 为 2026-12-21 19:52:36）。Release API 的 `name` 仍为 pixelsmith v1.6.0，`created_at` 为 2026-12-21T11:52:36Z，`published_at` 为 2026-12-22T08:06:41Z（Asia/Shanghai 为 2026-12-22 16:06:41），`updated_at` 为 2026-12-22T08:07:38Z，`prerelease` 为 false，`draft` 为 false，`target_commitish` 为 `main`，`assets` 长度为 0。releases.atom 中 v1.6.0 的 `updated` 为 2026-12-22T08:07:38Z。本条不把这次重切写成合并 PR #6 之后才产生的 `5eb75a4`：PR #6 的合并提交是更晚的 `1df5e48eaddeb73d84ffd71882e89c78980f7b06`，说明为 “Merge pull request #6 from lightvu25/feat/v1-6-0-dual-mode-hybrid-pipeline”，`committer.date` 为 2026-12-22T07:50:45Z。`5eb75a4` 是该合并提交的 parent 之一。2. tag `5eb75a4` 上已打开文档里的增量。CHANGELOG `## 1.6.0` 写 Dual-Mode Pure-2D + Flexible Blender/Python Hybrid character animation pipeline，并列出 Stage-0 Mode Router、hard asymmetric `ground_y` floor lock、optional headless Blender `>= 4.2` / `5.x` 3-pass bridge with pure-Python `python_25d` fallback、SHA-256 2-Stage Body Lock、anchor-tracked 4-beat 2D VFX、combat `beat-strip`、atomic 3-sheet `--split-vfx` + `--combat-events`。同一 CHANGELOG 写 Stage-0 范围为 animated character deliverables，scenes/tilesets/UI/VFX stay `pure_2d`。地面锁原句包括 `0px` downward penetration（`max_y <= ground_y`）、Tier-2 `ground-plane-penetration` 与 `suite-ground-plane-mismatch`。README What's New 与 SKILL.md 写了同一组 Mode 1 `pure_2d` / Mode 2 `hybrid_3d_2d`、`anim lock-body`、`@weapon_tip` 与 `--split-vfx`。tag 上 SKILL.md 为 83 行。`skills/` 目录在该 commit 只有 `pixelsmith`。README Install 写 skill ZIP contains only `SKILL.md`, `references/`, and the 8 bundled MIT pose/motion/craft schematics。3. Release 正文与 tag 树不一致。2026-12-24 打开的 Release 正文标题含 Seamless Joint Shading 与 `/ps-*` Slash Commands，并写 Defaults `joint_shading` to `"seamless"`，以及 Bundled 7 sibling `/ps-*` slash-command workflow skills（`/ps-prepare`、`/ps-draft`、`/ps-build`、`/ps-vfx`、`/ps-comment`、`/ps-review`、`/ps-export`）inside `pixelsmith-skill-v1.6.0.zip`。这些句子出现在 Release 正文。tag `5eb75a4` 的 CHANGELOG、README 与 SKILL.md 没有 `joint_shading`、`/ps-prepare` 或 7 个 `/ps-*` 技能。`skills/ps-prepare/SKILL.md` 等 7 个路径在 `5eb75a4` 的 raw 为 HTTP 404。默认分支 `main` 在 tag 之后还有 20 个提交，其中包括 seamless joint shading、7 个 `/ps-*` 技能、PR #6 合并，以及 2026-12-23 的 README 更新 `04b55ecea3e306d9e7c776bd78c0fc5f4023ac53`。`main` 的 CHANGELOG 现写默认 `joint_shading` 为 `"seamless"`，并写 7 个 sibling `/ps-*` skills；`main` 的 `skills/` 现有 `ps-prepare` 等 7 个目录。本条不把 `main` 上尚未进入 tag `v1.6.0` 的文件写成该 tag 已包含的内容。Release 正文指标 `849 passed, 4 skipped` 与 `848 passed, 5 skipped` 是作者陈述，不写成我方实测。4. 发行资产。Release 正文仍写 `pip install pixelsmith-1.6.0-py3-none-any.whl` 与 unzip `pixelsmith-skill-v1.6.0.zip`。2026-12-24 这三个下载地址的 HEAD 仍为 HTTP 404：`pixelsmith-1.6.0-py3-none-any.whl`、`pixelsmith-skill-v1.6.0.zip`、`SHA256SUMS.txt`。`assets` 长度为 0。本条不把它们写成可下载资产。未安装 wheel，未解压 skill ZIP，未执行。
+- 发布/更新日：本条以重切后的 git tag / GitHub Release `v1.6.0` 为准。tag 现指向 commit `5eb75a4ccd489bfa72de69f01224dd3b6239966b`。Release `published_at` 为 2026-12-22T08:06:41Z（Asia/Shanghai 为 2026-12-22 16:06:41）。此前 2026-12-17 已归档当时指向 `e1fcf57` 的同名 tag 与 Release。
+- 来源链接：见下方本条来源链接。除另行注明的 HTTP 404 外，下列链接均在 2026-12-24 打开为 HTTP 200。除仓库首页、Release 页、仓库 API、Tags API、Releases API、atom、下载地址与默认分支对照链接外，源码与文档链接都指向 commit `5eb75a4` 或 tag `v1.6.0`。
+- 核实日（Asia/Shanghai）：2026-12-24
+- 引擎版本与平台：tag `5eb75a4` 的 SKILL.md description 自称 Engine-agnostic，并写 for any game engine。README 标题写 Engine-agnostic 与 `.aseprite` / Unity。已打开的该 commit README、CHANGELOG、LICENSE、pyproject.toml 与 SKILL.md 没有点名 Cocos Creator，也没有点名 Codex。作者自称 Engine-agnostic，本条不改写成兼容 Cocos，也不写成官方支持 Codex。目标 Cocos Creator 版本与平台仍待确认。本库的 Cocos Creator 版本与目标平台仍待确认。
+- 是否已在项目试用：否
+- 是否已安装：否
+- 授权：commit `5eb75a4` 的 LICENSE 为 MIT License（Copyright (c) 2026 pixelsmith contributors）。README 的 License 节写 MIT。`pyproject.toml` 的 `license.text` 为 MIT。仓库 API 的 `license.spdx_id` 为 MIT。以各站点条款为准。
+- 依赖与权限（仅文档所述，本仓库不安装、不下载后执行、不克隆）：
+  1. 不要写成已在本用户环境执行。不要安装或执行该项目的 Python 包、wheel、测试或 CLI。不要克隆该仓库。不要解压 skill ZIP。
+  2. README Install 原句：Requires **Python 3.12+** (`Pillow>=10.0` and `numpy>=1.24` install automatically)。`pyproject.toml` 的 `requires-python` 为 `>=3.12`，`dependencies` 为 `Pillow>=10.0` 与 `numpy>=1.24`，`project.version` 为 `1.6.0`。
+  3. tag 上 CHANGELOG 与 README 写可选无头 Blender `>= 4.2` / `5.x`，未安装时回退 `python_25d`。README Notes 写 `render3d ingest` requires Blender。这是文档所述可选依赖，不是本仓库实测。
+  4. Release 正文写 Python `>= 3.12`，Pillow `>= 10.0`，numpy `>= 1.24`。同一正文的 skill ZIP 解压示例指向 `~/.claude/skills` 与 `~/.agents/skills`。本条不执行这些命令。
+  5. Release 正文写 Verified on Windows (Python `3.14.2`, Blender `5.3.1`): `849 passed, 4 skipped`。这是作者陈述，不是本仓库实测。
+
+### 本条来源链接
+
+- 仓库（github.com/lightvu25）：<https://github.com/lightvu25/pixelsmith>（2026-12-24 打开为 HTTP 200）
+- 仓库 API（api.github.com）：<https://api.github.com/repos/lightvu25/pixelsmith>（2026-12-24 经 GitHub 接口读取；`default_branch` main，`license.spdx_id` MIT，`pushed_at` 2026-12-23T05:49:53Z）
+- Release v1.6.0（github.com/lightvu25）：<https://github.com/lightvu25/pixelsmith/releases/tag/v1.6.0>（2026-12-24 打开为 HTTP 200）
+- Releases API v1.6.0（api.github.com）：<https://api.github.com/repos/lightvu25/pixelsmith/releases/tags/v1.6.0>（2026-12-24 经 GitHub 接口读取；`name` pixelsmith v1.6.0，`published_at` 2026-12-22T08:06:41Z，`prerelease` false，`draft` false，`assets` 长度为 0）
+- releases.atom（github.com/lightvu25）：<https://github.com/lightvu25/pixelsmith/releases.atom>（2026-12-24 打开为 HTTP 200；v1.6.0 条目 `updated` 2026-12-22T08:07:38Z）
+- Tags API（api.github.com）：<https://api.github.com/repos/lightvu25/pixelsmith/tags?per_page=10>（2026-12-24 打开为 HTTP 200；最新为 `v1.6.0`，指向 `5eb75a4ccd489bfa72de69f01224dd3b6239966b`，其下为 `v1.5.0`）
+- git ref v1.6.0（api.github.com）：<https://api.github.com/repos/lightvu25/pixelsmith/git/ref/tags/v1.6.0>（2026-12-24 打开为 HTTP 200；object type 为 commit，SHA `5eb75a4ccd489bfa72de69f01224dd3b6239966b`）
+- 提交 5eb75a4：<https://github.com/lightvu25/pixelsmith/commit/5eb75a4>（2026-12-24 打开为 HTTP 200）
+- 提交 5eb75a4 完整 SHA：<https://github.com/lightvu25/pixelsmith/commit/5eb75a4ccd489bfa72de69f01224dd3b6239966b>（2026-12-24 打开为 HTTP 200）
+- commit API 5eb75a4：<https://api.github.com/repos/lightvu25/pixelsmith/commits/5eb75a4ccd489bfa72de69f01224dd3b6239966b>（2026-12-24 经 GitHub 接口读取；说明 “Merge pull request #5 from lightvu25/feat/v1-6-0-dual-mode-hybrid-pipeline”，`committer.date` 2026-12-21T11:52:36Z）
+- 默认分支近期提交（api.github.com）：<https://api.github.com/repos/lightvu25/pixelsmith/commits?sha=main&per_page=5>（2026-12-24 经 GitHub 接口读取；最新为 `04b55ecea3e3`，其下为 PR #6 合并 `1df5e48eadde`）
+- compare 5eb75a4...main（api.github.com）：<https://api.github.com/repos/lightvu25/pixelsmith/compare/5eb75a4...main>（2026-12-24 经 GitHub 接口读取；`ahead_by` 20）
+- PR #6 合并提交：<https://github.com/lightvu25/pixelsmith/commit/1df5e48eaddeb73d84ffd71882e89c78980f7b06>（2026-12-24 经提交列表读取；`committer.date` 2026-12-22T07:50:45Z。该提交不在 tag `v1.6.0` 上）
+- README（commit 5eb75a4 raw）：<https://raw.githubusercontent.com/lightvu25/pixelsmith/5eb75a4/README.md>（2026-12-24 打开为 HTTP 200）
+- README（commit 5eb75a4 blob）：<https://github.com/lightvu25/pixelsmith/blob/5eb75a4/README.md>（2026-12-24 打开为 HTTP 200）
+- CHANGELOG（commit 5eb75a4 raw）：<https://raw.githubusercontent.com/lightvu25/pixelsmith/5eb75a4/CHANGELOG.md>（2026-12-24 打开为 HTTP 200；顶部为 `## 1.6.0`）
+- CHANGELOG（commit 5eb75a4 blob）：<https://github.com/lightvu25/pixelsmith/blob/5eb75a4/CHANGELOG.md>（2026-12-24 打开为 HTTP 200）
+- LICENSE（commit 5eb75a4 raw）：<https://raw.githubusercontent.com/lightvu25/pixelsmith/5eb75a4/LICENSE>（2026-12-24 打开为 HTTP 200，MIT License）
+- LICENSE（commit 5eb75a4 blob）：<https://github.com/lightvu25/pixelsmith/blob/5eb75a4/LICENSE>（2026-12-24 打开为 HTTP 200）
+- pyproject.toml（commit 5eb75a4 raw）：<https://raw.githubusercontent.com/lightvu25/pixelsmith/5eb75a4/pyproject.toml>（2026-12-24 打开为 HTTP 200；`project.version` 为 `1.6.0`，`requires-python` 为 `>=3.12`）
+- pyproject.toml（commit 5eb75a4 blob）：<https://github.com/lightvu25/pixelsmith/blob/5eb75a4/pyproject.toml>（2026-12-24 打开为 HTTP 200）
+- SKILL.md（commit 5eb75a4 raw）：<https://raw.githubusercontent.com/lightvu25/pixelsmith/5eb75a4/skills/pixelsmith/SKILL.md>（2026-12-24 打开为 HTTP 200，83 行）
+- SKILL.md（commit 5eb75a4 blob）：<https://github.com/lightvu25/pixelsmith/blob/5eb75a4/skills/pixelsmith/SKILL.md>（2026-12-24 打开为 HTTP 200）
+- skills 目录（commit 5eb75a4 API）：<https://api.github.com/repos/lightvu25/pixelsmith/contents/skills?ref=5eb75a4>（2026-12-24 经 GitHub 接口读取；只有 `pixelsmith`）
+- ps-prepare SKILL.md（commit 5eb75a4 raw）：<https://raw.githubusercontent.com/lightvu25/pixelsmith/5eb75a4/skills/ps-prepare/SKILL.md>（2026-12-24 打开为 HTTP 404。其余 6 个 `/ps-*` 路径同样为 HTTP 404）
+- README（tag v1.6.0 raw）：<https://raw.githubusercontent.com/lightvu25/pixelsmith/v1.6.0/README.md>（2026-12-24 打开为 HTTP 200）
+- CHANGELOG（tag v1.6.0 raw）：<https://raw.githubusercontent.com/lightvu25/pixelsmith/v1.6.0/CHANGELOG.md>（2026-12-24 打开为 HTTP 200）
+- LICENSE（tag v1.6.0 raw）：<https://raw.githubusercontent.com/lightvu25/pixelsmith/v1.6.0/LICENSE>（2026-12-24 打开为 HTTP 200，MIT License）
+- pyproject.toml（tag v1.6.0 raw）：<https://raw.githubusercontent.com/lightvu25/pixelsmith/v1.6.0/pyproject.toml>（2026-12-24 打开为 HTTP 200）
+- CHANGELOG（main raw，对照）：<https://raw.githubusercontent.com/lightvu25/pixelsmith/main/CHANGELOG.md>（2026-12-24 打开为 HTTP 200；含 `joint_shading` 与 `/ps-*` 小节。该对照不改写 tag 内容）
+- skills 目录（main API，对照）：<https://api.github.com/repos/lightvu25/pixelsmith/contents/skills?ref=main>（2026-12-24 经 GitHub 接口读取；含 `ps-prepare` 等 7 个目录）
+- Release 资产 wheel：<https://github.com/lightvu25/pixelsmith/releases/download/v1.6.0/pixelsmith-1.6.0-py3-none-any.whl>（2026-12-24 HEAD 为 HTTP 404）
+- Release 资产 skill ZIP：<https://github.com/lightvu25/pixelsmith/releases/download/v1.6.0/pixelsmith-skill-v1.6.0.zip>（2026-12-24 HEAD 为 HTTP 404）
+- Release 资产 SHA256SUMS.txt：<https://github.com/lightvu25/pixelsmith/releases/download/v1.6.0/SHA256SUMS.txt>（2026-12-24 HEAD 为 HTTP 404）
+
+### GameDev Craft（commit 7a85bc1）
+
+- 资源：GameDev Craft（仓库 ndragun92/gamedev-craft，commit `7a85bc13fb0fb1f7b204b708a34e40b99a67e4a5`）
+- 类型：跨引擎游戏开发与上线验收 Agent Skills 集合，不是基础查阅文档，也不是官方 Codex/Cocos 产品
+- 评估：文档核对
+- 采用结论：这是已记录的 GameDev Craft（commit `70bd3e4`、`81f8576`）的实质更新，不改写已有条目。不提供玩法建议。未在本用户项目试用。未安装。采用理由只写 commit `7a85bc13fb0fb1f7b204b708a34e40b99a67e4a5` 上已打开的文档，并与已归档的 `81f8576` 对照。1. 不是新增 recovery 技能。`skills/gamedev-craft-recovery/SKILL.md` 在 commit `70bd3e4` 与 `81f8576` 的记录里已经存在。2026-12-24 打开 `81f8576` 与 `7a85bc1` 的该文件均为 HTTP 200。`81f8576` 的 description 写 Build or design checkpoints, retries, respawns, fail-forward outcomes and cutscene skips。`7a85bc1` 的 description 改为 Build or design checkpoints, retries, respawns, pausing, save files, fail-forward outcomes and cutscene skips，并补 Use when ... a save is damaged, time runs on while paused。该 commit 修改的是已有 recovery 技能，不是新建该路径。2. recovery 增量。相对 `81f8576`，`7a85bc1` 的 recovery SKILL.md 从 32 行增至 39 行，新增 `## Protect time and progress`。该节写 Pause the rules, not only the picture，要求 gameplay timers、cooldowns、spawns 与 scripted waits 走会在暂停时停止的 rules clock。同一节写 Reset from one place、Write saves so an interruption cannot destroy them、Read saves as untrusted input。Build it 的实现检查补了 a pause longer than every running timer changes nothing, and a damaged or interrupted save still reaches a usable title screen。`81f8576` 的 README 技能表把 recovery 写成 Shorten retries and make skips, checkpoints and scripted waits reliable。`7a85bc1` 的 README 改为 Shorten retries and make pausing, saves, skips, checkpoints and scripted waits reliable。3. audit 增量。相对 `81f8576`，`7a85bc1` 的 `gamedev-craft-audit/SKILL.md` 从 69 行增至 85 行。description 补 bugs 与 from a running build or from code alone。新增 `## Read the code for faults`，要求在有源码时按 Reset、Clocks、Saves、Ways out、Rules and numbers、Input and feedback、Tests 顺着代码查，而不是抽样文件。证据标签新增 **Traced**：you followed the code from trigger to consequence without running it。Blocker 定义改为 unintended loss of progress, a crash or hard lock，并写 A traced fault qualifies without a reproduction。交付节改为 Lead with the current state, every blocker and the single most valuable next move，Ranked findings 改为 one numbered list for the whole game，次要问题放入 **Also found**。README 写 The audit follows a player's journey through the build, reads any available code for faults such as state that survives a retry, lists blockers ahead of improvements。4. 评估说明。`docs/evaluations.md` 新增 `## Measure the audit against known faults`，写 plant faults you already know about，例子包括 state that survives a retry, a timer that runs while paused, a save field read under the wrong name or a load with no failure path。同一文件为 recovery 增加一条请求：Some players lose their whole save after a power cut, and poison keeps ticking while the game is paused。`docs/example-audit.md` 首句仍写 This is a fictional example。提交说明为 “Strengthen code-only audits and add pause and save safety”，正文写 The recovery skill covers pausing, clean run resets, interrupted writes and damaged or outdated saves，并写 the evaluations explain how to measure an audit with planted faults。5. 中间提交。`7a85bc1` 的 parent 是 `f9ac20eee7e2af6b4f23a5b81975e50df0077030`，说明为 “Explain what GameDev Craft solves with six practical examples”，`committer.date` 为 2026-12-23T09:44:21Z。该提交不另开条目。此前 2026-12-22 记录把默认分支最新提交写成 `81f8576`。2026-12-24 的默认分支最新提交是 `7a85bc1`。
+- 发布/更新日：尚未发布 GitHub Release，也没有 tag。2026-12-24 的 Releases 与 Tags 列表都是空数组。本条以 commit `7a85bc13fb0fb1f7b204b708a34e40b99a67e4a5` 为准。该提交 `author.date` 与 `committer.date` 都是 2026-12-23T20:19:46Z（Asia/Shanghai 为 2026-12-24 04:19:46）。仓库 API 的 `default_branch` 为 `main`，`license.spdx_id` 为 MIT，`pushed_at` 为 2026-12-23T20:22:29Z（Asia/Shanghai 为 2026-12-24 04:22:29）。
+- 来源链接：见下方本条来源链接。下列链接均在 2026-12-24 打开为 HTTP 200。源码与文档链接都指向 commit `7a85bc1` 或完整 SHA `7a85bc13fb0fb1f7b204b708a34e40b99a67e4a5`。对照用的 `81f8576` 链接单独标明。
+- 核实日（Asia/Shanghai）：2026-12-24
+- 引擎版本与平台：README 写 The engine, rendering style and target devices come from your project。已打开的 README、LICENSE、audit SKILL.md 与 recovery SKILL.md 没有点名 Cocos Creator。这是通用跨引擎纯文本 SKILL.md 规范，未针对 Cocos Creator 适配或实测。本条不写成兼容 Cocos。本库的 Cocos Creator 版本与目标平台仍待确认。
+- 是否已在项目试用：否
+- 是否已安装：否
+- 授权：commit 上的 LICENSE 为 MIT License（Copyright (c) 2026 Nemanja Dragun）。README 写 Skills, code and written documentation are available under the MIT license。同一段写 Game screenshots have separate terms，指向 `assets/README.md`。本轮没有打开 `assets/README.md`，不把截图记成与代码同一份授权结论。仓库 API 的 `license.spdx_id` 为 MIT。以各站点条款为准。
+- 依赖与权限（仅文档所述，本仓库不安装、不执行、不克隆）：
+  1. 不要写成已在本用户环境执行。不要运行 `tools/install.py`，不要复制技能进游戏项目，不要克隆该仓库，也不要运行 `python -B -m unittest discover -s tests -v`。
+  2. README Installation 原句：Copy its entire folder from `skills/` to the appropriate location in **your game project**. No installer is required。Codex 示例目的地是 `.agents/skills/gamedev-craft-audit/SKILL.md`。Claude Code 示例目的地是 `.claude/skills/gamedev-craft-audit/SKILL.md`。
+  3. 可选本地脚本仍要求 Python 3.12 or later，并写 uses the standard library, makes no network requests and copies only skill Markdown。
+  4. README 写 20 Agent Skills。Testing and license 写行为评测见 `docs/evaluations.md`。本条未运行这些评测。
+
+### 本条来源链接
+
+- 仓库主页：<https://github.com/ndragun92/gamedev-craft>（2026-12-24 打开为 HTTP 200）
+- 仓库 API（api.github.com）：<https://api.github.com/repos/ndragun92/gamedev-craft>（2026-12-24 经 GitHub 接口读取；`default_branch` main，`license.spdx_id` MIT，`pushed_at` 2026-12-23T20:22:29Z）
+- 提交 7a85bc1：<https://github.com/ndragun92/gamedev-craft/commit/7a85bc1>（2026-12-24 打开为 HTTP 200）
+- 提交 7a85bc1 完整 SHA：<https://github.com/ndragun92/gamedev-craft/commit/7a85bc13fb0fb1f7b204b708a34e40b99a67e4a5>（2026-12-24 打开为 HTTP 200）
+- commit API：<https://api.github.com/repos/ndragun92/gamedev-craft/commits/7a85bc13fb0fb1f7b204b708a34e40b99a67e4a5>（2026-12-24 经 GitHub 接口读取；`committer.date` 2026-12-23T20:19:46Z；改动文件为 README.md、docs/evaluations.md、docs/example-audit.md、skills/gamedev-craft-audit/SKILL.md、skills/gamedev-craft-recovery/SKILL.md）
+- 默认分支近期提交（api.github.com）：<https://api.github.com/repos/ndragun92/gamedev-craft/commits?sha=main&per_page=5>（2026-12-24 经 GitHub 接口读取；最新为 `7a85bc13fb0fb1f7b204b708a34e40b99a67e4a5`，其下为 `f9ac20eee7e2` 与已归档的 `81f8576c1e7e`）
+- Releases API（api.github.com）：<https://api.github.com/repos/ndragun92/gamedev-craft/releases>（2026-12-24 经 GitHub 接口读取；空数组）
+- Tags API（api.github.com）：<https://api.github.com/repos/ndragun92/gamedev-craft/tags>（2026-12-24 经 GitHub 接口读取；空数组）
+- README（commit 7a85bc1）：<https://raw.githubusercontent.com/ndragun92/gamedev-craft/7a85bc1/README.md>（2026-12-24 打开为 HTTP 200）
+- README（commit 7a85bc1 blob）：<https://github.com/ndragun92/gamedev-craft/blob/7a85bc1/README.md>（2026-12-24 打开为 HTTP 200）
+- LICENSE（commit 7a85bc1）：<https://raw.githubusercontent.com/ndragun92/gamedev-craft/7a85bc1/LICENSE>（2026-12-24 打开为 HTTP 200，MIT License）
+- LICENSE（commit 7a85bc1 blob）：<https://github.com/ndragun92/gamedev-craft/blob/7a85bc1/LICENSE>（2026-12-24 打开为 HTTP 200）
+- gamedev-craft-recovery SKILL.md：<https://github.com/ndragun92/gamedev-craft/blob/7a85bc1/skills/gamedev-craft-recovery/SKILL.md>（2026-12-24 打开为 HTTP 200）
+- gamedev-craft-recovery SKILL.md raw：<https://raw.githubusercontent.com/ndragun92/gamedev-craft/7a85bc1/skills/gamedev-craft-recovery/SKILL.md>（2026-12-24 打开为 HTTP 200）
+- gamedev-craft-audit SKILL.md：<https://raw.githubusercontent.com/ndragun92/gamedev-craft/7a85bc1/skills/gamedev-craft-audit/SKILL.md>（2026-12-24 打开为 HTTP 200）
+- gamedev-craft-audit SKILL.md blob：<https://github.com/ndragun92/gamedev-craft/blob/7a85bc1/skills/gamedev-craft-audit/SKILL.md>（2026-12-24 打开为 HTTP 200）
+- docs/evaluations.md：<https://raw.githubusercontent.com/ndragun92/gamedev-craft/7a85bc1/docs/evaluations.md>（2026-12-24 打开为 HTTP 200；含 Measure the audit against known faults）
+- docs/evaluations.md blob：<https://github.com/ndragun92/gamedev-craft/blob/7a85bc1/docs/evaluations.md>（2026-12-24 打开为 HTTP 200）
+- docs/example-audit.md：<https://raw.githubusercontent.com/ndragun92/gamedev-craft/7a85bc1/docs/example-audit.md>（2026-12-24 打开为 HTTP 200；首句 This is a fictional example）
+- gamedev-craft-recovery SKILL.md（commit 81f8576 raw，对照）：<https://raw.githubusercontent.com/ndragun92/gamedev-craft/81f8576/skills/gamedev-craft-recovery/SKILL.md>（2026-12-24 打开为 HTTP 200。该路径在已归档 commit 已存在）
+- gamedev-craft-recovery SKILL.md（commit 81f8576 blob，对照）：<https://github.com/ndragun92/gamedev-craft/blob/81f8576/skills/gamedev-craft-recovery/SKILL.md>（2026-12-24 打开为 HTTP 200）
+- README（commit 81f8576 raw，对照）：<https://raw.githubusercontent.com/ndragun92/gamedev-craft/81f8576/README.md>（2026-12-24 打开为 HTTP 200；recovery 表行尚未写 pausing, saves）

@@ -80,6 +80,9 @@
 2026-12-23 新增 copse2 v0.1.0（commit 6fe96e4）（文档核对）。
 2026-12-23 新增 Funplay MCP for Cocos v0.8.2（文档核对）。
 2026-12-23 新增 Cocos CLI 0.2.0-beta.4（文档核对）。
+2026-12-24 新增 ChatGPT 与 Codex 原生音效生成（OpenAI 官方）（文档核对）。
+2026-12-24 新增 pixelsmith v1.6.0（2026-12-22 重切正式版，commit 5eb75a4）（文档核对）。
+2026-12-24 新增 GameDev Craft（commit 7a85bc1）（文档核对）。
 
 ## 本库校验
 

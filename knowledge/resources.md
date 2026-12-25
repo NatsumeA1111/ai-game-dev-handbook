@@ -242,3 +242,100 @@
 - create-game-assets（tag v2.0.0）：<https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/v2.0.0/skills/disciplines/create-game-assets/SKILL.md>（2026-11-18 打开为 HTTP 200）
 - game-feel（tag v2.0.0）：<https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/v2.0.0/skills/disciplines/game-feel/SKILL.md>（2026-11-18 打开为 HTTP 200）
 - audio-design（tag v2.0.0）：<https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/v2.0.0/skills/disciplines/audio-design/SKILL.md>（2026-11-18 打开为 HTTP 200）
+
+## 2026-12-25 新增
+
+本轮 3 条。都不是基础查阅资源，不进入基础查阅资源表。评估均为文档核对，未在本用户项目试用。以下依赖与权限只记录文档所述，本仓库不安装、不执行第三方代码。
+
+### Cocos CLI 可选游戏开发 Agent 与 `cocos tools`（commit 1ad5d11 / PR #1077）
+
+- 资源：Cocos CLI 可选游戏开发 Agent 与 `cocos tools`（仓库 `cocos/cocos-cli`，PR #1077，commit `1ad5d11`）
+- 类型：官方 Cocos CLI 内置可选游戏开发 Agent 技能包、项目 Hook 与本地试玩/验收 CLI 工具链（非基础查阅文档）
+- 评估：文档核对
+- 采用结论：值得作为官方 Cocos 开发测试与交付验收闭环的候选工具链记录。未合并 PR #24 已记录 `0.2.0-beta.4`（2026-12-21 发布）；本条记录其后合并进 `main` 的 PR #1077（2026-12-24）。commit `1ad5d11` 的 `package.json` 版本号仍为 `0.2.0-beta.4`。2026-12-25 的 Releases API 最新 GitHub Release 仍是 `0.2.0-beta.4`，尚未切新 Release。`cocos agent install`（及 `--with-browser`）按项目 opt-in 安装，生成 `AGENTS.md`、`docs/game-agent/cocos-game-development/GUIDE.md`（已有 `.agents/skills/cocos-game-development/` 时沿用原布局）、`tools/cocos-game-development/` 与 `.cocos-agent/` SHA256 清单，支持 `cocos agent update` 增量更新核验，并用 `cocos tools` 统一提供引擎能力查询、资源检查与 Web 自动试玩（`playtest bind` / `--serve` / `--playtest-proof`）。README-zh.md 列出的直接调用示例包括 `cocos tools engine-update check`、`cocos tools capabilities`、`cocos tools check-assets`、`cocos tools playtest --serve`。本条不改写 2026-11-13 的 0.2.0-beta.1 记录。不提供玩法建议。未在本用户项目试用。
+- 发布/更新日：2026-12-24。PR #1077 合并日为 2026-12-24T08:44:35Z，Asia/Shanghai 为 2026-12-24 16:44。合并提交 `1ad5d116ac3fea7857b9ba9f9f36d562ac3f962a` 的说明为 “feat(agent): add opt-in Cocos game development Agent (#1077)”，`committer.date` 为 2026-12-24T08:44:34Z。
+- 来源链接：见下方本条来源链接。下列链接均在 2026-12-25 打开为 HTTP 200。源码与文档链接指向 commit `1ad5d11`。
+- 核实日（Asia/Shanghai）：2026-12-25
+- 引擎版本与平台：仓库 `package.json` 写 `engines.vscode >= 1.107.1`、`engines.pink >= 0.0.2.5`。`docs/zh/cocos-game-tools.md` 写默认安装沿用 Node.js 22.17 或更高版本；`README-zh.md` 环境要求写 Node.js 22.17.0，游戏开发 Agent 节写 Node.js 22.17.0 或以上。自动 Web 试玩按需准备 Playwright 与 Chromium/Chrome，可指定独立 `--sdk` 与 `--engine-path`。已打开的 Agent / 工具文档未限定单一 Cocos Creator 3.x/4.x，也未点名特定小程序平台。同一 commit 的 `engine-compatibility.json` 仍写 `"stable": "~4.0.0"`，这是 CLI 来源声明，不记为用户项目版本。目标引擎版本与平台对本用户项目仍为待确认。各小游戏平台、TapTap 应用分发、TapTap 小游戏不是同一件事。Hook 配置（`.github/hooks/`、`chat.useHooks`）面向 PinK 工作区，未声明 Codex 原生 Hook 兼容。生成的 `AGENTS.md`、专题 Markdown 与 `cocos tools` CLI 命令可作为 Codex 协作与验收流程的候选参考。
+- 是否已在项目试用：否
+- 是否已安装：否
+- 授权：MIT License（`LICENSE` 文件，Copyright (c) 2025 SUD）。以各站点条款为准。
+- 依赖与权限（仅文档所述，本仓库不安装、不执行）：
+  1. Node.js >= 22.17.0。文档原句并存：环境要求写 22.17.0，Agent 接入写 22.17.0 或以上，工具说明写 22.17 或更高版本。
+  2. 本机 Git，用于暂存区检查。`docs/zh/cocos-game-tools.md` 写开发者可以用现有 Git 运行暂存区检查。
+  3. 仅在需要自动 Web 试玩时需 Playwright 及本机 Chromium/Chrome。`--with-browser` 可通过 npm 按需准备。
+  4. 安装会写入工程 `AGENTS.md`、`docs/game-agent/`、`tools/cocos-game-development/`、`.github/hooks/`、`.vscode/settings.json` 与 `.cocos-agent/`。
+  5. 不要写成已在本用户环境执行。不要运行 `cocos agent install`、`cocos tools` 或浏览器试玩。
+
+### 本条来源链接
+
+- PR #1077：<https://github.com/cocos/cocos-cli/pull/1077>（2026-12-25 打开为 HTTP 200；`merged_at` 2026-12-24T08:44:35Z，合并提交 `1ad5d11`）
+- Commit 1ad5d11：<https://github.com/cocos/cocos-cli/commit/1ad5d11>（2026-12-25 打开为 HTTP 200）
+- 中文工具文档（docs/zh/cocos-game-tools.md）：<https://github.com/cocos/cocos-cli/blob/1ad5d11/docs/zh/cocos-game-tools.md>（2026-12-25 打开为 HTTP 200）
+- 中文 README（README-zh.md）：<https://github.com/cocos/cocos-cli/blob/1ad5d11/README-zh.md>（2026-12-25 打开为 HTTP 200）
+- LICENSE：<https://github.com/cocos/cocos-cli/blob/1ad5d11/LICENSE>（2026-12-25 打开为 HTTP 200，MIT License）
+- package.json（commit 1ad5d11）：<https://github.com/cocos/cocos-cli/blob/1ad5d11/package.json>（2026-12-25 经仓库文件读取；`version` 为 `0.2.0-beta.4`，`engines.vscode` 为 `>=1.107.1`，`engines.pink` 为 `>=0.0.2.5`）
+- engine-compatibility.json（commit 1ad5d11）：<https://github.com/cocos/cocos-cli/blob/1ad5d11/engine-compatibility.json>（2026-12-25 经仓库文件读取；`stable` 为 `~4.0.0`）
+- Releases API（api.github.com）：<https://api.github.com/repos/cocos/cocos-cli/releases?per_page=5>（2026-12-25 打开为 HTTP 200；最新 Release 仍为 `0.2.0-beta.4`，`published_at` 2026-12-21T06:42:23Z）
+
+### copse2 运行时驱动更新（commit 29f8c2e，含 8b05bcb）
+
+- 资源：copse2（仓库 `aaronhg/copse2`，commit `29f8c2ee09d95dead103c7c6b6f84d951ddb87c6`，含前置提交 `8b05bcb07922b4181280e7205c192d0e535cae82`）
+- 类型：运行中 Cocos Creator 3.x / PixiJS 8 网页画布游戏的 MCP Server、运行时驱动与 CI 回放工具更新（非基础查阅文档，非编辑器插件）
+- 评估：文档核对
+- 采用结论：值得作为 Cocos Web 预览/自动化回归测试的能力补强记录。未合并 PR #24 已记录 `copse2 v0.1.0`（commit `6fe96e4`，2026-12-22）；本条记录其后 2026-12-23 的两笔实质功能与缺陷修复提交。2026-12-25 的 Releases 与 Tags 列表仍为空，仓库仍无 GitHub tag/release。commit 上 `package.json` 的 `version` 仍为 `0.1.0`。本条不改写未合并 PR #24 中的旧记录。采用理由只写这两笔提交说明与同 commit 已打开文档。不提供玩法建议。未在本用户项目试用。
+  1. `8b05bcb`：`press`、`interactive`、`find` 与 `until reachable` 支持识别无 `cc.Button` 但挂有业务触摸监听的节点（`touch: true`），排除引擎自身监听（mask/scroll/slider/editbox/richtext）。`patch` 支持 `[object, 'method']`，并在同一时间线 / `patch_clear` 下管理；提交说明写可避免拦截自身依赖的 `Date.now` / `Array.prototype.push` 导致死循环，并恢复继承 setter。`get` / `call` 遇到错误选择器返回结构化 `{ok:false, reason:'bad-selector'}` 与写法提示。同一提交还写：对缺少部分类的旧版 `cc` 运行时，按注册名查找组件、`probe()` 告警、提供 `copse.install`，且不被后加载的 `window.cc` 覆盖。
+  2. `29f8c2e`：组件声明 `interactable: false` 时，`press` 返回 `disabled`（提交说明写此前会误报 ok 却无反应）；`force` 仍可按下。`interactive()` 会显示该状态，`find` 在要求 enabled 时等待。
+- 发布/更新日：2026-12-23。`8b05bcb` 的 `author.date` 与 `committer.date` 都是 2026-12-23T12:02:02Z；`29f8c2e` 的 `author.date` 与 `committer.date` 都是 2026-12-23T12:23:35Z。两笔都在 PR #24 所记 `6fe96e4` 之后。2026-12-25 默认分支最新提交仍是 `29f8c2e`。
+- 来源链接：见下方本条来源链接。下列链接均在 2026-12-25 打开为 HTTP 200。源码与文档链接指向 commit `29f8c2e`，前置提交页单独列出。
+- 核实日（Asia/Shanghai）：2026-12-25
+- 引擎版本与平台：README 写面向运行中的 Cocos Creator 3.x 或 PixiJS 8 网页画布游戏。`docs/ENGINES.md` 写 Pixi 侧 measured on pixi 8.14.1，且 Pixi 8 only。`8b05bcb` 新增对缺少部分类的旧版 `cc` 运行时的兼容。已打开文档没有点名微信、抖音或其他小程序真机运行时。目标 Creator 版本与小程序平台对本用户项目仍为待确认。各小游戏平台、TapTap 应用分发、TapTap 小游戏不是同一件事。不把工具声明的 3.x 记为用户项目版本。
+- 是否已在项目试用：否
+- 是否已安装：否
+- 授权：MIT License（`LICENSE` 文件，Copyright (c) 2026 aaron）。`package.json` 的 `license` 为 MIT。以各站点条款为准。
+- 依赖与权限（仅文档所述，本仓库不安装、不执行）：
+  1. 沿用仓库文档所述的 Node.js 运行环境与浏览器调试端口 / MCP 本地进程接入方式，需注入运行中网页画布会话。
+  2. README 写先 `npm install && npm run build`，再以 `node /abs/path/to/copse2/src/cli.js mcp` 作为 MCP Server。`docs/MCP.md` 写登录后的游戏可由用户用 `--remote-debugging-port=9222` 启动 Chrome，再 `connect({attach:true, browserURL:"http://127.0.0.1:9222", match:"<part of the url>"})`；其他情况 `connect({url})` 会启动 Chrome。
+  3. `package.json` 没有 `engines` 字段。`peerDependencies.puppeteer-core` 为 `>=22`，且标为 optional。
+  4. 不要写成已在本用户环境执行。不要运行 `npm install`、`npm run build`、MCP 接入或附着 Chrome。
+
+### 本条来源链接
+
+- Commit 8b05bcb：<https://github.com/aaronhg/copse2/commit/8b05bcb>（2026-12-25 打开为 HTTP 200；完整 SHA `8b05bcb07922b4181280e7205c192d0e535cae82`）
+- Commit 29f8c2e：<https://github.com/aaronhg/copse2/commit/29f8c2e>（2026-12-25 打开为 HTTP 200；完整 SHA `29f8c2ee09d95dead103c7c6b6f84d951ddb87c6`）
+- LICENSE：<https://github.com/aaronhg/copse2/blob/29f8c2e/LICENSE>（2026-12-25 打开为 HTTP 200，MIT License）
+- README（commit 29f8c2e）：<https://github.com/aaronhg/copse2/blob/29f8c2e/README.md>（2026-12-25 打开为 HTTP 200；写 Cocos Creator 3.x 或 PixiJS 8）
+- docs/MCP.md（commit 29f8c2e）：<https://github.com/aaronhg/copse2/blob/29f8c2e/docs/MCP.md>（2026-12-25 打开为 HTTP 200）
+- docs/SELECTORS.md（commit 29f8c2e）：<https://github.com/aaronhg/copse2/blob/29f8c2e/docs/SELECTORS.md>（2026-12-25 打开为 HTTP 200；写 `bad-selector`）
+- docs/ENGINES.md（commit 29f8c2e）：<https://github.com/aaronhg/copse2/blob/29f8c2e/docs/ENGINES.md>（2026-12-25 打开为 HTTP 200；写 Pixi 8 only）
+- package.json（commit 29f8c2e）：<https://github.com/aaronhg/copse2/blob/29f8c2e/package.json>（2026-12-25 经仓库文件读取；`version` 0.1.0，`license` MIT）
+- Releases API（api.github.com）：<https://api.github.com/repos/aaronhg/copse2/releases>（2026-12-25 经 GitHub 接口读取；空数组）
+- Tags API（api.github.com）：<https://api.github.com/repos/aaronhg/copse2/tags>（2026-12-25 经 GitHub 接口读取；空数组）
+
+### sfx-skill v0.5.2（含 v0.5.1）
+
+- 资源：sfx-skill v0.5.2（仓库 `owoevan-dev/sfx-skill`，含 2026-12-18 的 v0.5.1）
+- 类型：跨引擎游戏音效与角色无词语音合成 Agent Skill（支持 Codex 等，非基础查阅文档）
+- 评估：文档核对
+- 采用结论：值得作为音效与角色语音管线的稳定性更新记录。未合并 PR #17 已记录 `v0.5.0`（2026-12-11）；本条记录 7 天窗口内的 `v0.5.2`（2026-12-20）实质修复，同一条覆盖 `v0.5.1`，不另开条目。本条不改写未合并 PR #17 中的 v0.5.0 记录。针对 `v0.5.0` 引入的角色无词语音（Voices）在低沉/大型声线音节衔接处爆音（crackle）的问题：Release v0.5.1 写已处理音节衔接爆音，Release v0.5.2 写 “0.5.1 was meant to remove that crackle and did not”。v0.5.2 改为稳态气息、去除独立辅音高频噪声、清辅音以静音间隔过渡。CHANGELOG `## 0.5.2` 还写：一层包络若在声源发声前关闭，或只留下低于 -150 dB 的残留，该层现为静音；此前电平步骤会把残留抬到上限。升级后需重新渲染语音，并同步更新时间轴与 Web 播放器代码。导入音库切勿裁掉开头静音，以免打乱清辅音节奏。不提供玩法建议。未在本用户项目试用。
+- 发布/更新日：2026-12-20。GitHub Release `sfx-skill 0.5.2` 的 `published_at` 为 2026-12-20T10:36:08Z，`prerelease` 为 false，`draft` 为 false，`target_commitish` 为 `c28bc08c4242a95b73c959f5f8fca47b953f7ab7`，`assets` 长度为 0。v0.5.1 的 `published_at` 为 2026-12-18T14:10:35Z，`target_commitish` 为 `a602f227119e70c8cd118ab727a9a0238b8547fe`。2026-12-25 的 Releases API 最新仍为 `v0.5.2`。
+- 来源链接：见下方本条来源链接。下列链接均在 2026-12-25 打开为 HTTP 200。源码与文档链接指向 tag `v0.5.2`。
+- 核实日（Asia/Shanghai）：2026-12-25
+- 引擎版本与平台：跨引擎通用。输出音频文件与时间轴数据。README 导出句列出 Godot、Unity、Unreal、Roblox 和网页。已打开的 README、CHANGELOG 与 LICENSE 没有点名 Cocos Creator，也没有点名微信、TapTap 等小游戏目标。Release Notes 明确给出 Codex 更新命令 `npx skills add owoevan-dev/sfx-skill`。README Install 节另写 Codex 为 `codex plugin marketplace add owoevan-dev/sfx-skill` 再 `codex plugin add sfx-skill@sfx-skill`。两处原文都记下。目标引擎版本与平台仍为待确认。各小游戏平台、TapTap 应用分发、TapTap 小游戏不是同一件事。
+- 是否已在项目试用：否
+- 是否已安装：否
+- 授权：MIT License（`LICENSE` 文件，Copyright (c) 2026 sfx-skill contributors）。以各站点条款为准。
+- 依赖与权限（仅文档所述，本仓库不安装、不执行）：
+  1. 沿用 `sfx-skill` 既有 Python / 可选 Surge XT 渲染依赖。README 写需要 Python 3.10 或更新版本，以及 NumPy。可选 music-skill 安装会带入 Surge XT；各 skill 可单独工作。
+  2. 录音包仍停留在 `0.1.3` Release，无需重新下载录音包。
+  3. Codex 更新需执行 `npx skills add owoevan-dev/sfx-skill`。本仓库不执行。
+  4. 不要写成已在本用户环境执行。不要安装该 skill，不要渲染音频，不要下载录音包。
+
+### 本条来源链接
+
+- Release v0.5.2：<https://github.com/owoevan-dev/sfx-skill/releases/tag/v0.5.2>（2026-12-25 打开为 HTTP 200；`published_at` 2026-12-20T10:36:08Z）
+- Release v0.5.1：<https://github.com/owoevan-dev/sfx-skill/releases/tag/v0.5.1>（2026-12-25 打开为 HTTP 200；`published_at` 2026-12-18T14:10:35Z。本条不另开该版本条目）
+- CHANGELOG.md（v0.5.2）：<https://github.com/owoevan-dev/sfx-skill/blob/v0.5.2/CHANGELOG.md>（2026-12-25 打开为 HTTP 200）
+- LICENSE（v0.5.2）：<https://github.com/owoevan-dev/sfx-skill/blob/v0.5.2/LICENSE>（2026-12-25 打开为 HTTP 200，MIT License）
+- README（tag v0.5.2）：<https://github.com/owoevan-dev/sfx-skill/blob/v0.5.2/README.md>（2026-12-25 打开为 HTTP 200；写 Python 3.10+、Codex 安装命令与导出目标）
+- Releases API（api.github.com）：<https://api.github.com/repos/owoevan-dev/sfx-skill/releases?per_page=5>（2026-12-25 打开为 HTTP 200；最新为 `v0.5.2`，其下为 `v0.5.1`、`v0.5.0`）

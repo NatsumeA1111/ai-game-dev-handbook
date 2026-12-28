@@ -242,3 +242,83 @@
 - create-game-assets（tag v2.0.0）：<https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/v2.0.0/skills/disciplines/create-game-assets/SKILL.md>（2026-11-18 打开为 HTTP 200）
 - game-feel（tag v2.0.0）：<https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/v2.0.0/skills/disciplines/game-feel/SKILL.md>（2026-11-18 打开为 HTTP 200）
 - audio-design（tag v2.0.0）：<https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/v2.0.0/skills/disciplines/audio-design/SKILL.md>（2026-11-18 打开为 HTTP 200）
+
+## 2026-12-28 新增
+
+本轮 3 条。都不是基础查阅资源，不进入基础查阅资源表。评估均为文档核对。未在项目试用，未安装。以下依赖与权限只记录文档所述，本仓库不安装、不执行第三方代码。
+
+### 1. pixelcore v0.4.0
+
+- 资源：pixelcore v0.4.0（`xikhar/pixelcore`）
+- 类型：Agent Skill（通用 2D 像素美术 / 特效 / 角色动画与画风一致性生成及自检，非基础查阅资源）
+- 评估：文档核对
+- 采用结论：候选参考（未试用）。v0.4.0（GitHub Release 发布于 2026-12-27T01:39:50Z）大幅补齐引擎内置机制与一致性控制：
+  1. 新增统一机制接口（`createThreads`、`createLobes`、`createMedium`、`createMarks`、`createMembers`、`createBody`）及烟火天气/风场、水体与可交互物质（`createMatter`）、可破坏墙体（`createFracture`）、无缝循环（`createStitch`）和 8–160 px 多视角角色/群体动画。
+  2. 新增色板与光照一致性控制：`light: { ramp: true }` 约束光照始终落在材质自身色阶内，配套 `tone.mjs fit` 按场景光照生成色板，以及无浏览器 CLI 预览 `preview.mjs main.js --at 0,1.5,3 --out shots/now.png`，便于 Codex 迭代出图并复核画风。
+  3. 扩展至俯视角与平台跳游戏原型支持，并提供 `proveGrid` 关卡可通性校验。跨引擎复用时需通过导出的 PNG/GIF/MP4 或参考图接入目标工程，不直接等同于 Cocos 运行时插件。
+- 发布/更新日期：v0.4.0 发布于 2026-12-27（2026-12-27T01:39:50Z）
+- 核实日（Asia/Shanghai）：2026-12-28
+- 适用阶段：美术与画风定调、角色与特效原型、素材一致性自检
+- 引擎版本与平台：WebGL2 独立引擎 + Agent Skill，输出 PNG/MP4/GIF/单页 HTML；可跨引擎作为美术与特效素材/原型管线参考，与 Cocos Creator 具体版本及目标平台解耦。目标 Cocos Creator 版本与分发平台仍待确认。
+- 是否已在项目试用：否
+- 是否已安装：否
+- 授权：MIT License（tag `v0.4.0` 的 `LICENSE`，Copyright (c) 2026 Shikhar）。以各站点条款为准。
+- 依赖与权限（仅文档所述，本仓库不安装、不执行）：
+  1. 支持通过 `npx skills add xikhar/pixelcore`（或手动复制 `skills/pixelcore/` 到 `.agents/skills/pixelcore/` 等技能目录）安装；需 Node.js 环境以运行内置 CLI（如 `preview.mjs`、`tone.mjs`、`round.mjs`）。
+  2. 无浏览器预览与媒体导出（MP4/GIF/PNG）依赖本机对应运行环境，具体升级与已知限制见 `CHANGELOG.md`。
+- 本条来源链接：
+  - 仓库首页：<https://github.com/xikhar/pixelcore>（2026-12-28 打开为 HTTP 200）
+  - Release v0.4.0：<https://github.com/xikhar/pixelcore/releases/tag/v0.4.0>（2026-12-28 打开为 HTTP 200）
+  - CHANGELOG（v0.4.0）：<https://github.com/xikhar/pixelcore/blob/v0.4.0/CHANGELOG.md>（2026-12-28 打开为 HTTP 200）
+  - README（v0.4.0）：<https://github.com/xikhar/pixelcore/blob/v0.4.0/README.md>（2026-12-28 打开为 HTTP 200）
+  - LICENSE（v0.4.0）：<https://github.com/xikhar/pixelcore/blob/v0.4.0/LICENSE>（2026-12-28 打开为 HTTP 200）
+
+### 2. music-skill v0.19.0（含 v0.18.0）
+
+- 资源：music-skill v0.19.0（含 v0.18.0，`owoevan-dev/music-skill`）
+- 类型：Agent Skill（通用游戏配乐编曲/混音/母带工作流，非基础查阅资源）
+- 评估：文档核对
+- 采用结论：候选参考（未试用）。作为按乐谱编曲并产出可编辑工程、MIDI、分轨（stems）与 WAV 的音频管线，近两日连续发布两个实质版本：
+  1. v0.18.0（2026-12-25T21:09:14Z）：新增公有领域 16 力度采样钢琴 Salamander Grand Piano（文档说明按原声明成曲无需署名，下载约 483 MB / 安装约 1.2 GB，`--tier lite` 为 127 MB）；新增 `"engine": "clips"` 音轨类型，可把开发者自己的实录音频或音效按小节/拍点或秒数编入曲目（支持增益、淡入淡出、裁剪、循环并随工程打包）；并增强插件扩展与缺插件时的工程降级打开能力。
+  2. v0.19.0（2026-12-26T17:23:29Z）：支持用自然语言直接指定编曲投入档位（如“quickly/粗糙初稿”约 5–10 分钟单轮渲染、默认约 10–30 分钟 1–2 轮修订、“polish it/指定轮数”多轮打磨），并支持在 Codex（写入 `~/.codex/AGENTS.md`）与 Claude Code 中设为默认档位，明确给出 Codex 升级命令 `codex plugin marketplace upgrade music-skill` 与 `codex plugin add music-skill@music-skill`。
+- 发布/更新日期：v0.18.0 发布于 2026-12-25（2026-12-25T21:09:14Z）；v0.19.0 发布于 2026-12-26（2026-12-26T17:23:29Z）
+- 核实日（Asia/Shanghai）：2026-12-28
+- 适用阶段：配乐与环境音/音效融合制作、音频原型快速出稿与精修
+- 引擎版本与平台：跨引擎音频生产管线（输出 WAV/MIDI/分轨/MP3），仅限器乐（不含人声/作词）；与 Cocos Creator 具体版本及目标平台解耦。目标 Cocos Creator 版本与分发平台仍待确认。
+- 是否已在项目试用：否
+- 是否已安装：否
+- 授权：MIT License（tag `v0.19.0` 的 `LICENSE`，Copyright (c) 2026 music-skill contributors）；内置及可选音色库（如 Salamander Grand Piano 等）授权以各组件及原站点条款为准。
+- 依赖与权限（仅文档所述，本仓库不安装、不执行）：
+  1. Python 3.10+；通过 Agent Skill / Codex 插件市场安装升级（`codex plugin marketplace upgrade music-skill` 后 `codex plugin add music-skill@music-skill`）。
+  2. 设置默认编曲档位时，Agent 会向 `~/.codex/AGENTS.md`（Codex）或 `~/.claude/CLAUDE.md`（Claude Code）追加配置行；安装可选音色库需额外磁盘空间与下载权限。
+- 本条来源链接：
+  - 仓库首页：<https://github.com/owoevan-dev/music-skill>（2026-12-28 打开为 HTTP 200）
+  - Release v0.19.0：<https://github.com/owoevan-dev/music-skill/releases/tag/v0.19.0>（2026-12-28 打开为 HTTP 200）
+  - Release v0.18.0：<https://github.com/owoevan-dev/music-skill/releases/tag/v0.18.0>（2026-12-28 打开为 HTTP 200）
+  - CHANGELOG（v0.19.0）：<https://github.com/owoevan-dev/music-skill/blob/v0.19.0/CHANGELOG.md>（2026-12-28 打开为 HTTP 200）
+  - LICENSE（v0.19.0）：<https://github.com/owoevan-dev/music-skill/blob/v0.19.0/LICENSE>（2026-12-28 打开为 HTTP 200）
+
+### 3. copse2 运行时测试驱动（commit 65cc1a9，含契约 v2→v3 破坏性更新 720ebde）
+
+- 资源：copse2（`aaronhg/copse2`，commit `65cc1a9`，含 `720ebde`）
+- 类型：开源工具 / MCP Server（面向运行中 Cocos / PixiJS Canvas 游戏的自动化试玩与 CI 回归测试驱动，非基础查阅资源）
+- 评估：文档核对
+- 采用结论：候选参考（未试用）。继 2026-12-25 核对的 `29f8c2e` 后，12-26 落地了契约版本 2→3 的破坏性可靠性升级与修复，直接针对 AI 自动化试玩中的“假绿”与挂死问题：
+  1. `720ebde`（2026-12-26T03:06:24Z）：在 `run_script` 与 `copse2 run` 中，把 sleep/截图等非 eval 期间产生的延迟运行时报错计入当前步骤失败；当进入游戏的 recipe 超时/损坏或页面无引擎时直接以 `not-entered` 判败（脚本间重载失败记为 `reload-failed` 并继续套件）；`copse2 mcp <url>` 改为等待目标游戏打开而非直接报错 `no open game`；Ctrl-C/SIGTERM/SIGHUP 统一关闭已打开或正在打开的浏览器标签页；MCP 缺少必填参数时明确返回 `bad-arg`；同时移除了 Cocos 侧未使用的 `anchors()` 与部分旧采样器/profile 字段（契约 v2→v3）。
+  2. `65cc1a9`（2026-12-26T03:29:35Z）：在无 `UIOpacity` 的 Cocos Creator 2.x 场景下恢复 `snapshot({motion})` 与录制器对 `node.opacity` 的回退读取，并修复 Ubuntu 26.04 下超时检查无法彻底终止子进程的问题。
+- 发布/更新日期：2026-12-26（`720ebde` 提交于 2026-12-26T03:06:24Z，`65cc1a9` 提交于 2026-12-26T03:29:35Z）
+- 核实日（Asia/Shanghai）：2026-12-28
+- 适用阶段：开发自测、Web 预览自动化试玩、CI 回归验证
+- 引擎版本与平台：README 标明面向运行中的 Cocos Creator 3.x 或 PixiJS 8 Canvas 游戏，提交记录另明确兼顾无 `UIOpacity` 的 Creator 2.x 遗留属性回退；运行于浏览器/Canvas（CDP/Puppeteer），不直接等同于微信/TapTap 等小游戏原生宿主环境。目标 Cocos Creator 版本与分发平台仍待确认。
+- 是否已在项目试用：否
+- 是否已安装：否
+- 授权：MIT License（commit `65cc1a9` 的 `LICENSE`，Copyright (c) 2026 aaron）。以各站点条款为准。
+- 依赖与权限（仅文档所述，本仓库不安装、不执行）：
+  1. Node.js 20+（`@types/node ^20.0.0`）、`npm install && npm run build`（使用 `esbuild` 构建注入脚本），可选 peer 依赖 `puppeteer-core >=22` 与本机 Chrome/Chromium（通过 CDP 驱动页面与真实浏览器输入）。
+  2. 可作为本地 MCP Server 接入（`node /abs/path/to/copse2/src/cli.js mcp`），向目标游戏页面注入运行时探针（`window.__copse`）。
+- 本条来源链接：
+  - 仓库首页：<https://github.com/aaronhg/copse2>（2026-12-28 打开为 HTTP 200）
+  - Commit 65cc1a9：<https://github.com/aaronhg/copse2/commit/65cc1a9b7e7d9a45dc72a072ee4ec17b03672d2a>（2026-12-28 打开为 HTTP 200）
+  - Commit 720ebde：<https://github.com/aaronhg/copse2/commit/720ebde04866a5c3f83962824131c92ff617eedb>（2026-12-28 打开为 HTTP 200）
+  - README（65cc1a9）：<https://github.com/aaronhg/copse2/blob/65cc1a9b7e7d9a45dc72a072ee4ec17b03672d2a/README.md>（2026-12-28 打开为 HTTP 200）
+  - LICENSE（65cc1a9）：<https://github.com/aaronhg/copse2/blob/65cc1a9b7e7d9a45dc72a072ee4ec17b03672d2a/LICENSE>（2026-12-28 打开为 HTTP 200）

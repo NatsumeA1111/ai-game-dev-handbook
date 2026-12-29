@@ -242,3 +242,84 @@
 - create-game-assets（tag v2.0.0）：<https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/v2.0.0/skills/disciplines/create-game-assets/SKILL.md>（2026-11-18 打开为 HTTP 200）
 - game-feel（tag v2.0.0）：<https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/v2.0.0/skills/disciplines/game-feel/SKILL.md>（2026-11-18 打开为 HTTP 200）
 - audio-design（tag v2.0.0）：<https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/v2.0.0/skills/disciplines/audio-design/SKILL.md>（2026-11-18 打开为 HTTP 200）
+
+## 2026-12-29 新增
+
+本轮 3 条。都不是基础查阅资源，不进入基础查阅资源表。评估均为文档核对。未在项目试用，未安装。以下依赖与权限只记录文档所述，本仓库不安装、不执行第三方代码。
+
+### 1. TapTap CLI v2026.12.25（含 v2026.12.21 / v2026.12.23 / v2026.12.24 增量）
+
+- 资源：TapTap CLI（`@taptap/cli`，`v2026.12.25`，含 `v2026.12.21`、`v2026.12.23`、`v2026.12.24` 更新）
+- 类型：官方平台 CLI / 发布与提审工作流工具（非基础查阅资源）
+- 评估：文档核对
+- 采用结论：候选参考（未试用）。继 2026-12-22 核对的 `v2026.12.20` 后，官方连续发布 4 个版本，直接补强 TapTap 小游戏/H5 提审与带包发布前校验，并含一项脚本兼容性变更：
+  1. `v2026.12.25`（2026-12-25）：询问能否提审时检查当前版本，仅在明确要求核对小游戏三端配置或可玩性时才额外检查 Android、iOS 和 PC；三端检查识别已生效的隐私声明（含「不处理个人信息」），可选备案未办理时仍显示状态但不再列为阻塞项。
+  2. `v2026.12.24`（2026-12-24）：带包发布前可查看缺少哪些素材、是否需要选择小游戏广告，以及哪些资质已保存但仍需单独提审；设好主包后提示哪些平台可从「敬请期待」改为游玩或下载（仅绑包时不改分发设置）；H5 绑包后若缺实机录屏等素材，补齐后可沿用原包继续提审。
+  3. `v2026.12.23`（2026-12-23）：生成式 AI 接入询问收敛为一次；小游戏独立隐私声明可直接提审，游戏同时有客户端与小游戏包体时可分别查看审核与生效状态。**脚本兼容性变更**：`qualification save-mini-app-privacy` 现仅保存草稿，送审需在确认声明后显式调用 `qualification submit-privacy-review`。
+  4. `v2026.12.21`（2026-12-21）：上传签到与新版本活动素材仅需对应活动权限，无需游戏资料编辑权限；扫描 TapTap 制造游戏时可指定地图版本号。
+- 发布/更新日期：`v2026.12.21`（2026-12-21）、`v2026.12.23`（2026-12-23）、`v2026.12.24`（2026-12-24）、`v2026.12.25`（2026-12-25）
+- 核实日（Asia/Shanghai）：2026-12-29
+- 适用阶段：发布前资质与素材自检、TapTap 客户端/H5/小游戏带包提审与上架运营
+- 引擎版本与平台：面向 TapTap 开发者平台的发布与资质流程（涵盖应用分发、H5、TapTap 制造与小游戏等不同形态，与 Cocos Creator 引擎版本解耦）。目标 Cocos Creator 版本及 TapTap 应用分发 / TapTap 小游戏 / 各小程序平台仍待确认。
+- 是否已在项目试用：否
+- 是否已安装：否
+- 授权：TapTap 官方专有 CLI 工具，以 TapTap 开发者平台与各站点条款为准。
+- 依赖与权限（仅文档所述，本仓库不安装、不执行）：
+  1. npm 分发版要求 Node.js v16+，官方文档安装命令为 `npm i -g @taptap/cli --registry=https://registry.npmjs.org/`。
+  2. 执行提审、资料编辑、资质保存/送审与活动素材上传需对应 TapTap 开发者账号登录态及模块级权限（`v2026.12.21` 起活动素材上传不再要求游戏资料编辑权限）。
+- 本条来源链接：
+  - 官方文档：<https://developer.taptap.cn/v3/cli/>（2026-12-29 打开为 HTTP 200）
+  - 官方中文更新日志：<https://developer.taptap.cn/v3/cli/changelog/>（2026-12-29 打开为 HTTP 200）
+  - 官方英文更新日志：<https://developer.taptap.cn/v3/cli/en/changelog/>（2026-12-29 打开为 HTTP 200）
+
+### 2. sfx-skill v0.5.3（真实录音优先、按需拉取与角色声线一致性检查）
+
+- 资源：sfx-skill（`owoevan-dev/sfx-skill`，`v0.5.3`）
+- 类型：跨引擎 Agent Skill / 游戏音效制作管线（支持 Codex 与 Claude Code，非基础查阅资源）
+- 评估：文档核对
+- 采用结论：候选参考（未试用）。继 2026-12-25 核对的 `v0.5.2` 后，`v0.5.3` 重点解决“真实世界音效纯合成失真、全量采样包体积过大、同角色多声线割裂”三个实际痛点：
+  1. 真实录音优先（Recordings first）：人声、动物、脚步、开关门、金属、水、天气与引擎等现实声音改为优先基于真实录音剪辑、塑形与分层；UI 提示音、芯片音、魔法、能量武器与无词角色语音仍走合成，且无词角色语音新增升降调起伏。开始拉取前对整套音效只询问一次；拒绝则退回合成并注明清单。
+  2. 按需拉取（On-demand fetch）：内置 6,718 条录音元数据索引，`samples --find` / `--labels` 无需预先下载 2.9 GB 全量包即可检索；`samples --fetch PACK/FILE` 与 `--fetch-project PROJECT` 仅按需下载缺失文件（多在 1 MB 内），逐文件做 SHA-256 校验、支持断点续传与并发去重；缺失素材时 `render` / `doctor` 会一次列出数量、体积和拉取命令。
+  3. 角色声线与循环质检（One character, one voice & Loops）：检索角色喊叫时优先聚合同人/同动物多次录音，渲染报告会提示角色声线混用、单音效叠加双声线、空层或包络过低等问题；并针对录音循环给出首尾拼接时长与淡入淡出建议。
+- 发布/更新日期：2026-12-28（`v0.5.3` 发布于 2026-12-28T10:11:12Z）
+- 核实日（Asia/Shanghai）：2026-12-29
+- 适用阶段：游戏音效成套制作、拟音/真实录音再加工、试听迭代与音频一致性验收
+- 引擎版本与平台：跨引擎音频生产管线（输出通用音频文件与本地试听页），支持 Codex（`npx skills add owoevan-dev/sfx-skill`）与 Claude Code；与 Cocos Creator 具体版本及目标平台解耦。目标 Cocos Creator 版本与分发平台仍待确认。
+- 是否已在项目试用：否
+- 是否已安装：否
+- 授权：MIT License（tag `v0.5.3` 的 `LICENSE`，Copyright (c) 2026 sfx-skill contributors）；所拉取的外部录音素材授权以各录音来源与项目说明条款为准。
+- 依赖与权限（仅文档所述，本仓库不安装、不执行）：
+  1. 通过 `npx skills add owoevan-dev/sfx-skill`（Codex 等 Agent）或 Claude Code 插件市场安装。
+  2. 按需拉取录音需联网访问该仓库 Release 资产及本地磁盘写入权限（单文件通常 <1 MB，全量 FSD50K 精选包约 2.9 GB）。
+- 本条来源链接：
+  - 仓库首页：<https://github.com/owoevan-dev/sfx-skill>（2026-12-29 打开为 HTTP 200）
+  - Release v0.5.3：<https://github.com/owoevan-dev/sfx-skill/releases/tag/v0.5.3>（2026-12-29 打开为 HTTP 200）
+  - CHANGELOG（v0.5.3）：<https://github.com/owoevan-dev/sfx-skill/blob/v0.5.3/CHANGELOG.md>（2026-12-29 打开为 HTTP 200）
+  - LICENSE（v0.5.3）：<https://github.com/owoevan-dev/sfx-skill/blob/v0.5.3/LICENSE>（2026-12-29 打开为 HTTP 200）
+
+### 3. GameDev Craft（commit 9902ae2：时序容错测试、无障碍可读性、游玩中加载与无人值守协作）
+
+- 资源：GameDev Craft（`ndragun92/gamedev-craft`，commit `9902ae20f9b7e4fd9680a1e79219818158b66f2e`）
+- 类型：跨引擎 Agent Skills 套件（20 个独立 Markdown skill，面向 Codex 与 Claude Code，非基础查阅资源）
+- 评估：文档核对
+- 采用结论：候选参考（未试用）。继 2026-12-24 核对的 `7a85bc1` 后，`9902ae2` 将来自真实项目的 10 条跨引擎经验同步进 10 个既有 skill（音频、操控、导演编排、帧率节奏、关卡、加载、引导、试玩测试、发布、视觉可读性），直接补齐手感/视觉/音频/测试/发布 SOP 缺口：
+  1. 试玩与关卡（`playtesting` / `level-design`）：用不精确输入测试路线时序容错，引入带明确能力边界的“模拟新手”试玩，并核查门控与镜头构图。
+  2. 引导与操控（`onboarding` / `controls`）：明确当前目标、清晰操作提示、撤销机制与单次按键确认（press once）。
+  3. 视觉可读性与音频（`visual-readability` / `audio`）：补齐无障碍选项、对比度、元素重叠检查、字幕、分层音乐以及横版视角下的声音距离衰减。
+  4. 加载与帧率节奏（`loading` / `frame-pacing`）：在游玩过程中预加载下一区域、区分可延后加载项，并统一多次运行的性能对比口径。
+  5. 导演与发布（`director` / `shipping`）：重要美术资产采用双制作者/复核机制（two makers for important art），补充无人值守 Agent 作业边界与上线素材清单。
+- 发布/更新日期：2026-12-27（commit `9902ae2` 提交于 2026-12-27T14:25:53Z）
+- 核实日（Asia/Shanghai）：2026-12-29
+- 适用阶段：跨引擎游戏设计评审、手感与可读性自查、试玩验收、性能/加载治理与上线前检查
+- 引擎版本与平台：纯 Markdown 方法论与审计 skill 套件，面向 Codex 与 Claude Code，不绑定具体游戏引擎；可用于辅助 Cocos 项目复盘与审计，但未针对 Cocos 编辑器 API 或小程序宿主做专门适配。目标 Cocos Creator 版本与分发平台仍待确认。
+- 是否已在项目试用：否
+- 是否已安装：否
+- 授权：MIT License（commit `9902ae2` 的 `LICENSE`，Copyright (c) 2026 Nemanja Dragun）。以各站点条款为准。
+- 依赖与权限（仅文档所述，本仓库不安装、不执行）：
+  1. 20 个独立 Markdown 文件，无额外运行时或第三方 API 依赖；可按仓库 README 指引复制到 Codex/Claude Code 的 skills 目录使用。
+  2. 仓库自带校验测试位于 `tests/test_collection.py`（仅用于校验 skill 集合本身，本仓库不执行）。
+- 本条来源链接：
+  - 仓库首页：<https://github.com/ndragun92/gamedev-craft>（2026-12-29 打开为 HTTP 200）
+  - Commit 9902ae2：<https://github.com/ndragun92/gamedev-craft/commit/9902ae20f9b7e4fd9680a1e79219818158b66f2e>（2026-12-29 打开为 HTTP 200）
+  - README（9902ae2）：<https://github.com/ndragun92/gamedev-craft/blob/9902ae20f9b7e4fd9680a1e79219818158b66f2e/README.md>（2026-12-29 打开为 HTTP 200）
+  - LICENSE（9902ae2）：<https://github.com/ndragun92/gamedev-craft/blob/9902ae20f9b7e4fd9680a1e79219818158b66f2e/LICENSE>（2026-12-29 打开为 HTTP 200）

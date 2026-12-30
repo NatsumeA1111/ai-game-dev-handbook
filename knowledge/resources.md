@@ -242,3 +242,90 @@
 - create-game-assets（tag v2.0.0）：<https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/v2.0.0/skills/disciplines/create-game-assets/SKILL.md>（2026-11-18 打开为 HTTP 200）
 - game-feel（tag v2.0.0）：<https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/v2.0.0/skills/disciplines/game-feel/SKILL.md>（2026-11-18 打开为 HTTP 200）
 - audio-design（tag v2.0.0）：<https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/v2.0.0/skills/disciplines/audio-design/SKILL.md>（2026-11-18 打开为 HTTP 200）
+
+## 2026-12-30 新增
+
+本轮 3 条。都不是基础查阅资源，不进入基础查阅资源表。评估均为文档核对。未在项目试用，未安装。以下依赖与权限只记录文档所述，本仓库不安装、不执行第三方代码，也不运行这些候选项目的脚本。
+
+### 1. TapTap CLI v2026.12.27（含 v2026.12.26）
+
+- 资源：TapTap CLI（官方 npm 包 `@taptap/cli`，`v2026.12.27`，含 `v2026.12.26`）
+- 类型：TapTap 官方命令行工具 / 随版本提供的 AI Agent Skills，不是基础查阅文档，也不是 Cocos 引擎工具
+- 评估：文档核对
+- 采用结论：候选参考（未试用）。承接未合并 PR #28 已记录的 `v2026.12.25`，本条不改写那条旧记录。npm `dist-tags.latest` 为 `2026.12.27`。本轮只记录已打开的官方文档、npm 元数据和 `2026.12.27` 包内文本，不安装、不登录、不执行该 CLI。
+  1. `v2026.12.26`：新增 `taptap-game-content-review` Skill。讨论面向 TapTap 发行的游戏题材、玩法、关卡或奖励时，提示潜在审核风险；小游戏追加专项检查。优先根据描述判断，信息不足且经授权才查看相关项目文件，不上传源码。可按游戏查询国内平台招募活动的投稿资格和审核结果；免报名站内问卷可在确认后首次投稿。直传中断时区分文件未传完和上传结果未知。
+  2. `v2026.12.27`：符合条件的国内普通非关卡游戏可独立选择、更换或清除 APK、Windows 包和小游戏；移除 APK 后已选小游戏保留。小游戏可选 Tap 或 H5，两者只能选一个。APK 和 H5 小游戏可通过同一版本一起提审。新增 `taptap-trial`：用 `trial` 制作、校验和本地预览离线 H5 试玩包；符合条件的国内 H5 小游戏可上传试玩包、扫码自测并单独提审，通过后只更新试玩、完整版不变。活动 Skill 可协助厂商报名；投稿期内可修改或撤回待审核或已驳回稿件。
+  3. 包内 `skills/taptap-trial/SKILL.md` 写明：仅限已发布的国内 H5 小游戏，需应用资料更新权限；本地 pack / verify / preview 与上传提审分开；上传、提审、撤回先 `--dry-run`，用户确认后再 `--yes`。`integration.md` 写 ZIP 与解包后均须小于 2,000,000 字节，并区分 `web` 与 `play` 适配。试玩能力不覆盖所有小程序平台，也不是 Cocos 真机能力。
+- 发布/更新日期：npm 发布时间与包内 CHANGELOG 标题日期分开记，不混成同一天。`2026.12.26` 发布于 2026-12-29T03:58:51.682Z，即 2026-12-29 11:58（Asia/Shanghai）；包内 CHANGELOG 标题为 `2026-12-26`。`2026.12.27` 发布于 2026-12-29T19:22:54.639Z，即 2026-12-30 03:22（Asia/Shanghai）；包内 CHANGELOG 标题为 `2026-12-27`。官方中文与英文更新日志按版本号中的日期分别记 `v2026.12.26`（2026-12-26）与 `v2026.12.27`（2026-12-27）。
+- 核实日（Asia/Shanghai）：2026-12-30
+- 适用阶段：发布前题材与审核风险自查、H5 试玩包制作/预览/单独提审、包体选择与提审
+- 引擎版本与平台：这是 TapTap 开发者中心 CLI，不是 Cocos 构建工具。官方文档将 APK、Windows 包、Tap 小游戏与 H5 小游戏当作不同包体路径。各小游戏平台、TapTap 应用分发、TapTap 小游戏不是同一件事。Cocos Creator 版本、TapTap 应用分发 / TapTap 小游戏 / 各小程序平台仍待确认。不默认微信，不假设引擎版本。
+- 是否已在项目试用：否
+- 是否已安装：否
+- 授权：npm 包 `LICENSE` 为 MIT License，Copyright (c) 2026 TapTap。平台使用仍以 TapTap 开发者平台条款为准。
+- 依赖与权限（仅文档所述，本仓库不安装、不登录、不执行）：
+  1. npm 分发版要求 Node.js v16+。官方文档安装命令包括 `npm i -g @taptap/cli`；需全局包写入权限。
+  2. 需 TapTap 开发者账号登录。`taptap-cli auth login` 会在本机保存凭据。本记录不写入登录凭证。
+  3. AI Skills 随 CLI 一起提供，并与当前 CLI 版本严格对应。
+  4. 试玩上传、提审、撤回，以及活动报名、投稿、改稿、撤回，文档要求先预览再确认。试玩上传与提审仅限已发布的国内 H5 小游戏，并需应用资料更新权限。
+- 本条来源链接：
+  - 官方文档：<https://developer.taptap.cn/v3/cli/>（2026-12-30 打开为 HTTP 200）
+  - 官方中文更新日志：<https://developer.taptap.cn/v3/cli/changelog/>（2026-12-30 打开为 HTTP 200）
+  - 官方英文更新日志：<https://developer.taptap.cn/v3/cli/en/changelog/>（2026-12-30 打开为 HTTP 200）
+  - npm 包元数据：<https://registry.npmjs.org/@taptap/cli>（2026-12-30 打开为 HTTP 200；`dist-tags.latest` 为 `2026.12.27`）
+  - npm 包 tarball：<https://registry.npmjs.org/@taptap/cli/-/cli-2026.12.27.tgz>（2026-12-30 打开为 HTTP 200；只解包阅读文本，未执行包内二进制或脚本）
+
+### 2. ai-game-assets（commit 6d89ea4，含 2026-12-26 角色差分一致性）
+
+- 资源：ai-game-assets（`DTXingFeng/ai-game-assets`，commit `6d89ea4b171cc62d0155b7353a87c6bba33de32a`）
+- 类型：开源游戏素材处理与 QA Agent Skills 套件，不是基础查阅文档，也不是 Cocos 插件
+- 评估：文档核对
+- 采用结论：候选参考（未试用）。仓库创建于 2026-12-17T03:26:51Z。默认分支 `main` 当前头提交为 `6d89ea4b171cc62d0155b7353a87c6bba33de32a`，提交时间 2026-12-29T10:20:32Z，说明 “Add secondary motion QA with native Blender sampling and rig regression”。最近 7 天实质更新包括：2026-12-26 `6693808` “feat: add character variant consistency and A/B flicker QA”；`132bbbe` 无损 landmark registration 保留精灵动作；`4744298` 导出 authored cutout layers 并检查 posed joint overlap；`a109094` scene QA；`6d89ea4` secondary motion QA。
+  1. `skills/character-variant-consistency/SKILL.md`：对同一画布、同一姿态的角色 PNG 差分，用事先独立声明的编辑遮罩比较受保护区域的 RGBA / 可见像素，CIEDE2000 色差诊断，alpha-aware pixel-lock，以及 A/B 闪切预览。用于局部编辑后未改区域不应闪烁、变色、错位或改变 alpha。文档写明这是 A/B 闪切一致性，不是眨眼动画本身。
+  2. `skills/ai-spritesheet-stabilizer/SKILL.md`：切片、去背景、脚底锚点抖动稳定、角色比例归一、按标注 landmark 无重采样对齐，导出 PNG atlas、预览 GIF，以及 Godot 4 SpriteFrames 和 Unity/Phaser JSON。文档未写成 Cocos 插件，也未写已适配 Cocos。
+  3. README 列出的目标引擎包括 Godot 4、Unity、Unreal、Spine、Tiled、FMOD、Phaser/PixiJS，未点名 Cocos。跨引擎接入应通过导出的 PNG / 图集，不能声称兼容 Cocos。
+  4. `docs/validation/skill-evidence.md` 写明自测通过不等于生产可用，部分技能只有合成自测；原始短视频来源未确认。作者自测不记为我们实测。
+- 发布/更新日期：2026-12-29（commit `6d89ea4` 提交于 2026-12-29T10:20:32Z）。角色差分一致性提交 `6693808` 为 2026-12-26T16:39:24Z。
+- 核实日（Asia/Shanghai）：2026-12-30
+- 适用阶段：角色差分与序列帧的画风/对齐一致性检查、素材导出前 QA
+- 引擎版本与平台：文档导出目标包括 Godot 4、Unity、Phaser 等，README 未点名 Cocos。Cocos Creator 版本与目标平台（各小游戏平台、TapTap 应用分发、TapTap 小游戏）仍待确认。不默认微信，不假设引擎版本。
+- 是否已在项目试用：否
+- 是否已安装：否
+- 授权：MIT License，Copyright (c) 2026 DTXingFeng。以各站点条款为准。
+- 依赖与权限（仅文档所述，本仓库不安装、不执行）：
+  1. `requirements.txt`：`numpy>=1.24.0`、`scipy>=1.10.0`、`Pillow>=10.0.0`、`trimesh>=4.0.0`、`fast-simplification>=0.1.7`、`networkx>=3.0`。README Quick Start 为 `pip install -r requirements.txt`。
+  2. 可选本地 ComfyUI / 云 API，可选 Blender。本轮不安装。
+- 本条来源链接：
+  - 仓库首页：<https://github.com/DTXingFeng/ai-game-assets>（2026-12-30 打开为 HTTP 200）
+  - Commit 6d89ea4：<https://github.com/DTXingFeng/ai-game-assets/commit/6d89ea4b171cc62d0155b7353a87c6bba33de32a>（2026-12-30 打开为 HTTP 200）
+  - character-variant-consistency SKILL：<https://github.com/DTXingFeng/ai-game-assets/blob/6d89ea4b171cc62d0155b7353a87c6bba33de32a/skills/character-variant-consistency/SKILL.md>（2026-12-30 打开为 HTTP 200）
+  - ai-spritesheet-stabilizer SKILL：<https://github.com/DTXingFeng/ai-game-assets/blob/6d89ea4b171cc62d0155b7353a87c6bba33de32a/skills/ai-spritesheet-stabilizer/SKILL.md>（2026-12-30 打开为 HTTP 200）
+  - LICENSE：<https://github.com/DTXingFeng/ai-game-assets/blob/6d89ea4b171cc62d0155b7353a87c6bba33de32a/LICENSE>（2026-12-30 打开为 HTTP 200）
+  - skill-evidence.md：<https://github.com/DTXingFeng/ai-game-assets/blob/6d89ea4b171cc62d0155b7353a87c6bba33de32a/docs/validation/skill-evidence.md>（2026-12-30 打开为 HTTP 200）
+
+### 3. agentic-gamedev-toolkit（commit d33c581）
+
+- 资源：agentic-gamedev-toolkit（`tchrlton/agentic-gamedev-toolkit`，commit `d33c58172a7d35b5c96ef30f8540064f844e6e87`）
+- 类型：跨引擎 Agent Skills 方法论文档（手感、可读性、试玩取证），不是基础查阅文档，也不是 Cocos 专用工具
+- 评估：文档核对
+- 采用结论：候选参考（未试用）。仓库创建于 2026-12-23T23:27:13Z。默认分支 `main` 头提交为 `d33c58172a7d35b5c96ef30f8540064f844e6e87`，时间 2026-12-29T22:58:09Z，说明 “ci: test the quick start on Node 22, 24 and 26 for every change (#12)”。此前 `323c0bf` 于 2026-12-29T22:36:02Z 增加 game writing skill。README 写该套件用于评估延迟操控、场景不清、帧时间不均等问题；无第三方捆绑、无引擎依赖。不知道问题时从 `playability-audit` 开始。技能目录复制到项目 `.agents/skills` 或 `.claude/skills`，并保留 MIT 声明。README 未点名 Cocos。本条记为跨引擎方法论文档，可用于手感、可读性和试玩取证，但不是 Cocos 专用工具。
+  1. 已打开提交上的 `skills` 目录包括：`action-feedback`、`checkpoint-safety`、`first-session`、`frame-timing`、`game-writing`、`input-feel`、`motion-review`、`playability-audit`、`playtest-study`、`release-rehearsal`、`reward-droughts`、`scene-readability`、`transition-readiness`。
+  2. `input-feel`：记录输入边沿、第一次消费该输入的模拟 tick、第一次显示响应；在受影响设备上检查点按、按住、松开、反向和同时输入，并在两种刷新率重复。区分被丢弃的按键和已被接受但被预期动作掩盖的按键。不要从引擎时间戳推断硬件延迟。
+  3. `playability-audit`：选一段有意图、动作和结果的短路线，记录构建、输入设备和起始存档，先无解说玩一次；标出预期与结果第一次偏离的位置；一次只改一个变量复测；交付按影响和可复现性排序的前三个问题。
+  4. `scene-readability`：在可做决定的第一帧、按游玩缩放，让不熟悉的观看者先指出路线和最紧急威胁；再在最小支持屏幕、运动中、效果干扰和减弱颜色提示下复测。
+- 发布/更新日期：2026-12-29（commit `d33c581` 提交于 2026-12-29T22:58:09Z；`323c0bf` 提交于 2026-12-29T22:36:02Z）
+- 核实日（Asia/Shanghai）：2026-12-30
+- 适用阶段：手感取证、场景可读性检查、试玩问题排序与发布前复测
+- 引擎版本与平台：README 写无引擎依赖，未点名 Cocos。Cocos Creator 版本与目标平台（各小游戏平台、TapTap 应用分发、TapTap 小游戏）仍待确认。不默认微信，不假设引擎版本。
+- 是否已在项目试用：否
+- 是否已安装：否
+- 授权：MIT License，Copyright (c) 2026 tchrlton（`blob/main/LICENSE` 与指定提交上的 LICENSE 一致）。以各站点条款为准。
+- 依赖与权限（仅文档所述，本仓库不安装、不执行）：
+  1. 帧时间分析器读取毫秒帧时长 JSON，要求 Node 22+。原生分析可选 Rust 1.85+。本轮不运行。
+  2. 技能以 Markdown 复制到项目 `.agents/skills` 或 `.claude/skills`，并保留 MIT 声明。
+- 本条来源链接：
+  - 仓库首页：<https://github.com/tchrlton/agentic-gamedev-toolkit>（2026-12-30 打开为 HTTP 200）
+  - Commit d33c581：<https://github.com/tchrlton/agentic-gamedev-toolkit/commit/d33c58172a7d35b5c96ef30f8540064f844e6e87>（2026-12-30 打开为 HTTP 200）
+  - input-feel SKILL：<https://github.com/tchrlton/agentic-gamedev-toolkit/blob/d33c58172a7d35b5c96ef30f8540064f844e6e87/skills/input-feel/SKILL.md>（2026-12-30 打开为 HTTP 200）
+  - playability-audit SKILL：<https://github.com/tchrlton/agentic-gamedev-toolkit/blob/d33c58172a7d35b5c96ef30f8540064f844e6e87/skills/playability-audit/SKILL.md>（2026-12-30 打开为 HTTP 200）
+  - LICENSE（main）：<https://github.com/tchrlton/agentic-gamedev-toolkit/blob/main/LICENSE>（2026-12-30 打开为 HTTP 200）

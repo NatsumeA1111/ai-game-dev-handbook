@@ -242,3 +242,79 @@
 - create-game-assets（tag v2.0.0）：<https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/v2.0.0/skills/disciplines/create-game-assets/SKILL.md>（2026-11-18 打开为 HTTP 200）
 - game-feel（tag v2.0.0）：<https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/v2.0.0/skills/disciplines/game-feel/SKILL.md>（2026-11-18 打开为 HTTP 200）
 - audio-design（tag v2.0.0）：<https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/v2.0.0/skills/disciplines/audio-design/SKILL.md>（2026-11-18 打开为 HTTP 200）
+
+## 2026-12-31 新增
+
+本轮 3 条。都不是基础查阅资源，不进入基础查阅资源表。评估均为文档核对。未在项目试用，未安装。以下依赖与权限只记录文档所述，本仓库不安装、不执行第三方代码，也不运行这些候选项目的脚本。
+
+### 1. TapTap CLI v2026.12.30
+
+- 资源：TapTap CLI（官方 npm 包 `@taptap/cli`，`v2026.12.30`）
+- 类型：TapTap 官方命令行工具 / 随版本提供的 AI Agent Skills，不是基础查阅文档，也不是 Cocos 引擎工具
+- 评估：文档核对
+- 采用结论：候选参考（未试用）。承接未合并 PR #29 已记录的 `v2026.12.27`，本条不改写旧记录。npm `dist-tags.latest` 已更新为 `2026.12.30`。本轮只核对官方中英文更新日志与 npm 元数据，不安装、不登录、不执行该 CLI。实质增量：
+  1. 实机视频录制与预检：新增 `development preview record` 录制本地 H5 游戏（传入预览返回的 `app_url`，调用 Chrome/Chromium 与支持 `libx264` 的 ffmpeg，自动同步手机视口与设备像素比，输出无声 MP4）；上传实机视频与预检（含 dry run）均依赖 ffmpeg，若视频无法解码、长时间大幅留白或持续纯色，CLI 在申请上传凭证前停止操作（宣传片上传不受影响）。
+  2. 小游戏广告提醒：版本支持小游戏广告但开关关闭时，提审前提醒正式版将无法播放广告（仍可保持关闭继续提审）。
+  3. 仅移除 APK 并保留小游戏：国内普通非关卡游戏草稿同时包含 APK 与 Tap/H5 小游戏时，可通过助手执行 `app clear-package-v2` 只移除 APK，并重读草稿核对小游戏版本与已选 Windows 包体保持不变。
+- 发布/更新日期：npm `2026.12.30` 发布于 2026-12-30T13:05:45.587Z，即 2026-12-30 21:05（Asia/Shanghai）；官方中英文更新日志标注 `2026-12-30 v2026.12.30`。
+- 核实日（Asia/Shanghai）：2026-12-31
+- 适用阶段：H5 实机视频录制与上传前预检、小游戏广告配置复核、包体草稿调整与提审
+- 引擎版本与平台：TapTap 开发者中心 CLI，不是 Cocos 构建工具。实机视频录制面向本地 H5 预览；包体管理区分 APK、Windows 包、Tap 小游戏与 H5 小游戏。各小游戏平台、TapTap 应用分发、TapTap 小游戏不是同一件事。Cocos Creator 版本、目标分发形态与具体小程序平台仍待确认，不默认微信，不假设引擎版本。
+- 是否已在项目试用：否
+- 是否已安装：否
+- 授权：MIT License（npm 包声明 MIT；平台使用以 TapTap 开发者平台条款为准）。
+- 依赖与权限（仅文档所述，本仓库不安装、不登录、不执行）：Node.js v16+；需 TapTap 开发者账号登录（本机保存凭据）；本地录制与实机视频预检需本机 Chrome 或 Chromium 以及支持 `libx264` 的 ffmpeg。
+- 本条来源链接：
+  - 官方文档：<https://developer.taptap.cn/v3/cli/>（2026-12-31 HEAD 为 HTTP 200）
+  - 官方中文更新日志：<https://developer.taptap.cn/v3/cli/changelog/>（2026-12-31 打开为 HTTP 200）
+  - 官方英文更新日志：<https://developer.taptap.cn/v3/cli/en/changelog/>（2026-12-31 打开为 HTTP 200）
+  - npm 包元数据：<https://registry.npmjs.org/@taptap/cli>（2026-12-31 打开为 HTTP 200；`dist-tags.latest` 为 `2026.12.30`）
+  - npm 包 tarball：<https://registry.npmjs.org/@taptap/cli/-/cli-2026.12.30.tgz>（2026-12-31 HEAD 为 HTTP 200；未下载执行）
+
+### 2. @alanwalk/cocos-cli v1.1.2（含 v1.1.0 与 v1.1.1）
+
+- 资源：`@alanwalk/cocos-cli`（`alanwalk/cocos-cli`，`v1.1.2`，含同日发布的 `v1.1.0` 与 `v1.1.1`）
+- 类型：开源 Cocos Creator 命令行工具与 Funplay MCP 连接辅助工具，不是基础查阅文档，也不是官方 Cocos 工具
+- 评估：文档核对
+- 采用结论：候选参考（未试用）。承接未合并 PR #6 已记录的 `v1.0.0`，本条不改写旧记录。实质增量解决本地预览与自动采集报错日志的流程缺口：
+  1. `v1.1.0`：`cocos mcp preview` 默认交给常规 Edge 或 Chrome 预览本机项目，不读取其他标签页、不改浏览器配置、不结束浏览器进程；需要自动采集 Console、脚本异常和网络错误时，显式使用 `cocos mcp preview --isolated`，为每个项目与浏览器建立独立持久配置，禁用同步/扩展/首次运行提示（作者注明系统或组织策略仍可能引入账号，不承诺匿名），重复占用安全拒绝。
+  2. `v1.1.1`：修复 Windows 短路径与长路径别名在 Funplay MCP 自动发现测试中的路径等价回归。
+  3. `v1.1.2`：修复 Windows Edge 初始启动进程退出、后续进程接管专用配置时日志采集提前中止的竞态，并在关闭最后一个游戏标签页后最多等待 1.5 秒确认本次已核验调试端口释放（仅在明确连接被拒绝时确认关闭，不接管旧浏览器或终止未知进程）。
+- 发布/更新日期：GitHub Release `v1.1.0` 发布于 2026-12-30T03:59:50Z（11:59 Asia/Shanghai），`v1.1.1` 发布于 2026-12-30T04:04:26Z（12:04 Asia/Shanghai），`v1.1.2` 发布于 2026-12-30T05:17:39Z（13:17 Asia/Shanghai）；npm `1.1.2` 发布于 2026-12-30T05:21:14.023Z（13:21 Asia/Shanghai）。
+- 核实日（Asia/Shanghai）：2026-12-31
+- 适用阶段：本地游戏预览、自动化 Console / 脚本异常 / 网络错误采集、离线资源检查与 Funplay MCP 诊断
+- 引擎版本与平台：仓库文档标注面向 Cocos Creator 3.x，主要验收版本为 Creator 3.8.8；支持 Windows 与 macOS 的 Edge / Chrome 预览。用户项目的 Cocos Creator 版本与目标小游戏/TapTap 平台仍待确认，不假设引擎版本或具体小程序平台。
+- 是否已在项目试用：否
+- 是否已安装：否
+- 授权：MIT License（Copyright (c) 2026 alanwalk）。
+- 依赖与权限（仅文档所述，本仓库不安装、不执行）：Node.js `>=20`；可通过 `npm install -g @alanwalk/cocos-cli` 或 `npx @alanwalk/cocos-cli` 使用；本机需有对应版本 Cocos Creator 及 Edge/Chrome；`--isolated` 会在本机创建项目独立浏览器配置目录并连接本地调试端口；原生构建需 GUI 环境。
+- 本条来源链接：
+  - GitHub 仓库：<https://github.com/alanwalk/cocos-cli>（2026-12-31 核对）
+  - v1.1.2 Release：<https://github.com/alanwalk/cocos-cli/releases/tag/v1.1.2>（2026-12-31 核对）
+  - v1.1.0 Release：<https://github.com/alanwalk/cocos-cli/releases/tag/v1.1.0>（2026-12-31 核对）
+  - npm 包元数据：<https://registry.npmjs.org/@alanwalk/cocos-cli>（2026-12-31 打开为 HTTP 200；`dist-tags.latest` 为 `1.1.2`）
+
+### 3. agentic-gamedev-toolkit（commit 8aab2a3，含 c8388ad）
+
+- 资源：agentic-gamedev-toolkit（`tchrlton/agentic-gamedev-toolkit`，commit `8aab2a34efbc215027f6b9d9567f9326cf03d43d`，含 `c8388ad700ae46111b220544f816f3431c762390`）
+- 类型：开源跨引擎游戏开发 Agent Skills 与零依赖测量脚本，不是基础查阅文档，也不是 Cocos 插件
+- 评估：文档核对
+- 采用结论：候选参考（未试用）。承接未合并 PR #29 已记录的 commit `d33c581`，本条不改写旧记录。最新两次提交补齐「像素素材一致性生产 + 独立美术总监评审 + 脚本化通关 QA 留证」闭环，直接对应画风/美术一致性控制与开发测试流程：
+  1. `c8388ad`（#17）：新增 `skills/sprite-builder/SKILL.md`（先约定题材、动作、朝向、画布、调色板与 3–5 张现有参考图，沿用项目原有网格/调色板/导出管线，支持 Aseprite CLI / Blender 等后端并记录所用后端，配合 `sprite.mjs` / `sprite.mts` 度量）、`skills/sprite-art-director/SKILL.md`（隔离评审：只读 brief、参考图、新 PNG 与度量输出，不读绘制会话；按剪影、缩放与脚底基线等顺序逐项检查并输出排序修改建议）以及 `tools/compare.html`（并排/近邻放大对比页）。
+  2. `8aab2a3`（#18）：新增 `skills/playthrough-qa/SKILL.md`（基于变更影响选择核心路径如首次启动到可操控、改动功能、存档再读档；固定随机种子、一次性配置、存档夹具与在线服务桩，绝不使用真实账号/支付/玩家数据；通过游戏真实输入通道发送键盘/指针/手柄事件，以命名状态检查点替代盲目延时，并将检查点截图附在 PR 中留证）以及 `docs/verification-audit.md` 与 `timing.native.test.mjs`。
+- 发布/更新日期：`c8388ad` 提交于 2026-12-30T21:24:17Z，`8aab2a3` 提交于 2026-12-30T21:25:14Z，即 2026-12-31 05:24–05:25（Asia/Shanghai）。
+- 核实日（Asia/Shanghai）：2026-12-31
+- 适用阶段：像素精灵新增/改稿与画风一致性把关、改动后脚本化通关回归与 PR 视觉留证
+- 引擎版本与平台：文档未点名特定引擎，也未写成 Cocos 专属工具，不覆盖特定小程序 SDK。Cocos Creator 版本、TapTap 分发或小游戏形态及具体小程序平台仍待确认。
+- 是否已在项目试用：否
+- 是否已安装：否
+- 授权：MIT License（Copyright (c) 2026 tchrlton；README 要求复制 skill 目录到项目 `.agents/skills` 或 `.claude/skills` 时保留 MIT 声明）。
+- 依赖与权限（仅文档所述，本仓库不安装、不执行）：本地运行 `timing.mjs` / `sprite.mjs` 需 Node.js 22+；`sprite-builder` 按所选后端依赖本机 Aseprite CLI（默认）或 Blender；`playthrough-qa` 需游戏提供可脚本化输入与截图的本地运行环境。本仓库不安装或执行其脚本。
+- 本条来源链接：
+  - GitHub 仓库（commit 8aab2a3）：<https://github.com/tchrlton/agentic-gamedev-toolkit/tree/8aab2a34efbc215027f6b9d9567f9326cf03d43d>（2026-12-31 核对）
+  - commit c8388ad（sprite-builder / sprite-art-director / compare.html）：<https://github.com/tchrlton/agentic-gamedev-toolkit/commit/c8388ad700ae46111b220544f816f3431c762390>（2026-12-31 核对）
+  - commit 8aab2a3（playthrough-qa）：<https://github.com/tchrlton/agentic-gamedev-toolkit/commit/8aab2a34efbc215027f6b9d9567f9326cf03d43d>（2026-12-31 核对）
+  - `sprite-builder/SKILL.md`：<https://github.com/tchrlton/agentic-gamedev-toolkit/blob/8aab2a34efbc215027f6b9d9567f9326cf03d43d/skills/sprite-builder/SKILL.md>（2026-12-31 核对）
+  - `sprite-art-director/SKILL.md`：<https://github.com/tchrlton/agentic-gamedev-toolkit/blob/8aab2a34efbc215027f6b9d9567f9326cf03d43d/skills/sprite-art-director/SKILL.md>（2026-12-31 核对）
+  - `playthrough-qa/SKILL.md`：<https://github.com/tchrlton/agentic-gamedev-toolkit/blob/8aab2a34efbc215027f6b9d9567f9326cf03d43d/skills/playthrough-qa/SKILL.md>（2026-12-31 核对）
+

@@ -242,3 +242,79 @@
 - create-game-assets（tag v2.0.0）：<https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/v2.0.0/skills/disciplines/create-game-assets/SKILL.md>（2026-11-18 打开为 HTTP 200）
 - game-feel（tag v2.0.0）：<https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/v2.0.0/skills/disciplines/game-feel/SKILL.md>（2026-11-18 打开为 HTTP 200）
 - audio-design（tag v2.0.0）：<https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/v2.0.0/skills/disciplines/audio-design/SKILL.md>（2026-11-18 打开为 HTTP 200）
+
+## 2027-01-01 新增
+
+本轮 3 条。都不是基础查阅资源，不进入基础查阅资源表。评估均为文档核对。未在项目试用，未安装。以下依赖与权限只记录文档所述，本仓库不安装、不执行第三方代码，也不运行这些候选项目的脚本。
+
+### 1. Agent Sprite Forge v1.2.2
+
+- 资源：Agent Sprite Forge（`0x0funky/agent-sprite-forge`，`v1.2.2`）
+- 类型：跨引擎 2D 游戏美术 AI Agent Skill 套件 / Codex 插件，不是基础查阅文档，也不是 Cocos 专用插件
+- 评估：文档核对
+- 采用结论：候选参考（未试用）。本轮仅核对 GitHub 仓库 README、v1.2.2 Release 说明、docs/tools.md 与 LICENSE，未安装、未运行。实质增量与采用理由：
+  1. v1.2.2 新增原生 Codex 插件安装方式（`codex plugin marketplace add 0x0funky/agent-sprite-forge --sparse .agents/plugins --sparse skills` 与 `codex plugin add agent-sprite-forge@agent-sprite-forge`，无需克隆整仓，`--sparse` 跳过展示媒体），并保留手动脚本安装（`python tools/install_skills.py --apply --host codex`）。
+  2. 提供 5 个 skill（`codeart2d`、`generate2dmap`、`generate2dmedia`、`generate2dsprite`、`video2dsprite`），覆盖 2D 角色、多帧动作、8 方向转向、地图与特效生成；流程要求先生成多套候选风格由人选定后再锁定统一画风，支持脚部锚点对齐防滑步与单帧重绘。
+  3. 产出为透明 PNG 序列帧、sprite sheet 与动图等通用格式，可跨引擎复用；文档写明依赖已登录的 Codex / Claude Code / Grok / Antigravity 订阅即可运行，API key 为可选（v1.2.2 新增 `--route gemini` 仅在显式指定时走 Gemini 路线）。
+- 发布/更新日期：v1.2.2 发布于 2026-12-31T19:33:39Z，即 2027-01-01 03:33（Asia/Shanghai）。
+- 核实日（Asia/Shanghai）：2027-01-01
+- 适用阶段：2D 角色/动作/地图/特效美术风格锁定、序列帧与图集产出
+- 引擎版本与平台：通用 2D 图像素材产出，不限定引擎，不是 Cocos 专用工具或构建插件。Cocos Creator 版本、目标分发形态与具体小程序平台仍待确认，不默认微信，不假设引擎版本。
+- 授权：MIT（见仓库 LICENSE）
+- 依赖与权限（文档所述，未实测）：Python 环境及 `numpy>=1.26`、`Pillow>=10.1`、`scipy>=1.11`；已登录的 Codex / Claude Code / Grok / Antigravity CLI 账号（API key 可选）；可选视频/3D 路线另需 `ffmpeg>=5.1` 或 `Blender>=4.2`。
+- 实际解决的问题：在 Codex 工作流中控制 2D 角色/地图画风一致性、减少序列帧脚部滑步与崩坏重绘成本，且降低对额外图像生成 API key 的依赖。
+- 是否已在项目试用：否
+- 是否已安装：否
+- 来源链接：
+  - GitHub 仓库：<https://github.com/0x0funky/agent-sprite-forge>（2027-01-01 核对，HTTP 200）
+  - v1.2.2 Release：<https://github.com/0x0funky/agent-sprite-forge/releases/tag/v1.2.2>（2027-01-01 核对，HTTP 200）
+  - 安装与依赖说明（tag v1.2.2）：<https://github.com/0x0funky/agent-sprite-forge/blob/v1.2.2/docs/tools.md>（2027-01-01 核对，HTTP 200）
+  - LICENSE（tag v1.2.2）：<https://github.com/0x0funky/agent-sprite-forge/blob/v1.2.2/LICENSE>（2027-01-01 核对，HTTP 200）
+
+### 2. Wet Pixels v0.2.0-alpha.1（含 2026-12-31 修复至 commit 68471a9）
+
+- 资源：Wet Pixels（`DeadInternetStudios/wet-pixels`，`v0.2.0-alpha.1` 及主分支截至 `68471a9`）
+- 类型：AI Agent Skill（`$pixel` / `/pixel`）+ Python 像素画与动画编译工具链，不是基础查阅文档，也不是 Cocos 专用插件
+- 评估：文档核对
+- 采用结论：候选参考（未试用）。本轮仅核对 GitHub 仓库 README、v0.2.0-alpha.1 Release、docs/install.md 与 commit `68471a9`，未安装、未运行。实质增量与采用理由：
+  1. 2026-12-30 首次公开并以 `v0.2.0-alpha.1` 确立 MIT 授权，拆分为 4 个独立发布包（含面向 Codex `$pixel` / Claude Code `/pixel` 的 `pixel.zip`，以及面向任意引擎的独立 Python CLI `wet-pixels.zip`）。
+  2. 采用程序化/本地工具驱动像素画绘制、分层动画与 sprite sheet 导出，不依赖图像生成模型，直指像素尺寸混杂、调色板不一致、滑步、动画抖动与描边闪烁等画风一致性问题。
+  3. 2026-12-31 后续提交（含 `456d96b`、`68471a9`）修复 Aseprite 导入帧时长为 0 时回退读取文件头速度，并补齐 `doctor` 环境清单检查。
+- 发布/更新日期：仓库创建于 2026-12-30T17:21:59Z；`v0.2.0-alpha.1` 发布于 2026-12-30T17:56:32Z（2026-12-31 01:56 Asia/Shanghai）；最新提交 `68471a9` 为 2026-12-31T23:45:06Z（2027-01-01 07:45 Asia/Shanghai）。
+- 核实日（Asia/Shanghai）：2027-01-01
+- 适用阶段：2D 像素美术制作、调色板与像素网格一致性控制、分层角色动画与 sprite sheet 导出
+- 引擎版本与平台：核心 Python 工具链与 `$pixel` skill 面向任意游戏引擎（导出标准像素图与 sprite sheet）；但仓库附带的实时 3D 光照、天气与昼夜插件（`wet-pixels-godot.zip`）仅适用于 Godot 4.8 stable，不兼容 Cocos，不可误判为 Cocos 能力。Cocos Creator 版本、目标分发形态与具体小程序平台仍待确认，不默认微信，不假设引擎版本。
+- 授权：MIT（`v0.2.0-alpha.1` 起明确全部发布包采用 MIT）
+- 依赖与权限（文档所述，未实测）：核心 skill 与独立 CLI 需 Python 3.10+ 与 Pillow 10+（本地运行，无强制外部 API key）；仅实时光照预览/渲染依赖 Godot 4.8 stable 与图形设备。
+- 实际解决的问题：无需扩散生图模型即可让 Codex 按固定像素网格与调色板生成/修改像素资产与分层动画，提升跨素材一致性与可迭代性。
+- 是否已在项目试用：否
+- 是否已安装：否
+- 来源链接：
+  - GitHub 仓库：<https://github.com/DeadInternetStudios/wet-pixels>（2027-01-01 核对，HTTP 200）
+  - v0.2.0-alpha.1 Release：<https://github.com/DeadInternetStudios/wet-pixels/releases/tag/v0.2.0-alpha.1>（2027-01-01 核对，HTTP 200）
+  - 安装说明（tag v0.2.0-alpha.1）：<https://github.com/DeadInternetStudios/wet-pixels/blob/v0.2.0-alpha.1/docs/install.md>（2027-01-01 核对，HTTP 200）
+  - commit 68471a9：<https://github.com/DeadInternetStudios/wet-pixels/commit/68471a9>（2027-01-01 核对，HTTP 200）
+
+### 3. Pixelbolt v0.28.0
+
+- 资源：Pixelbolt（`skulitom/Pixelbolt`，`v0.28.0`）
+- 类型：跨引擎像素美术/特效/动画工具链（CLI + 本地 MCP Server + 离线 Agent Skill），不是基础查阅文档，也不是 Cocos 专用插件
+- 评估：文档核对
+- 采用结论：候选参考（未试用）。本轮仅核对 GitHub 仓库 README、v0.28.0 Release、CHANGELOG.md 与 LICENSE，未安装、未运行。实质增量与采用理由：
+  1. `v0.28.0` 新增 `pixelbolt/draw` 脚本绘制接口与单命令启动器，支持用简短 Node 脚本结合 16 套命名调色板、描边、发光与动画时钟一次导出 PNG、GIF、APNG 或带图集 JSON 的 sprite sheet。
+  2. 新增离线绘图 skill 安装（`pixelbolt skill install --draw` 搭配 `--preload`），安装后无需 npm 与网络即可复用预加载特效与角色片段，并支持 `--recolor` 重着色、`--transparent` 透明导出与 `--fit` 缩放适配目标网格（保留挂点）。
+  3. 结合其「可编辑 PNG」工作流（配方嵌入 PNG sprite sheet，可仅改帧时长并自动核验 RGBA 像素与播放时长 diff），适合反复微调打击特效、火焰/爆炸/烟雾/魔法等 2D VFX 与动画节奏。
+- 发布/更新日期：`v0.28.0` 发布于 2027-01-01T00:09:41Z，即 2027-01-01 08:09（Asia/Shanghai）。
+- 核实日（Asia/Shanghai）：2027-01-01
+- 适用阶段：2D 像素特效（火焰/爆炸/烟雾/水/魔法）、精灵图集生成、动画帧时长与调色板迭代
+- 引擎版本与平台：零依赖通用 2D 素材产出（PNG sprite sheet、atlas JSON、APNG、GIF），不限定引擎，不是 Cocos 专用工具。Cocos Creator 导入需按标准图集/序列帧流程处理；Cocos Creator 版本、目标分发形态与具体小程序平台仍待确认，不默认微信，不假设引擎版本。
+- 授权：MIT（见仓库 LICENSE）
+- 依赖与权限（文档所述，未实测）：CLI / MCP / `pixelbolt/draw` 需 Node.js 20+（零第三方运行时依赖）；通过 `npx skills add skulitom/Pixelbolt` 为 Codex 安装时需 Node.js 22.20+，文档注明 skills.sh 默认上报安装统计，可设 `DISABLE_TELEMETRY=1` 关闭。
+- 实际解决的问题：让 Codex 通过确定性 JSON 配方或短脚本生成并精确复核 2D 像素特效与动画帧时长，补齐跨游戏特效素材与节奏微调的复现闭环。
+- 是否已在项目试用：否
+- 是否已安装：否
+- 来源链接：
+  - GitHub 仓库：<https://github.com/skulitom/Pixelbolt>（2027-01-01 核对，HTTP 200）
+  - v0.28.0 Release：<https://github.com/skulitom/Pixelbolt/releases/tag/v0.28.0>（2027-01-01 核对，HTTP 200）
+  - CHANGELOG.md（tag v0.28.0）：<https://github.com/skulitom/Pixelbolt/blob/v0.28.0/CHANGELOG.md>（2027-01-01 核对，HTTP 200）
+  - LICENSE（tag v0.28.0）：<https://github.com/skulitom/Pixelbolt/blob/v0.28.0/LICENSE>（2027-01-01 核对，HTTP 200）
